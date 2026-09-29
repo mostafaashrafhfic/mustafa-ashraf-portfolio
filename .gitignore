@@ -1,0 +1,26 @@
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Editor & IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / Build artifacts (for when Antigravity builds the project)
+node_modules/
+.next/
+dist/
+build/
+.cache/
+*.log
+
+# Large Raw Video Files (Only keep web-optimized files under assets/06_hero_video/)
+*.raw
+*.mov
+*.avi
+# Ignore video files larger than 50MB if any

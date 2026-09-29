@@ -1,0 +1,46 @@
+{
+  "id": "autonomous-task-agent",
+  "slug": "autonomous-task-agent",
+  "title": "Autonomous Execution & Tool-Calling Agent",
+  "category": "Agentic AI & Automation",
+  "track": "automation",
+  "featured": true,
+  "status": "Ready",
+  "tagline": "Autonomous agent system capable of dynamic task planning, external tool execution, and self-healing error recovery.",
+  "role": "AI Systems Engineer",
+  "timeline": "Completed",
+  "links": {
+    "github": "https://github.com/your-username/task-agent",
+    "liveDemo": null
+  },
+  "media": {
+    "thumbnail": "assets/03_projects/agent_automation/screenshots/01-overview.png",
+    "architectureDiagram": "assets/03_projects/agent_automation/architecture.png",
+    "screenshots": [
+      "assets/03_projects/agent_automation/screenshots/01-overview.png",
+      "assets/03_projects/agent_automation/screenshots/02-tool-execution.png"
+    ],
+    "demoVideo": "assets/03_projects/agent_automation/demo/demo.mp4"
+  },
+  "techStack": [
+    "Python",
+    "LangGraph",
+    "Anthropic / OpenAI API",
+    "Custom Tool APIs",
+    "Rich / CLI"
+  ],
+  "metrics": [
+    { "label": "Task Success Rate", "value": "88.5%", "context": "Multi-step tool invocation benchmark" },
+    { "label": "Self-Correction Rate", "value": "76%", "context": "Automatic recovery from syntax/API errors" }
+  ],
+  "caseStudy": {
+    "problem": "Multi-step technical workflows (API calls, data extraction, script execution) usually fail in standard LLMs without robust tool execution loops and deterministic state management.",
+    "solution": "Built a deterministic state-graph agent using LangGraph with strict JSON schema validation, sandbox execution, and feedback loops that allow the agent to correct itself upon encountering runtime exceptions.",
+    "pipelineSteps": [
+      "Prompt parsing and DAG plan construction",
+      "Dynamic tool selection and parameter schema validation",
+      "Sandboxed environment execution",
+      "Self-correction loop triggered by error traces until task resolution"
+    ]
+  }
+}

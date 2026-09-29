@@ -1,0 +1,47 @@
+{
+  "id": "urbanmind",
+  "slug": "urbanmind",
+  "title": "UrbanMind: Spatial AI & Urban Dynamics",
+  "category": "Spatial AI / City Analytics",
+  "track": "ai",
+  "featured": true,
+  "status": "Prototype / Research",
+  "tagline": "Spatial data processing and predictive ML pipeline for urban mobility and congestion analysis in Cairo.",
+  "role": "Machine Learning Engineer",
+  "timeline": "Research Prototype",
+  "links": {
+    "github": "https://github.com/your-username/urbanmind",
+    "liveDemo": null
+  },
+  "media": {
+    "thumbnail": "assets/03_projects/urbanmind/screenshots/01-overview.png",
+    "architectureDiagram": "assets/03_projects/urbanmind/architecture.png",
+    "screenshots": [
+      "assets/03_projects/urbanmind/screenshots/01-overview.png",
+      "assets/03_projects/urbanmind/screenshots/02-maps.png"
+    ],
+    "demoVideo": "assets/03_projects/urbanmind/demo/demo.mp4"
+  },
+  "techStack": [
+    "Python",
+    "GeoPandas",
+    "PyTorch",
+    "Scikit-learn",
+    "Streamlit",
+    "Folium / Mapbox"
+  ],
+  "metrics": [
+    { "label": "Spatial MAE", "value": "0.14", "context": "Congestion prediction error" },
+    { "label": "Model Inference", "value": "45ms", "context": "Real-time spatial node inference" }
+  ],
+  "caseStudy": {
+    "problem": "Urban traffic congestion in Cairo suffers from fragmented sensor readings and lack of unified spatial predictive modeling.",
+    "solution": "Built a spatial feature processing pipeline that integrates GPS traces, road network graphs, and historical flow data into a predictive model for hotspot forecasting.",
+    "pipelineSteps": [
+      "Spatial data harmonization and geospatial indexing (H3 / S2)",
+      "Road network graph construction and feature engineering",
+      "Spatial ML model training and hyperparameter evaluation",
+      "Interactive Streamlit geospatial dashboard visualization"
+    ]
+  }
+}
