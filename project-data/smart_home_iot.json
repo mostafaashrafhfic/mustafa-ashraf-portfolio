@@ -1,0 +1,45 @@
+{
+  "id": "smart-home-iot-lab",
+  "slug": "smart-home-iot-lab",
+  "title": "Smart Home & IoT Systems Integration Lab",
+  "category": "IoT & Systems Automation",
+  "track": "automation",
+  "featured": true,
+  "status": "Ready",
+  "tagline": "Practical smart-home architecture connecting edge devices, gateways, and automation services via MQTT, Zigbee, Matter, and Node-RED.",
+  "role": "Systems Integration & IoT Engineer",
+  "timeline": "Personal Project",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic/smart-home-iot-lab",
+    "liveDemo": null
+  },
+  "media": {
+    "thumbnail": "assets/03_projects/smart_home_iot/screenshots/01-overview.png",
+    "architectureDiagram": "assets/03_projects/smart_home_iot/architecture.png",
+    "screenshots": [
+      "assets/03_projects/smart_home_iot/screenshots/01-overview.png"
+    ]
+  },
+  "techStack": [
+    "Home Assistant",
+    "MQTT",
+    "Node-RED",
+    "Zigbee / Matter / Thread",
+    "Python",
+    "Systems Integration"
+  ],
+  "metrics": [
+    { "label": "Protocol Coverage", "value": "4 Protocols", "context": "Unified MQTT, Zigbee, Matter, and Thread" },
+    { "label": "Automation Latency", "value": "<100ms", "context": "Local execution via Node-RED and Home Assistant" }
+  ],
+  "caseStudy": {
+    "problem": "Smart home and IoT environments often suffer from fragmented ecosystems, vendor lock-in, and reliance on unstable cloud bridges.",
+    "solution": "Designed a unified local-first IoT architecture integrating Zigbee, Matter, and Thread devices into Home Assistant, orchestrated through Node-RED state machines and MQTT telemetry channels.",
+    "pipelineSteps": [
+      "Physical device provisioning and Zigbee/Matter network pairing",
+      "MQTT broker configuration and topic hierarchy structuring",
+      "Node-RED automation rule design and event-driven state triggers",
+      "Local dashboard control with zero cloud dependencies"
+    ]
+  }
+}
