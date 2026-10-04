@@ -106,48 +106,29 @@ MUSTAFA-PORTFOLIO/
 
 ---
 
-## 🔵 المرحلة الثانية: إعداد دراسات الحالة للمشاريع المحددة (Case Studies Deep Dive)
+## 🔵 المرحلة الثانية: ربط المشاريع بمستودعات GitHub الرسمية (GitHub-Linked Projects Architecture)
+> **تحديث معماري:** تم استبعاد ملفات الأكواد والمجلدات الثقيلة من داخل مستودع البورتفوليو للحفاظ على خفة وسرعة الملفات، وتم ربط كل مشروع مباشرة برابطه الرسمي على حساب GitHub: `https://github.com/mostafaashrafhfic`.
 
 ### TASK 2.1: مشروع OncoRAG (Featured Flagship RAG Project)
-- [ ] إنشاء مجلد `assets/03_projects/oncorag/`.
-- [ ] كتابة دراسة الحالة بملف `README.md` متضمنة:
-  - المشكلة الطبية/السريرية التي يحلها النظام.
-  - خط الأنابيب (Pipeline): `Input Query → Embeddings → Vector DB Retrieval → Reranking → LLM Generation / Clinical Citation`.
-  - دورك القيادي والتنفيذي بوضوح (مثل: Team Leader / Lead Architect).
-  - المعايير والمقاييس (Retrieval latency, Hallucination reduction, Context recall).
-- [ ] رسم وتجهيز مخطط المعمارية: `architecture.png` أو `pipeline.png`.
-- [ ] تجميع 3-5 لقطات شاشة واضحة للواجهة والنتائج: `screenshots/`.
-- [ ] تسجيل فيديو قصير (20-45 ثانية) يوضح إدخال استعلام والحصول على إجابة موثقة بمراجع.
+- [x] فصل كود المشروع وحفظه خارج مستودع البورتفوليو في `D:\projects\OncoRAG-ULTRA-RAG-`.
+- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/oncorag](https://github.com/mostafaashrafhfic/oncorag).
+- [x] توثيق دراسة الحالة والبيانات المعمارية ومقاييس الاسترجاع داخل `project-data/oncorag.json` وملف `assets/03_projects/oncorag/README.md`.
 
 ### TASK 2.2: مشروع UrbanMind (Urban Intelligence & Spatial AI)
-- [ ] إنشاء مجلد `assets/03_projects/urbanmind/`.
-- [ ] توضيح الهوية بصدق: `Prototype / Research Project` للذكاء المكاني في القاهرة.
-- [ ] توثيق المراحل: معالجة البيانات الجغرافية/الحضرية، النمذجة (Spatial ML)، المخرجات، والأثر المتوقع.
-- [ ] تجميع 3-4 لقطات شاشة لواجهات التحليل والخرائط والبيانات التفاعلية.
-- [ ] تسجيل فيديو تجريبي قصير أو استعراض للمخرجات في مجلد `demo/`.
+- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/urbanmind](https://github.com/mostafaashrafhfic/urbanmind).
+- [x] توثيق بيانات دراسة الحالة والذكاء المكاني داخل `project-data/urbanmind.json`.
 
-### TASK 2.3: مشروع مراجعات التجارة الإلكترونية (E-Commerce Review NLP & Model Comparison)
-- [ ] إنشاء مجلد `assets/03_projects/ecommerce_nlp/`.
-- [ ] تجهيز المخطط التحليلي المقارن:
-  - `Raw Reviews Dataset → Text Preprocessing & Cleaning → Feature Extraction (TF-IDF / Embeddings) → Baseline Models vs Advanced Models → Hyperparameter Tuning → Final Evaluation`.
-- [ ] تدوين القيم والمقاييس الحقيقية فقط بدون تزييف:
-  - Accuracy, Precision, Recall, Macro-F1, Confusion Matrix.
-- [ ] تجميع رسومات بيانية حقيقية ومخططات أداء من التجارب (ROC Curves, F1 Comparisons).
+### TASK 2.3: مشروع مراجعات التجارة الإلكترونية (E-Commerce Review NLP)
+- [x] ربط المشروع بمستودع GitHub الرسمي: [https://github.com/mostafaashrafhfic/womens-clothing-sentiment](https://github.com/mostafaashrafhfic/womens-clothing-sentiment).
+- [x] توثيق معمارية المقارنة ومقاييس الأداء داخل `project-data/ecommerce_nlp.json`.
 
 ### TASK 2.4: مشروع وكيل الذكاء الاصطناعي والأتمتة (Agentic AI & Automation)
-- [ ] إنشاء مجلد `assets/03_projects/agent_automation/`.
-- [ ] إبراز المشروع كمسار خاص (`Agentic Track`):
-  - المهام المؤتمتة (Task Planning, Tool Use, External API Integration, Execution Loop).
-  - كيفية التعامل مع الأخطاء واستعادة السياق (Self-correction / Fallbacks).
-- [ ] تجهيز فيديو مسجل من الشاشة (Screen Recording) مدته 30-60 ثانية يوضح الوكيل وهو يستقبل الأمر ويستدعي الأدوات ويخرج النتيجة النهائية.
+- [x] ربط مسار الوكلاء الأذكياء برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/python-ai-agent](https://github.com/mostafaashrafhfic/python-ai-agent) / [chef-ai-pro-langchain-](https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-).
+- [x] توثيق معمارية التخطيط واستدعاء الأدوات داخل `project-data/autonomous_agent.json`.
 
-### TASK 2.5: سياسة الديمو والتسجيل المرئي (Video Demos Standard)
-- [ ] الالتزام بمستويات العرض الثلاثة:
-  - **Level 1 (Live Demo):** إذا كان المشروع مرفوعاً، وضع رابطه المباشر.
-  - **Level 2 (Screen Recording):** تسجيل شاشة حقيقي عبر OBS مدته 20-45 ثانية فقط (إدخال مدخلات → معالجة → نتيجة ملموسة).
-  - **Level 3 (Architecture / Screenshots):** إذا لم يتوفر ديمو تفاعلي، الاعتماد على المخططات التفصيلية العالية الدقة.
-- [ ] تجهيز من 3 إلى 5 لقطات شاشة لكل مشروع بالترقيم:
-  - `01-overview.png`, `02-interface.png`, `03-architecture.png`, `04-results.png`.
+### TASK 2.5: استراتيجية العرض والخفة (Lightweight Asset Pack Standard)
+- [x] الاعتماد على الروابط الخارجية الرسمية لمستودعات GitHub بدلاً من تضمين مستودعات الأكواد أو المكتبات الثقيلة داخل البورتفوليو.
+- [x] إنشاء فهرس شامل للروابط في `assets/03_projects/README.md` وملف `project-inventory.csv`.
 
 ---
 

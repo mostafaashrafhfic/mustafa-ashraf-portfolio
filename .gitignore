@@ -24,3 +24,25 @@ build/
 *.mov
 *.avi
 # Ignore video files larger than 50MB if any
+
+# Python & Environment ignores (Prevent projects from bloating portfolio)
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.local
+
+# ML Models & Datasets
+*.bin
+*.pt
+*.pth
+*.onnx
+*.parquet
+*.h5
+*.pkl
+chroma_medical_db/
+
