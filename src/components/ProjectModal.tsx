@@ -134,6 +134,38 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           )}
 
+          {/* System Interface & Verification Gallery */}
+          {project.media?.screenshots && project.media.screenshots.length > 0 && (
+            <div>
+              <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                <Layers className="w-4 h-4 text-cyan-400" />
+                <span>System Interface & Telemetry Gallery ({project.media.screenshots.length} Screenshots)</span>
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {project.media.screenshots.map((imgSrc, sIdx) => (
+                  <a
+                    key={sIdx}
+                    href={imgSrc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/shot relative aspect-video rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-900 block shadow-md hover:border-cyan-500/50 transition-colors"
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={`${project.title} screenshot ${sIdx + 1}`}
+                      className="w-full h-full object-cover object-top group-hover/shot:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover/shot:opacity-100 transition-opacity flex items-end justify-between p-3">
+                      <span className="text-[11px] font-mono text-zinc-200">View Full Size</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-cyan-400" />
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Tech Stack Matrix */}
           <div>
             <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-3">System Stack Components</h3>

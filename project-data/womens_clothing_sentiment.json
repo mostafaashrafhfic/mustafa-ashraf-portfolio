@@ -15,10 +15,14 @@
     "paperOrArticle": null
   },
   "media": {
-    "thumbnail": "assets/03_projects/ecommerce_sentiment/screenshots/01-overview.png",
-    "architectureDiagram": "assets/03_projects/ecommerce_sentiment/architecture.png",
+    "thumbnail": "/assets/03_projects/ecommerce_sentiment/screenshots/01-master-sentiment-dashboard.png",
+    "architectureDiagram": "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.png",
     "screenshots": [
-      "assets/03_projects/ecommerce_sentiment/screenshots/01-overview.png"
+      "/assets/03_projects/ecommerce_sentiment/screenshots/01-master-sentiment-dashboard.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/03-classification-reports-f1.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/04-multiclass-binary-verdict.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/05-realtime-sentiment-analyzer.png"
     ],
     "demoVideo": null
   },

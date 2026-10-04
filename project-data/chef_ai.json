@@ -15,10 +15,15 @@
     "paperOrArticle": null
   },
   "media": {
-    "thumbnail": "assets/03_projects/chef_ai/screenshots/01-overview.png",
-    "architectureDiagram": "assets/03_projects/chef_ai/architecture.png",
+    "thumbnail": "/assets/03_projects/chef_ai/screenshots/01-executive-chef-studio.png",
+    "architectureDiagram": "/assets/03_projects/chef_ai/screenshots/10-langgraph-agent-code.png",
     "screenshots": [
-      "assets/03_projects/chef_ai/screenshots/01-overview.png"
+      "/assets/03_projects/chef_ai/screenshots/01-executive-chef-studio.png",
+      "/assets/03_projects/chef_ai/screenshots/02-nutrition-macro-calculator.png",
+      "/assets/03_projects/chef_ai/screenshots/03-generated-recipe-plan.png",
+      "/assets/03_projects/chef_ai/screenshots/04-step-by-step-cooking-mode.png",
+      "/assets/03_projects/chef_ai/screenshots/06-live-cooking-ticker.png",
+      "/assets/03_projects/chef_ai/screenshots/09-developer-auth-console.png"
     ],
     "demoVideo": null
   },

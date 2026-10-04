@@ -14,6 +14,26 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
       <div>
+        {/* Project Screenshot Thumbnail Banner */}
+        {project.media?.thumbnail && (
+          <div
+            onClick={() => onOpenCaseStudy(project)}
+            className="cursor-pointer relative aspect-video w-full rounded-xl overflow-hidden mb-5 border border-zinc-800/80 bg-zinc-900 group/img shadow-md"
+          >
+            <img
+              src={project.media.thumbnail}
+              alt={project.title}
+              className="w-full h-full object-cover object-top filter contrast-105 group-hover/img:scale-105 transition-transform duration-500"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-60 group-hover/img:opacity-30 transition-opacity" />
+            <div className="absolute bottom-2.5 right-2.5 px-2 py-1 rounded bg-zinc-900/90 backdrop-blur-md border border-zinc-700/80 text-[10px] font-mono text-cyan-300 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1">
+              <span>Inspect UI</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </div>
+          </div>
+        )}
+
         {/* Category & Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded-md">

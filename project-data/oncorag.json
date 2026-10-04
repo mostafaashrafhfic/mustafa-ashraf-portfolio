@@ -15,10 +15,14 @@
     "paperOrArticle": null
   },
   "media": {
-    "thumbnail": "assets/03_projects/oncorag/screenshots/01-overview.png",
-    "architectureDiagram": "assets/03_projects/oncorag/architecture.png",
+    "thumbnail": "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.png",
+    "architectureDiagram": "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.png",
     "screenshots": [
-      "assets/03_projects/oncorag/screenshots/01-overview.png"
+      "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.png",
+      "/assets/03_projects/oncorag/screenshots/02-nccn-guidelines-retrieval.png",
+      "/assets/03_projects/oncorag/screenshots/03-oncology-case-synthesis.png",
+      "/assets/03_projects/oncorag/screenshots/04-doctor-patient-reports.png",
+      "/assets/03_projects/oncorag/screenshots/05-guideline-json-editor.png"
     ],
     "demoVideo": null
   },
