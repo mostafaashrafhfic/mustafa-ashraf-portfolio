@@ -22,8 +22,9 @@
       "/assets/03_projects/chef_ai/screenshots/02-nutrition-macro-calculator.png",
       "/assets/03_projects/chef_ai/screenshots/03-generated-recipe-plan.png",
       "/assets/03_projects/chef_ai/screenshots/04-step-by-step-cooking-mode.png",
-      "/assets/03_projects/chef_ai/screenshots/06-live-cooking-ticker.png",
-      "/assets/03_projects/chef_ai/screenshots/09-developer-auth-console.png"
+      "/assets/03_projects/chef_ai/screenshots/05-agentic-reasoning-interface.png",
+      "/assets/03_projects/chef_ai/screenshots/07-multimodal-fridge-prompt.png",
+      "/assets/03_projects/chef_ai/screenshots/10-langgraph-agent-code.png"
     ],
     "demoVideo": null
   },
