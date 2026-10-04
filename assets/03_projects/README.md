@@ -1,49 +1,39 @@
 # 🚀 Portfolio Projects & GitHub Repositories
 
-> **مستودعات المشاريع الرسمية على GitHub**  
+> **المشاريع الهندسية الرسمية المعتمدة على GitHub (العدد: 3)**  
 > **حساب GitHub الرسمي:** [https://github.com/mostafaashrafhfic](https://github.com/mostafaashrafhfic)
 
-تم فصل ملفات الأكواد والمشاريع البرمجية عن مستودع البورتفوليو لضمان خفة الحجم والسرعة الفائقة وتجنب تضخم الملفات، مع ربط كل مشروع مباشرة بمستودعه الرسمي على GitHub:
+كافة ملفات الأكواد مستضافة مباشرة على GitHub، مما يحافظ على خفة مستودع البورتفوليو وسرعته الفائقة:
 
 ---
 
-## 📌 قائمة المشاريع وروابط GitHub
+## 📌 قائمة المشاريع الأساسية الثلاثة
 
-### 1. 🏥 Medical RAG System (OncoRAG)
-- **المجال:** RAG / Clinical Healthcare AI
-- **الوصف:** خط أنابيب RAG متكامل لاسترجاع المعرفة السريرية في طب الأورام بدقة استرجاع عالية وإعادة ترتيب (Cross-Encoder Reranking) مع التوثيق المرجعي الدقيق.
-- **رابط GitHub الأساسي:** [OncoRAG Repository](https://github.com/mostafaashrafhfic/oncorag)
-- **ملف المشروع المحلي (خارج البورتفوليو):** `D:\projects\OncoRAG-ULTRA-RAG-`
-
----
-
-### 2. 🤖 End-to-End Python AI Agent
-- **المجال:** Agentic AI / Workflow Automation
-- **الوصف:** منظومة وكيل ذكي مؤتمت مبني بلغة بايثون لتنفيذ المهام المعقدة، التخطيط متعدد الخطوات، واستدعاء الأدوات الخارجية (Tool & Function Calling).
-- **رابط GitHub:** [Python AI Agent Repository](https://github.com/mostafaashrafhfic/python-ai-agent)
-- **المستودع التطبيقي:** [Chef AI Pro LangChain](https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-)
+### 1. 🩺 OncoRAG Ultra: Unified Master Oncology Clinical Platform
+* **التصنيف:** RAG Systems & Clinical Healthcare AI
+* **الرابط المباشر:** [https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG](https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG)
+* **الوصف:** منصة أورام الجهاز الهضمي والسرطان السريرية المتقدمة. تدمج محرك استرجاع متجهات ChromaDB مفهرس ببيانات NCCN الرسمية، قراءة بصرية متعددة الوسائط (Multimodal OCR) لتقارير الأنسجة والأشعة عبر Google Gemini Vision، حساب مراحل السرطان بنظام AJCC ذي المعايرة الرياضية الدقيقة، وتوليد تقارير متزامنة للأطباء وللمرضى.
+* **البنية التقنية:** Python 3.10+, FastAPI, ChromaDB, Google Gemini, LangChain, Docker.
+* **المؤشرات:** 10 تصنيفات أورام رئيسية معتمدة بالاختبارات، دقة استرجاع وتوثيق مرجعي صارم.
 
 ---
 
-### 3. 🛍️ E-Commerce Review Intelligence & NLP
-- **المجال:** NLP / Machine Learning
-- **الوصف:** خط أنابيب معالجة اللغات الطبيعية لتصنيف وتحليل آراء العملاء ومقارنة النماذج الكلاسيكية بنماذج المحولات (Transformers) مع لوحة مؤشرات وتحليل مشاعر متقدم.
-- **رابط GitHub:** [E-Commerce NLP / Sentiment](https://github.com/mostafaashrafhfic/womens-clothing-sentiment)
+### 2. 🍳 Chef AI Pro 2.0: Executive Culinary & Nutrition AI Agent Studio
+* **التصنيف:** Agentic AI, Multi-Agent Systems & LLM Automation
+* **الرابط المباشر:** [https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-](https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-)
+* **الوصف:** استوديو طهي وتغذية ذكي فائق التطور. يعتمد على وكلاء أذكياء عبر LangGraph و Google Gemini لتحليل المكونات ومحتويات الثلاجة بصرياً، حساب دقيق للماكروز والتكلفة، إيقاف التوليد الفوري بنقرة واحدة عبر `AbortController`، واجهة مستخدم فاخرة ومجسم شيف تفاعلي 3D، لوحة تحكم مطورين كاملة، وبحث حي عبر Tavily.
+* **البنية التقنية:** Python 3.11+, FastAPI, Google Gemini, LangChain, LangGraph, Tavily Search, SQLAlchemy 2.0, Redis, Docker.
+* **المؤشرات:** 48 / 48 اختبار آلي ناجح، زمن استجابة سريع، منظومة أمان JWT وتشفير Fernet.
 
 ---
 
-### 4. 🏠 Smart Home & IoT Integration Lab
-- **المجال:** IoT / Systems Integration
-- **الوصف:** معمارية متكاملة لربط وأتمتة أجهزة المنزل الذكي محلياً عبر بروتوكولات متعددة (MQTT, Zigbee, Matter, Thread) باستخدام Home Assistant و Node-RED.
-- **رابط GitHub:** [Smart Home IoT Lab](https://github.com/mostafaashrafhfic/smart-home-iot-lab)
+### 3. 🛍️ Women's Clothing Sentiment Intelligence & Benchmarking Platform
+* **التصنيف:** NLP, Machine Learning & Model Evaluation
+* **الرابط المباشر:** [https://github.com/mostafaashrafhfic/womens-clothing-sentiment](https://github.com/mostafaashrafhfic/womens-clothing-sentiment)
+* **الوصف:** منصة متكاملة وخدمة استدلال مصغرة (Inference Microservice) لمعالجة اللغات الطبيعية وتحليل المشاعر. تقييم ومقارنة شاملة لـ 19 نموذجاً عبر مسارين مستقلين (Binary و 3-Class Multiclass)، تشمل خوارزميات التعلم الآلي الكلاسيكية، نماذج تدرج التعزيز الهجينة (LightGBM Hybrid Tabular+Text)، ونماذج المحولات العميقة (DeBERTa-v3 / RoBERTa).
+* **البنية التقنية:** Python 3.10+, FastAPI, Scikit-Learn, LightGBM, PyTorch, Hugging Face Transformers, Docker.
+* **المؤشرات:** 19 نموذجاً تم تقييمها ومقارنتها، معالجة 23,486 مراجعة عملاء، زمن استدلال فائق السرعة (~4ms) مع كاش للنماذج.
 
 ---
 
-### 5. 🗺️ UrbanMind (Spatial AI & Urban Analytics)
-- **المجال:** Spatial AI / Urban Dynamics
-- **الوصف:** نموذج أولي وتطبيقي للذكاء المكاني وتحليل وتوقع حركة وازدحام المدن في القاهرة باستخدام التعلم الآلي والبيانات الجغرافية.
-- **رابط GitHub:** [UrbanMind Repository](https://github.com/mostafaashrafhfic/urbanmind)
-
----
-
-> 🔗 **الملف الشخصي على GitHub:** [https://github.com/mostafaashrafhfic](https://github.com/mostafaashrafhfic)
+> 🔗 **الملف الشخصي الرسمي:** [https://github.com/mostafaashrafhfic](https://github.com/mostafaashrafhfic)

@@ -106,29 +106,25 @@ MUSTAFA-PORTFOLIO/
 
 ---
 
-## 🔵 المرحلة الثانية: ربط المشاريع بمستودعات GitHub الرسمية (GitHub-Linked Projects Architecture)
-> **تحديث معماري:** تم استبعاد ملفات الأكواد والمجلدات الثقيلة من داخل مستودع البورتفوليو للحفاظ على خفة وسرعة الملفات، وتم ربط كل مشروع مباشرة برابطه الرسمي على حساب GitHub: `https://github.com/mostafaashrafhfic`.
+## 🔵 المرحلة الثانية: ربط المشاريع الهندسية الرسمية الثلاثة بمستودعات GitHub
+> **تحديث معماري معتمد:** تم اعتماد المشاريع الرسمية الثلاثة الموجودة على حساب GitHub: `https://github.com/mostafaashrafhfic`، مع فصل الأكواد الثقيلة لتبقى داخل مستودعاتها الأصلية لضمان خفة وسرعة البورتفوليو.
 
-### TASK 2.1: مشروع OncoRAG (Featured Flagship RAG Project)
-- [x] فصل كود المشروع وحفظه خارج مستودع البورتفوليو في `D:\projects\OncoRAG-ULTRA-RAG-`.
-- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/oncorag](https://github.com/mostafaashrafhfic/oncorag).
-- [x] توثيق دراسة الحالة والبيانات المعمارية ومقاييس الاسترجاع داخل `project-data/oncorag.json` وملف `assets/03_projects/oncorag/README.md`.
+### TASK 2.1: مشروع OncoRAG Ultra (Flagship Clinical RAG Platform)
+- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG](https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG).
+- [x] فصل كود المشروع وحفظه بأمان خارج البورتفوليو في `D:\projects\OncoRAG-ULTRA-RAG-`.
+- [x] توثيق دراسة الحالة والبيانات المعمارية داخل `project-data/oncorag.json` وملف `assets/03_projects/oncorag/README.md`.
 
-### TASK 2.2: مشروع UrbanMind (Urban Intelligence & Spatial AI)
-- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/urbanmind](https://github.com/mostafaashrafhfic/urbanmind).
-- [x] توثيق بيانات دراسة الحالة والذكاء المكاني داخل `project-data/urbanmind.json`.
+### TASK 2.2: مشروع Chef AI Pro 2.0 (Agentic AI & LangGraph Studio)
+- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-](https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-).
+- [x] توثيق معمارية الوكلاء متسلسلة الحالات (Stateful Graphs)، استدعاء الأدوات، والفحص الآلي (48 اختبار ناجح) داخل `project-data/chef_ai.json` وملف `assets/03_projects/chef_ai/README.md`.
 
-### TASK 2.3: مشروع مراجعات التجارة الإلكترونية (E-Commerce Review NLP)
-- [x] ربط المشروع بمستودع GitHub الرسمي: [https://github.com/mostafaashrafhfic/womens-clothing-sentiment](https://github.com/mostafaashrafhfic/womens-clothing-sentiment).
-- [x] توثيق معمارية المقارنة ومقاييس الأداء داخل `project-data/ecommerce_nlp.json`.
+### TASK 2.3: مشروع Women's Clothing Sentiment Intelligence (NLP & Model Benchmarking)
+- [x] ربط المشروع برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/womens-clothing-sentiment](https://github.com/mostafaashrafhfic/womens-clothing-sentiment).
+- [x] توثيق مقارنة الـ 19 نموذجاً كلاسيكياً وهجيناً وعميقاً (LightGBM & DeBERTa) وسرعة الاستدلال (~4ms) داخل `project-data/womens_clothing_sentiment.json` وملف `assets/03_projects/ecommerce_sentiment/README.md`.
 
-### TASK 2.4: مشروع وكيل الذكاء الاصطناعي والأتمتة (Agentic AI & Automation)
-- [x] ربط مسار الوكلاء الأذكياء برابط GitHub الرسمي: [https://github.com/mostafaashrafhfic/python-ai-agent](https://github.com/mostafaashrafhfic/python-ai-agent) / [chef-ai-pro-langchain-](https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-).
-- [x] توثيق معمارية التخطيط واستدعاء الأدوات داخل `project-data/autonomous_agent.json`.
-
-### TASK 2.5: استراتيجية العرض والخفة (Lightweight Asset Pack Standard)
+### TASK 2.4: استراتيجية العرض والخفة (Lightweight Asset Pack Standard)
 - [x] الاعتماد على الروابط الخارجية الرسمية لمستودعات GitHub بدلاً من تضمين مستودعات الأكواد أو المكتبات الثقيلة داخل البورتفوليو.
-- [x] إنشاء فهرس شامل للروابط في `assets/03_projects/README.md` وملف `project-inventory.csv`.
+- [x] حصر وتحديث المشاريع الثلاثة الرسمية في `assets/03_projects/README.md` وملف `project-inventory.csv`.
 
 ---
 

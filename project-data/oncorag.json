@@ -1,49 +1,64 @@
 {
   "id": "oncorag",
   "slug": "oncorag",
-  "title": "OncoRAG: Clinical Knowledge Retrieval System",
-  "category": "RAG & Healthcare",
+  "title": "OncoRAG Ultra: Unified Oncology Clinical Platform",
+  "category": "RAG Systems & Healthcare AI",
   "track": "ai",
   "featured": true,
-  "status": "Ready",
-  "tagline": "Modular RAG pipeline with dense retrieval and cross-encoder reranking for clinical oncology decision support.",
-  "role": "Team Leader & Lead Architect",
-  "timeline": "3 Months",
+  "status": "Production-Ready",
+  "tagline": "Enterprise clinical decision support RAG system integrating ChromaDB vector retrieval, multimodal pathology vision, and deterministic AJCC staging.",
+  "role": "Lead Architect & ML Engineer",
+  "timeline": "Completed",
   "links": {
-    "github": "https://github.com/mostafaashrafhfic/oncorag",
-    "liveDemo": null
+    "github": "https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG",
+    "liveDemo": null,
+    "paperOrArticle": null
   },
   "media": {
     "thumbnail": "assets/03_projects/oncorag/screenshots/01-overview.png",
     "architectureDiagram": "assets/03_projects/oncorag/architecture.png",
     "screenshots": [
-      "assets/03_projects/oncorag/screenshots/01-overview.png",
-      "assets/03_projects/oncorag/screenshots/02-interface.png",
-      "assets/03_projects/oncorag/screenshots/03-results.png"
+      "assets/03_projects/oncorag/screenshots/01-overview.png"
     ],
-    "demoVideo": "assets/03_projects/oncorag/demo/demo.mp4"
+    "demoVideo": null
   },
   "techStack": [
-    "Python",
-    "LangChain",
-    "Qdrant / FAISS",
-    "HuggingFace",
-    "FastAPI",
-    "Docker"
+    { "name": "Python 3.10+", "category": "Language" },
+    { "name": "FastAPI", "category": "Backend" },
+    { "name": "ChromaDB", "category": "Vector DB" },
+    { "name": "Google Gemini", "category": "Multimodal Vision & LLM" },
+    { "name": "LangChain", "category": "RAG Framework" },
+    { "name": "Docker", "category": "Deployment" }
   ],
   "metrics": [
-    { "label": "Recall@5", "value": "92.4%", "context": "Evaluated against oncology QA benchmark" },
-    { "label": "Inference Latency", "value": "420ms", "context": "Dense retrieval + cross-encoder reranking" },
-    { "label": "Citation Accuracy", "value": "98.1%", "context": "Verified source clinical evidence" }
+    { "label": "Oncology Classes", "value": "10 Types", "context": "Comprehensive test suite covering all 10 major cancers" },
+    { "label": "Clinical Staging", "value": "AJCC 4-Factor", "context": "Deterministic calibrated staging & risk scoring" },
+    { "label": "Safety Guardrails", "value": "100% Medical Strict", "context": "Filters out-of-domain clinical queries" }
   ],
   "caseStudy": {
-    "problem": "Clinical oncologists deal with thousands of complex, unstructured research publications and trial updates, making precise evidence lookup difficult during patient evaluations.",
-    "solution": "Architected an end-to-end RAG system that parses PubMed oncology corpora, performs hybrid dense-sparse retrieval, reranks with cross-encoders, and generates evidence-grounded responses with strict source citations.",
+    "problem": "Clinical oncologists deal with thousands of complex, unstructured NCCN guidelines and diagnostic reports, making rapid evidence-based synthesis and patient risk calculation difficult during patient rounds.",
+    "solution": "Architected an end-to-end precision clinical decision support system combining ChromaDB vector retrieval of NCCN guidelines, multimodal vision OCR for histology and CT scans, deterministic AJCC risk staging, and dual doctor/patient report generation.",
     "pipelineSteps": [
-      "Clinical text ingestion & layout-aware chunking",
-      "Hybrid dense-sparse embedding search (Bi-Encoder + BM25)",
-      "Cross-encoder reranking on top candidates",
-      "Grounded LLM response generation with direct paper DOI citations"
+      {
+        "step": 1,
+        "title": "Clinical Ingestion & Vector Indexing",
+        "description": "Pre-indexing official NCCN guidelines into ChromaDB vector store with clinical layout-aware chunking."
+      },
+      {
+        "step": 2,
+        "title": "Multimodal Pathology & Lab OCR",
+        "description": "Direct optical extraction and visual staging of histology scans and blood biomarkers via Google Gemini Vision."
+      },
+      {
+        "step": 3,
+        "title": "Deterministic AJCC Risk Scoring",
+        "description": "Four-factor mathematical calibration evaluating tumor size, lymph node spread, and pathology grade."
+      },
+      {
+        "step": 4,
+        "title": "Dual-Audience Synthesis",
+        "description": "Generates simultaneously an in-depth Tumor Board report and a compassionate patient-friendly summary with guideline citations."
+      }
     ]
   }
 }
