@@ -217,7 +217,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
           />
 
           {/* Drawer Container */}
-          <div className="fixed top-0 right-0 bottom-0 w-4/5 max-w-xs bg-zinc-900/95 border-l border-zinc-800/80 p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl">
+          <div className="fixed top-0 right-0 bottom-0 w-4/5 max-w-xs bg-zinc-900/95 border-l border-zinc-800/80 p-5 sm:p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl overflow-y-auto">
             <div>
               {/* Drawer Header */}
               <div className="flex items-center justify-between pb-5 border-b border-zinc-800">

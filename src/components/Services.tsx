@@ -233,7 +233,7 @@ export const Services: React.FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
             {sprintMilestones.map((m, mIdx) => (
               <div
                 key={mIdx}

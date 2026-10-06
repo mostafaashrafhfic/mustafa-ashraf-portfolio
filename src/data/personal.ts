@@ -14,7 +14,7 @@ export const PERSONAL_INFO = {
   email: "mostafaashrafhfic@gmail.com",
   phone: "+20 101 063 5632",
   github: "https://github.com/mostafaashrafhfic",
-  linkedin: "https://www.linkedin.com/in/mostafaashrafhfic",
+  linkedin: "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/",
   resumeUrl: "/assets/05_resume/Mustafa-Ashraf-Resume.pdf",
   bio: "Engineering student and AI systems developer focused on building end-to-end Machine Learning pipelines, RAG architectures with strict clinical guardrails, and autonomous agent orchestration. Committed to verifiable proof of work, honest benchmarks, and production-ready microservices.",
   education: {

@@ -67,15 +67,17 @@ export const Contact: React.FC<ContactProps> = ({
     <section id="contact" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Availability & Scarcity Capsule (IMP-37) */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-zinc-900/90 border border-cyan-500/40 text-xs font-mono shadow-lg shadow-cyan-950/40">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+        <div className="flex justify-center mb-8 px-2">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-2xl sm:rounded-full bg-zinc-900/90 border border-cyan-500/40 text-[10px] sm:text-xs font-mono shadow-lg shadow-cyan-950/40 max-w-full text-center">
+            <span className="flex items-center gap-1.5">
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="text-zinc-400">AVAILABILITY:</span>
+              <span className="text-emerald-400 font-bold">2 SLOTS OPEN FOR Q4</span>
             </span>
-            <span className="text-zinc-400">AVAILABILITY:</span>
-            <span className="text-emerald-400 font-bold">2 SLOTS OPEN FOR Q4</span>
-            <span className="text-zinc-600">|</span>
+            <span className="text-zinc-600 hidden sm:inline">|</span>
             <span className="text-cyan-300">24H ARCHITECTURE RESPONSE SLA</span>
           </div>
         </div>
@@ -219,9 +221,9 @@ export const Contact: React.FC<ContactProps> = ({
                   <div className="p-2 rounded-lg bg-zinc-800 text-cyan-400">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <span className="text-[10px] font-mono text-zinc-400 block">Direct Email</span>
-                    <span className="text-xs font-mono text-zinc-200">{PERSONAL_INFO.email}</span>
+                    <span className="text-xs font-mono text-zinc-200 block truncate">{PERSONAL_INFO.email}</span>
                   </div>
                 </div>
                 <button
@@ -289,7 +291,7 @@ export const Contact: React.FC<ContactProps> = ({
         </div>
 
         {/* The Engineering Guarantee (IMP-60) */}
-        <div className="max-w-4xl mx-auto p-8 rounded-2xl bg-zinc-900/90 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20 text-center relative overflow-hidden">
+        <div className="max-w-4xl mx-auto p-5 sm:p-8 rounded-2xl bg-zinc-900/90 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20 text-center relative overflow-hidden">
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-4">
             <ShieldCheck className="w-4 h-4 text-cyan-400" />

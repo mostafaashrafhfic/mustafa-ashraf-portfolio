@@ -15,14 +15,14 @@
     "paperOrArticle": null
   },
   "media": {
-    "thumbnail": "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.png",
-    "architectureDiagram": "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.png",
+    "thumbnail": "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.webp",
+    "architectureDiagram": "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.webp",
     "screenshots": [
-      "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.png",
-      "/assets/03_projects/ecommerce_sentiment/screenshots/03-classification-reports-f1.png",
-      "/assets/03_projects/ecommerce_sentiment/screenshots/05-realtime-sentiment-analyzer.png",
-      "/assets/03_projects/ecommerce_sentiment/screenshots/07-fastapi-backend-config.png",
-      "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.png"
+      "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.webp",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/03-classification-reports-f1.webp",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/05-realtime-sentiment-analyzer.webp",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/07-fastapi-backend-config.webp",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.webp"
     ],
     "demoVideo": null
   },

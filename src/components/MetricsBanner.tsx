@@ -73,24 +73,26 @@ export const MetricsBanner: React.FC = () => {
         </div>
 
         {/* 6-Metric Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
           {stats.map((stat, idx) => {
             const Icon = stat.icon;
             return (
               <div
                 key={idx}
-                className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800/90 border-t-zinc-700/50 hover:border-cyan-500/35 hover:bg-zinc-900/70 transition-all duration-300 group shadow-sm"
+                className="p-3.5 sm:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800/90 border-t-zinc-700/50 hover:border-cyan-500/35 hover:bg-zinc-900/70 transition-all duration-300 group shadow-sm flex flex-col justify-between"
               >
-                <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-cyan-400 mb-3 group-hover:scale-105 group-hover:border-cyan-500/40 transition-all">
-                  <Icon className="w-4 h-4" />
+                <div>
+                  <div className="w-8 h-8 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-cyan-400 mb-2.5 sm:mb-3 group-hover:scale-105 group-hover:border-cyan-500/40 transition-all">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <div className="text-xl sm:text-2xl lg:text-3xl font-mono font-bold text-zinc-50 mb-1 tracking-tight truncate">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs font-semibold text-zinc-200 mb-0.5">
+                    {stat.label}
+                  </div>
                 </div>
-                <div className="text-2xl sm:text-3xl font-mono font-bold text-zinc-50 mb-1 tracking-tight">
-                  {stat.value}
-                </div>
-                <div className="text-xs font-semibold text-zinc-200 mb-0.5">
-                  {stat.label}
-                </div>
-                <div className="text-[11px] text-zinc-400 font-sans leading-snug">
+                <div className="text-[10px] sm:text-[11px] text-zinc-400 font-sans leading-snug mt-1">
                   {stat.subtext}
                 </div>
               </div>

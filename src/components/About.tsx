@@ -90,12 +90,17 @@ export const About: React.FC = () => {
             <div className="glass-panel rounded-2xl p-6 border border-zinc-800/80 relative overflow-hidden group">
               {/* Profile Image with subtle high-tech chamfered border (IMP-17) */}
               <div className="relative aspect-square max-w-[280px] mx-auto rounded-2xl overflow-hidden mb-6 border border-zinc-700/80 shadow-2xl p-1 bg-gradient-to-br from-cyan-500/20 via-zinc-800 to-zinc-900">
-                <img
-                  src="/assets/02_profile/profile-main.jpg"
-                  alt="Mustafa Ashraf"
-                  className="w-full h-full object-cover object-top rounded-xl filter contrast-105 group-hover:scale-102 transition-all duration-500"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet="/assets/02_profile/profile-main.webp" type="image/webp" />
+                  <img
+                    src="/assets/02_profile/profile-main.jpg"
+                    alt="Mustafa Ashraf"
+                    width="280"
+                    height="280"
+                    className="w-full h-full object-cover object-top rounded-xl filter contrast-105 group-hover:scale-102 transition-all duration-500"
+                    loading="lazy"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-300 bg-zinc-900/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-zinc-700/60">
                   <span>Mustafa Ashraf</span>
@@ -226,8 +231,8 @@ export const About: React.FC = () => {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs font-mono">
+          <div className="overflow-x-auto pb-2">
+            <table className="w-full text-left text-xs font-mono min-w-[540px]">
               <thead>
                 <tr className="border-b border-zinc-800 text-zinc-400 pb-2">
                   <th className="py-2.5 pr-4 font-semibold uppercase tracking-wider text-[11px]">Technology Domain</th>

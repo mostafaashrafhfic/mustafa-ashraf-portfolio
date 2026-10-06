@@ -32,8 +32,8 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Center: Notice */}
-          <div className="text-center text-zinc-500 text-[11px] flex items-center justify-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <div className="text-center text-zinc-500 text-[10px] sm:text-[11px] flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
             <span>Production Architecture • 100% CI/CD Tested • Cairo (Remote-Ready)</span>
           </div>
 

@@ -36,7 +36,7 @@
 ---
 
 ## 4. 🎬 وسائط فيديو الهيرو (`assets/06_hero_video/`)
-1. `hero-background.mp4` — فيديو الخلفية المتحرك.
-2. `hero-poster.jpg` — صورة الـ Poster البديلة فائقة السرعة.
-3. `veo-flow-generation-interface.png` — واجهة إنتاج وتوليد الفيديو في Google Veo / Flow.
-4. `neural-core-convergence-frame.png` — الإطار عالي الدقة للنواة العصبية.
+1. `hero-background.webm` — فيديو الخلفية عالي الجودة للديسكتوب (WebM VP9).
+2. `hero-background-opt.mp4` — فيديو الخلفية القياسي المحسن للديسكتوب (H.264).
+3. `hero-background-mobile.mp4` — فيديو خفيف مخصص ومضغوط للموبايل (720x406 / < 1MB).
+4. `hero-poster.webp` / `hero-poster.jpg` — صور الـ Poster البديلة فائقة السرعة للتحميل الفوري.

@@ -64,7 +64,7 @@ export const Projects: React.FC = () => {
           </div>
 
           {/* Primary Track Filter Pills */}
-          <div className="flex items-center gap-2 bg-zinc-900/80 p-1.5 rounded-xl border border-zinc-800 self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 bg-zinc-900/80 p-1.5 rounded-xl border border-zinc-800 self-start md:self-auto max-w-full">
             <button
               onClick={() => setSelectedTrack('all')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${

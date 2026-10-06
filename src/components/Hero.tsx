@@ -31,29 +31,29 @@ export const Hero: React.FC = () => {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/assets/06_hero_video/hero-poster.webp"
           onLoadedData={() => setVideoLoaded(true)}
-          className={`w-full h-full object-cover object-center transition-opacity duration-1000 scale-105 ${
-            videoLoaded ? 'opacity-30' : 'opacity-15'
+          className={`w-full h-full object-cover object-center transition-opacity duration-1000 scale-105 pointer-events-none ${
+            videoLoaded ? 'opacity-50' : 'opacity-25'
           }`}
         >
+          <source src="/assets/06_hero_video/hero-background-mobile.mp4" type="video/mp4" media="(max-width: 768px)" />
           <source src="/assets/06_hero_video/hero-background.webm" type="video/webm" />
           <source src="/assets/06_hero_video/hero-background-opt.mp4" type="video/mp4" />
-          <source src="/assets/06_hero_video/hero-background.mp4" type="video/mp4" />
         </video>
 
-        {/* Ambient Dark Overlays for Readability & High Contrast */}
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/90 via-zinc-950/75 to-zinc-950" />
-        <div className="absolute inset-0 bg-radial-gradient" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-15" />
+        {/* Ambient Dark Overlays for Readability & High Contrast (balanced +20% clarity) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-950/60 to-zinc-950" />
+        <div className="absolute inset-0 bg-radial-gradient opacity-90" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
       </div>
 
       {/* Main Content Container */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         {/* Telemetry Status Capsule (IMP-14) */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/85 border border-zinc-800 text-zinc-300 text-xs font-mono mb-6 backdrop-blur-md shadow-sm">
-          <span className="flex h-2 w-2 relative">
+        <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-zinc-900/85 border border-zinc-800 text-zinc-300 text-[11px] sm:text-xs font-mono mb-6 backdrop-blur-md shadow-sm max-w-full">
+          <span className="flex h-2 w-2 relative shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
@@ -62,7 +62,7 @@ export const Hero: React.FC = () => {
           <span className="text-zinc-700 hidden sm:inline">|</span>
           <span className="text-zinc-500 hidden sm:inline">LOCATION:</span>
           <span className="text-zinc-200 hidden sm:inline">CAIRO (REMOTE-READY)</span>
-          <span className="text-zinc-700">•</span>
+          <span className="text-zinc-700 hidden sm:inline">•</span>
           <span className="text-cyan-400 flex items-center gap-1 font-sans font-medium">
             <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" /> Open For Projects
           </span>
@@ -166,8 +166,8 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Core Pillars Quick Bar with Balanced Typography (IMP-20) */}
-        <div className="pt-6 border-t border-zinc-800/80 w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-3 text-left">
-          <div className="p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800/90 hover:border-cyan-500/30 transition-colors">
+        <div className="pt-6 border-t border-zinc-800/80 w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 text-left">
+          <div className="p-3 sm:p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800/90 hover:border-cyan-500/30 transition-colors">
             <span className="text-[10px] font-mono text-cyan-400/90 block mb-1">01 // SPECIALTY</span>
             <span className="text-xs sm:text-sm font-semibold text-zinc-200 block">Clinical RAG Systems</span>
             <span className="text-[11px] text-zinc-400 block mt-0.5 font-sans">Oncology NCCN Retrieval</span>

@@ -15,15 +15,15 @@
     "paperOrArticle": null
   },
   "media": {
-    "thumbnail": "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.png",
-    "architectureDiagram": "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.png",
+    "thumbnail": "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.webp",
+    "architectureDiagram": "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.webp",
     "screenshots": [
-      "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.png",
-      "/assets/03_projects/oncorag/screenshots/02-nccn-guidelines-retrieval.png",
-      "/assets/03_projects/oncorag/screenshots/03-oncology-case-synthesis.png",
-      "/assets/03_projects/oncorag/screenshots/04-doctor-patient-reports.png",
-      "/assets/03_projects/oncorag/screenshots/05-guideline-json-editor.png",
-      "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.png"
+      "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.webp",
+      "/assets/03_projects/oncorag/screenshots/02-nccn-guidelines-retrieval.webp",
+      "/assets/03_projects/oncorag/screenshots/03-oncology-case-synthesis.webp",
+      "/assets/03_projects/oncorag/screenshots/04-doctor-patient-reports.webp",
+      "/assets/03_projects/oncorag/screenshots/05-guideline-json-editor.webp",
+      "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.webp"
     ],
     "demoVideo": null
   },

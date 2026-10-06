@@ -91,10 +91,10 @@ export const ProblemsSolved: React.FC = () => {
                 className="p-6 sm:p-7 rounded-2xl bg-zinc-900/40 border border-zinc-800/90 border-t-zinc-700/50 hover:border-zinc-700 transition-all flex flex-col justify-between shadow-sm"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <span className="text-[11px] font-mono text-amber-400 bg-amber-950/40 border border-amber-800/50 px-2.5 py-1 rounded flex items-center gap-1.5">
-                      <AlertTriangle className="w-3 h-3 text-amber-400" />
-                      {prob.symptom}
+                      <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+                      <span>{prob.symptom}</span>
                     </span>
                     <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-800/60 px-2.5 py-1 rounded">
                       {prob.deliverableBadge}
@@ -179,22 +179,22 @@ export const ProblemsSolved: React.FC = () => {
                   <span className="text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">Engineered AI System</span>
                   <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800/60">Mustafa Ashraf Architecture</span>
                 </div>
-                <div className="space-y-2 text-xs font-mono">
-                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
-                    <span>01. Ingestion: OCR & layout chunking</span>
-                    <span className="text-cyan-400 text-[10px]">PARSED</span>
+                <div className="space-y-2 text-[11px] sm:text-xs font-mono">
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between gap-2">
+                    <span className="truncate">01. Ingestion: OCR & layout chunking</span>
+                    <span className="text-cyan-400 text-[10px] shrink-0 font-bold">PARSED</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
-                    <span>02. Vector Index: ChromaDB hybrid</span>
-                    <span className="text-cyan-400 text-[10px]">INDEXED</span>
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between gap-2">
+                    <span className="truncate">02. Vector Index: ChromaDB hybrid</span>
+                    <span className="text-cyan-400 text-[10px] shrink-0 font-bold">INDEXED</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
-                    <span>03. Orchestration: LangGraph router</span>
-                    <span className="text-cyan-400 text-[10px]">ROUTED</span>
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between gap-2">
+                    <span className="truncate">03. Orchestration: LangGraph router</span>
+                    <span className="text-cyan-400 text-[10px] shrink-0 font-bold">ROUTED</span>
                   </div>
-                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
-                    <span>04. Guardrails: Schema & hallucination</span>
-                    <span className="text-emerald-400 text-[10px]">VERIFIED</span>
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between gap-2">
+                    <span className="truncate">04. Guardrails: Schema & hallucination</span>
+                    <span className="text-emerald-400 text-[10px] shrink-0 font-bold">VERIFIED</span>
                   </div>
                 </div>
               </div>
