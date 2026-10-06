@@ -1,0 +1,67 @@
+{
+  "id": "womens-clothing-sentiment",
+  "slug": "womens-clothing-sentiment",
+  "title": "Women's Clothing Sentiment Intelligence & Benchmarking Platform",
+  "category": "NLP & Model Evaluation",
+  "track": "ai",
+  "featured": true,
+  "status": "Production-Ready",
+  "tagline": "Production-grade NLP sentiment analysis platform benchmarking 19 models across classical, gradient boosted, and fine-tuned transformer architectures on 23k+ reviews.",
+  "role": "NLP & Machine Learning Engineer",
+  "timeline": "Completed",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic/womens-clothing-sentiment",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.png",
+    "architectureDiagram": "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.png",
+    "screenshots": [
+      "/assets/03_projects/ecommerce_sentiment/screenshots/02-19-models-benchmark-matrix.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/03-classification-reports-f1.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/05-realtime-sentiment-analyzer.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/07-fastapi-backend-config.png",
+      "/assets/03_projects/ecommerce_sentiment/screenshots/08-project-directory-tree.png"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python 3.10+", "category": "Language" },
+    { "name": "FastAPI", "category": "Inference Microservice" },
+    { "name": "Scikit-Learn & LightGBM", "category": "Classical & Boosted ML" },
+    { "name": "PyTorch & Transformers", "category": "Deep Learning / DeBERTa" },
+    { "name": "Docker", "category": "Containerization" }
+  ],
+  "metrics": [
+    { "label": "Evaluated Models", "value": "19 Models", "context": "Comprehensive benchmark across binary & 3-class suites" },
+    { "label": "Dataset Scale", "value": "23,486 Reviews", "context": "Rigorous stratified 80/20 train/test evaluation" },
+    { "label": "Inference Speed", "value": "~4ms", "context": "Sub-second startup with thread-safe model caching" }
+  ],
+  "caseStudy": {
+    "problem": "E-commerce retailers struggle to process high volumes of noisy, unstructured customer reviews, missing critical early signals regarding product defect rates, customer dissatisfaction, and sizing feedback.",
+    "solution": "Built a scalable NLP platform supporting both 3-Class Multiclass and 2-Class Binary sentiment modeling, benchmarking 19 distinct architectures including LightGBM hybrid tabular+text pipelines and DeBERTa transformers, deployed with sub-second cached inference.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Dual Formulation & Text Preprocessing",
+        "description": "Rigorous cleaning, tokenization, and dataset partitioning for binary (19.8k) and multiclass (22.6k) reviews."
+      },
+      {
+        "step": 2,
+        "title": "Dual-Channel TF-IDF & Hybrid Tabular Pipeline",
+        "description": "Extracting unigram/bigram sparse features coupled with structured review metadata (Age, Rating, Recommendations)."
+      },
+      {
+        "step": 3,
+        "title": "Multi-Model Systematic Benchmarking",
+        "description": "Trained and evaluated 19 algorithms spanning Logistic Regression, LinearSVC, Ensembles, LightGBM, and Transformers."
+      },
+      {
+        "step": 4,
+        "title": "Calibrated Inference Microservice",
+        "description": "FastAPI production service serving sub-second calibrated class probability distributions and visual telemetry."
+      }
+    ]
+  }
+}

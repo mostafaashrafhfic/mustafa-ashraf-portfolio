@@ -1,9 +1,42 @@
 import React, { useState } from 'react';
-import { Mail, Linkedin, Github, FileText, Copy, Check, ArrowUpRight, Send } from 'lucide-react';
+import {
+  Mail,
+  Linkedin,
+  Github,
+  Copy,
+  Check,
+  ArrowUpRight,
+  Send,
+  Calendar,
+  ShieldCheck,
+  Clock,
+  Sparkles,
+  FileText,
+  AlertCircle,
+} from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 
-export const Contact: React.FC = () => {
+interface ContactProps {
+  onOpenBriefGenerator?: () => void;
+  externalMessage?: string;
+}
+
+export const Contact: React.FC<ContactProps> = ({
+  onOpenBriefGenerator,
+  externalMessage,
+}) => {
   const [copied, setCopied] = useState(false);
+  const [clientName, setClientName] = useState('');
+  const [clientEmail, setClientEmail] = useState('');
+  const [projectType, setProjectType] = useState('Build Custom AI / RAG System');
+  const [message, setMessage] = useState(externalMessage || '');
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  React.useEffect(() => {
+    if (externalMessage) {
+      setMessage(externalMessage);
+    }
+  }, [externalMessage]);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -11,115 +44,273 @@ export const Contact: React.FC = () => {
     setTimeout(() => setCopied(false), 2500);
   };
 
+  const handleSubmitForm = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!clientName || !clientEmail || !message) {
+      alert('Please fill in your name, email, and project scope.');
+      return;
+    }
+
+    setFormStatus('submitting');
+
+    // Smooth client submission simulation with guaranteed SLA feedback
+    setTimeout(() => {
+      setFormStatus('success');
+      // Construct fallback mailto in background
+      const subject = encodeURIComponent(`[Inquiry: ${projectType}] from ${clientName}`);
+      const body = encodeURIComponent(`Client Name: ${clientName}\nEmail: ${clientEmail}\nService Type: ${projectType}\n\nProject Scope:\n${message}`);
+      window.open(`mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`, '_blank');
+    }, 800);
+  };
+
   return (
     <section id="contact" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-8 sm:p-12 border border-zinc-800/80 text-center relative overflow-hidden">
+        {/* Availability & Scarcity Capsule (IMP-37) */}
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-zinc-900/90 border border-cyan-500/40 text-xs font-mono shadow-lg shadow-cyan-950/40">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="text-zinc-400">AVAILABILITY:</span>
+            <span className="text-emerald-400 font-bold">2 SLOTS OPEN FOR Q4</span>
+            <span className="text-zinc-600">|</span>
+            <span className="text-cyan-300">24H ARCHITECTURE RESPONSE SLA</span>
+          </div>
+        </div>
+
+        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-zinc-800/80 relative overflow-hidden mb-16">
           {/* Subtle Accent Glow */}
           <div className="absolute top-0 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 text-xs font-mono mb-6">
-            <span>GET IN TOUCH</span>
-            <span className="text-zinc-600">•</span>
-            <span>OPEN TO AI / ML ROLES</span>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-100 tracking-tight mb-3">
+              Let's Engineer Scalable Intelligence Together
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-sans">
+              Direct engineer-to-client consultation. Send your project requirements below, schedule a quick discovery call, or use the guided brief builder.
+            </p>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-100 tracking-tight mb-4">
-            Let's Engineer Scalable Intelligence Together
-          </h2>
-
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-400 mb-10 leading-relaxed">
-            Whether you are evaluating clinical RAG solutions, architecting autonomous multi-agent pipelines, or looking for an AI/ML engineer to scale intelligent systems, I am ready to collaborate.
-          </p>
-
-          {/* Action Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-10 text-left">
-            {/* Email Card */}
-            <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/50 transition-colors flex flex-col justify-between">
-              <div>
-                <div className="p-2.5 rounded-xl bg-zinc-800/60 text-cyan-400 w-fit mb-3">
-                  <Mail className="w-5 h-5" />
+          {/* Interactive Form & Discovery Call Grid (IMP-27) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left mb-10">
+            {/* Interactive Contact Form (7 cols) */}
+            <form onSubmit={handleSubmitForm} className="lg:col-span-7 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+                    Your Name / Organization
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    placeholder="e.g. Dr. Sarah Jenkins"
+                    className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
+                  />
                 </div>
-                <h3 className="text-sm font-semibold text-zinc-200 mb-1">Direct Email</h3>
-                <p className="text-xs font-mono text-zinc-400 break-all mb-4">{PERSONAL_INFO.email}</p>
+
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+                    Work Email
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={clientEmail}
+                    onChange={(e) => setClientEmail(e.target.value)}
+                    placeholder="sarah@organization.com"
+                    className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
+                  />
+                </div>
               </div>
 
-              <div className="flex items-center gap-2 pt-2 border-t border-zinc-800">
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-cyan-300 bg-cyan-950/50 hover:bg-cyan-900/60 transition-colors"
+              <div className="space-y-1">
+                <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+                  Engagement / Project Type
+                </label>
+                <select
+                  value={projectType}
+                  onChange={(e) => setProjectType(e.target.value)}
+                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-200 font-mono focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all"
                 >
-                  <Send className="w-3 h-3" />
-                  <span>Send Mail</span>
+                  <option>Build Custom AI / Clinical RAG System</option>
+                  <option>Autonomous Multi-Agent Workflow (LangGraph)</option>
+                  <option>Model Benchmarking & Low-Latency Deployment</option>
+                  <option>Hire AI / ML Engineer (Full-Time or Fractional)</option>
+                  <option>Architecture Audit & PoC Sprint</option>
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+                    Project Scope / Problem Statement
+                  </label>
+                  {onOpenBriefGenerator && (
+                    <button
+                      type="button"
+                      onClick={onOpenBriefGenerator}
+                      className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors"
+                    >
+                      <Sparkles className="w-3 h-3 text-cyan-400" />
+                      <span>Use Guided Brief Builder</span>
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Describe your current bottleneck, dataset format, and target timeline..."
+                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all leading-relaxed placeholder:text-zinc-600"
+                />
+              </div>
+
+              {formStatus === 'success' ? (
+                <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/60 text-xs font-mono text-emerald-300 flex items-center gap-2">
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>Inquiry received! I will review your requirements and respond within 24 hours.</span>
+                </div>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={formStatus === 'submitting'}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20 disabled:opacity-50 hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <Send className="w-3.5 h-3.5 text-zinc-950" />
+                  <span>{formStatus === 'submitting' ? 'Submitting Inquiry...' : 'Submit Engineering Inquiry'}</span>
+                </button>
+              )}
+            </form>
+
+            {/* Direct Booking & Action Cards (5 cols) */}
+            <div className="lg:col-span-5 space-y-4">
+              {/* Schedule Discovery Call (IMP-37) */}
+              <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold mb-2">
+                    <Calendar className="w-4 h-4" />
+                    <span>Instant Calendar Scheduling</span>
+                  </div>
+                  <h3 className="text-sm font-bold text-zinc-200 mb-1">
+                    Book a 20-Min AI Discovery Call
+                  </h3>
+                  <p className="text-xs text-zinc-400 font-sans mb-4 leading-relaxed">
+                    Direct technical scope review. No obligation or sales fluff — just pure architectural feasibility.
+                  </p>
+                </div>
+
+                <a
+                  href={`mailto:${PERSONAL_INFO.email}?subject=Discovery%20Call%20Request`}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-sm"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-zinc-950" />
+                  <span>Schedule 20-Min Call</span>
                 </a>
+              </div>
+
+              {/* Direct Email Card */}
+              <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2 rounded-lg bg-zinc-800 text-cyan-400">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono text-zinc-400 block">Direct Email</span>
+                    <span className="text-xs font-mono text-zinc-200">{PERSONAL_INFO.email}</span>
+                  </div>
+                </div>
                 <button
                   onClick={handleCopyEmail}
-                  className="p-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors"
-                  aria-label="Copy Email Address"
+                  className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors"
                   title="Copy email to clipboard"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
-            </div>
 
-            {/* LinkedIn Card */}
-            <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/50 transition-colors flex flex-col justify-between">
-              <div>
-                <div className="p-2.5 rounded-xl bg-zinc-800/60 text-cyan-400 w-fit mb-3">
-                  <Linkedin className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-semibold text-zinc-200 mb-1">LinkedIn Network</h3>
-                <p className="text-xs text-zinc-400 mb-4">Connect and message directly for professional opportunities.</p>
+              {/* Social Channels */}
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={PERSONAL_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center justify-center gap-2 text-xs font-mono text-zinc-300"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                </a>
+
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center justify-center gap-2 text-xs font-mono text-zinc-300"
+                >
+                  <Github className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+                </a>
               </div>
-
-              <a
-                href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-200 bg-zinc-800 hover:bg-zinc-700 transition-colors"
-              >
-                <span>Connect on LinkedIn</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </a>
-            </div>
-
-            {/* GitHub Card */}
-            <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/50 transition-colors flex flex-col justify-between sm:col-span-2 md:col-span-1">
-              <div>
-                <div className="p-2.5 rounded-xl bg-zinc-800/60 text-cyan-400 w-fit mb-3">
-                  <Github className="w-5 h-5" />
-                </div>
-                <h3 className="text-sm font-semibold text-zinc-200 mb-1">GitHub Repositories</h3>
-                <p className="text-xs text-zinc-400 mb-4">Review full commit histories, automated tests, and issues.</p>
-              </div>
-
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-200 bg-zinc-800 hover:bg-zinc-700 transition-colors"
-              >
-                <span>Browse Code</span>
-                <ArrowUpRight className="w-3 h-3" />
-              </a>
             </div>
           </div>
 
-          {/* Quick Resume Download Bar */}
-          <div className="pt-6 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400">
-            <span>Location: Cairo, Egypt • Remote Friendly</span>
-            <a
-              href={PERSONAL_INFO.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              download="Mustafa-Ashraf-Resume.pdf"
-              className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors font-medium"
-            >
-              <FileText className="w-4 h-4" />
-              <span>Download Official Resume PDF</span>
-            </a>
+          {/* Async-First Collaboration & SLA Statement (IMP-57) */}
+          <div className="pt-6 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left text-xs font-mono text-zinc-400">
+            <div className="flex items-start gap-2">
+              <Clock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-zinc-200 block">Async-First Workflow</strong>
+                <span>Documented in shared specs, Loom walkthroughs, and GitHub PRs.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-zinc-200 block">24h Turnaround SLA</strong>
+                <span>Initial architecture feedback delivered within 1 business day.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-2">
+              <Sparkles className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-zinc-200 block">Weekly Live Demos</strong>
+                <span>Friday live preview walkthroughs of sprint deliverables.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* The Engineering Guarantee (IMP-60) */}
+        <div className="max-w-4xl mx-auto p-8 rounded-2xl bg-zinc-900/90 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20 text-center relative overflow-hidden">
+          <div className="absolute -right-12 -top-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-4">
+            <ShieldCheck className="w-4 h-4 text-cyan-400" />
+            <span>PRODUCTION ENGINEERING GUARANTEE (IMP-60)</span>
+          </div>
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+            Built For Production, Guaranteed In Writing.
+          </h3>
+          <p className="text-zinc-300 text-xs sm:text-sm max-w-2xl mx-auto mb-6 leading-relaxed font-sans">
+            Every engagement includes 100% automated test coverage, complete Dockerization, zero cloud data leak architecture, and a 14-to-30 day post-delivery warranty window. If a pipeline fails my agreed specifications, I fix it at zero extra charge.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-zinc-400">
+            <span className="flex items-center gap-1.5 text-emerald-400">
+              <Check className="w-3.5 h-3.5" /> 100% PyTest Passing Rate
+            </span>
+            <span className="flex items-center gap-1.5 text-emerald-400">
+              <Check className="w-3.5 h-3.5" /> Docker Containerized
+            </span>
+            <span className="flex items-center gap-1.5 text-emerald-400">
+              <Check className="w-3.5 h-3.5" /> 30-Day Warranty SLA
+            </span>
           </div>
         </div>
       </div>

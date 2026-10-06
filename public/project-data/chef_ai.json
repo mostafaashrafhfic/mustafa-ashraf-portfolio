@@ -1,0 +1,71 @@
+{
+  "id": "chef-ai-pro",
+  "slug": "chef-ai-pro",
+  "title": "Chef AI Pro 2.0: Executive Culinary & Nutrition AI Agent",
+  "category": "Agentic AI & LLM Systems",
+  "track": "automation",
+  "featured": true,
+  "status": "Production-Ready",
+  "tagline": "Stateful agentic culinary intelligence platform powered by Google Gemini, LangGraph, multimodal fridge vision, and interactive 3D UI.",
+  "role": "AI Systems Engineer & Full-Stack Developer",
+  "timeline": "Completed",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/chef_ai/screenshots/01-executive-chef-studio.png",
+    "architectureDiagram": "/assets/03_projects/chef_ai/screenshots/10-langgraph-agent-code.png",
+    "screenshots": [
+      "/assets/03_projects/chef_ai/screenshots/01-executive-chef-studio.png",
+      "/assets/03_projects/chef_ai/screenshots/02-nutrition-macro-calculator.png",
+      "/assets/03_projects/chef_ai/screenshots/03-generated-recipe-plan.png",
+      "/assets/03_projects/chef_ai/screenshots/04-step-by-step-cooking-mode.png",
+      "/assets/03_projects/chef_ai/screenshots/05-agentic-reasoning-interface.png",
+      "/assets/03_projects/chef_ai/screenshots/07-multimodal-fridge-prompt.png",
+      "/assets/03_projects/chef_ai/screenshots/10-langgraph-agent-code.png"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python 3.11+", "category": "Language" },
+    { "name": "Google Gemini", "category": "Multimodal LLM" },
+    { "name": "LangChain & LangGraph", "category": "Agentic Orchestration" },
+    { "name": "FastAPI", "category": "Async Backend" },
+    { "name": "Tavily Search API", "category": "Web Grounding" },
+    { "name": "SQLAlchemy 2.0 & Redis", "category": "Persistence & Caching" },
+    { "name": "Docker", "category": "Containerization" }
+  ],
+  "metrics": [
+    { "label": "Automated Tests", "value": "48 / 48 Passed", "context": "Comprehensive unit & integration test coverage" },
+    { "label": "Security Suite", "value": "JWT + Fernet", "context": "Token rotation, PBKDF2 hashing, and rate limiting" },
+    { "label": "Agentic Control", "value": "Instant Stop", "context": "Real-time generation abort via AbortController" }
+  ],
+  "caseStudy": {
+    "problem": "Users struggle with unstructured meal preparation, ingredient waste, nutritional miscalculations, and rigid static recipe databases that cannot adapt dynamically to available ingredients or dietary restrictions.",
+    "solution": "Built an interactive agentic culinary studio combining LangGraph stateful reasoning, Google Gemini multimodal vision to scan fridge contents, automated nutrition/macro calculations, live Tavily web recipe discovery, and enterprise security with a developer dashboard.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Multimodal Ingredient Ingestion",
+        "description": "Users upload fridge images or enter available pantry items for real-time visual recognition."
+      },
+      {
+        "step": 2,
+        "title": "Stateful Agentic Reasoning (LangGraph)",
+        "description": "Agent coordinates ingredient compatibility, nutritional macro balance, dietary constraints, and local cost estimates."
+      },
+      {
+        "step": 3,
+        "title": "Web Recipe Grounding (Tavily)",
+        "description": "Cross-verifies specialized recipes against world-class culinary sources when needed."
+      },
+      {
+        "step": 4,
+        "title": "Interactive Execution & Safety",
+        "description": "Renders real-time cooking steps with a live ticker, interactive 3D chef, and instant abort control."
+      }
+    ]
+  }
+}

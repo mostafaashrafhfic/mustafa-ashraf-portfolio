@@ -1,0 +1,241 @@
+import React from 'react';
+import { AlertTriangle, ArrowRight, CheckCircle2, ShieldCheck, Database, Cpu, Bot, Zap, Sparkles } from 'lucide-react';
+
+interface DiagnosticProblem {
+  id: string;
+  symptom: string;
+  painPoint: string;
+  solutionTitle: string;
+  engineeringApproach: string;
+  deliverableBadge: string;
+  icon: React.ElementType;
+}
+
+export const ProblemsSolved: React.FC = () => {
+  const problems: DiagnosticProblem[] = [
+    {
+      id: 'rag-chaos',
+      symptom: 'Symptom 01 // Unstructured Data Deluge',
+      painPoint: 'Your team drowns in thousands of unsearchable PDFs, medical guidelines, or internal docs — losing 3-4 hours daily manually hunting for facts.',
+      solutionTitle: 'Hybrid Semantic RAG Knowledge Base',
+      engineeringApproach: 'Private in-memory/vector indexing (ChromaDB), layout-aware chunking, BM25 + dense re-ranking, and strict citation traceability with zero cloud data leaks.',
+      deliverableBadge: 'Sub-Second Local Search',
+      icon: Database,
+    },
+    {
+      id: 'jupyter-graveyard',
+      symptom: 'Symptom 02 // The "Notebook-Only" Trap',
+      painPoint: 'Your prototype works inside a Jupyter Notebook, but crashes on concurrent requests, has zero API schema validation, and cannot be deployed to customers.',
+      solutionTitle: 'Production API Microservice Architecture',
+      engineeringApproach: 'FastAPI asynchronous wrappers, Pydantic strict data contracts, Docker containerization, health check endpoints, and automated regression testing.',
+      deliverableBadge: 'Zero Downtime Deployment',
+      icon: Cpu,
+    },
+    {
+      id: 'manual-drudgery',
+      symptom: 'Symptom 03 // Expensive Manual Operations',
+      painPoint: 'Repetitive human workflows (multi-step data enrichment, recipe generation, image parsing) drain engineering hours and introduce human oversight errors.',
+      solutionTitle: 'Autonomous LangGraph Multi-Agent Workflows',
+      engineeringApproach: 'Cyclical state machines with deterministic tool execution (Tavily, Vision OCR), circuit-breaker fallbacks, and strict abort-signal cancellation.',
+      deliverableBadge: 'Autonomous State Routing',
+      icon: Bot,
+    },
+    {
+      id: 'blind-llm-spend',
+      symptom: 'Symptom 04 // Skyrocketing Cloud API Invoices',
+      painPoint: 'Using generic $20/million-token frontier models for classification or sentiment tasks that could run 100x faster and free locally on CPU/ONNX.',
+      solutionTitle: 'Systematic Model Benchmarking & Quantization',
+      engineeringApproach: '19-model empirical matrix (DeBERTa-v3, RoBERTa, DistilBERT, BiLSTM) fine-tuned and quantized to achieve <4ms inference with $0 per-token cloud costs.',
+      deliverableBadge: '90%+ Cost Reduction',
+      icon: Zap,
+    },
+  ];
+
+  return (
+    <section id="problems" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="flex items-center gap-3 mb-4">
+          <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
+            SECTION 02
+          </span>
+          <span className="text-zinc-500 font-mono text-sm">// PROBLEM DIAGNOSTICS & VALUE CREATION</span>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
+              Enterprise Problems I Solve
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+              Most AI initiatives stall between research notebooks and real-world deployment. I bridge the gap by engineering resilient, production-ready systems designed for operational ROI.
+            </p>
+          </div>
+
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20 self-start md:self-auto"
+          >
+            <span>Have a Specific Problem? Let's Talk</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        {/* 2x2 Problem Diagnostics Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+          {problems.map((prob) => {
+            const Icon = prob.icon;
+            return (
+              <div
+                key={prob.id}
+                className="p-6 sm:p-7 rounded-2xl bg-zinc-900/40 border border-zinc-800/90 border-t-zinc-700/50 hover:border-zinc-700 transition-all flex flex-col justify-between shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-[11px] font-mono text-amber-400 bg-amber-950/40 border border-amber-800/50 px-2.5 py-1 rounded flex items-center gap-1.5">
+                      <AlertTriangle className="w-3 h-3 text-amber-400" />
+                      {prob.symptom}
+                    </span>
+                    <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-800/60 px-2.5 py-1 rounded">
+                      {prob.deliverableBadge}
+                    </span>
+                  </div>
+
+                  <p className="text-sm font-medium text-zinc-300 mb-6 leading-relaxed italic">
+                    "{prob.painPoint}"
+                  </p>
+
+                  <div className="pt-4 border-t border-zinc-800/80">
+                    <div className="flex items-center gap-2 mb-2">
+                      <div className="p-1.5 rounded-lg bg-cyan-950/60 border border-cyan-800/60 text-cyan-400">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                      <h4 className="text-sm font-semibold text-zinc-100">
+                        {prob.solutionTitle}
+                      </h4>
+                    </div>
+                    <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+                      {prob.engineeringApproach}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Before / After AI Transformation Workflow Diagram (IMP-52) */}
+        <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/90 relative overflow-hidden shadow-xl">
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
+            <div>
+              <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
+                // Transformation Architecture
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-100">
+                Before & After: The Engineering Transformation
+              </h3>
+            </div>
+            <span className="hidden sm:inline-flex text-xs font-mono text-zinc-400 bg-zinc-800/80 px-3 py-1 rounded-full border border-zinc-700/80">
+              End-to-End Pipeline Modernization
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            {/* Column 1: Legacy Chaos */}
+            <div className="p-5 rounded-xl bg-zinc-950/80 border border-red-950/70 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono text-red-400 font-bold uppercase tracking-wider">Legacy Workflow</span>
+                  <span className="text-[10px] font-mono text-red-400 bg-red-950/60 px-2 py-0.5 rounded border border-red-900/50">High Friction</span>
+                </div>
+                <ul className="space-y-2.5 text-xs text-zinc-400">
+                  <li className="flex items-start gap-2">
+                    <span className="text-red-400 font-bold shrink-0">✕</span>
+                    <span>Fragmented internal PDFs & manual keyword searching</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-red-400 font-bold shrink-0">✕</span>
+                    <span>3 to 4 hours daily lost per specialist on research</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-red-400 font-bold shrink-0">✕</span>
+                    <span>18%+ human error rate on guideline synthesis</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-red-400 font-bold shrink-0">✕</span>
+                    <span>Zero automated audit logs or verifiable citations</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">
+                Outcome: Slow operations, high cost, compliance risk
+              </div>
+            </div>
+
+            {/* Column 2: Engineered Pipeline */}
+            <div className="p-5 rounded-xl bg-cyan-950/20 border border-cyan-500/35 flex flex-col justify-between shadow-lg shadow-cyan-950/30">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono text-cyan-300 font-bold uppercase tracking-wider">Engineered AI System</span>
+                  <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800/60">Mustafa Ashraf Architecture</span>
+                </div>
+                <div className="space-y-2 text-xs font-mono">
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
+                    <span>01. Ingestion: OCR & layout chunking</span>
+                    <span className="text-cyan-400 text-[10px]">PARSED</span>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
+                    <span>02. Vector Index: ChromaDB hybrid</span>
+                    <span className="text-cyan-400 text-[10px]">INDEXED</span>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
+                    <span>03. Orchestration: LangGraph router</span>
+                    <span className="text-cyan-400 text-[10px]">ROUTED</span>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-zinc-900/85 border border-zinc-800 text-zinc-300 flex items-center justify-between">
+                    <span>04. Guardrails: Schema & hallucination</span>
+                    <span className="text-emerald-400 text-[10px]">VERIFIED</span>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 pt-3 border-t border-cyan-800/40 text-[11px] font-mono text-cyan-400">
+                Delivery: 100% async FastAPI microservice
+              </div>
+            </div>
+
+            {/* Column 3: High-ROI Outcome */}
+            <div className="p-5 rounded-xl bg-zinc-950/80 border border-emerald-950/70 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">Production Result</span>
+                  <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-900/50">Enterprise ROI</span>
+                </div>
+                <ul className="space-y-2.5 text-xs text-zinc-300">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span><strong>&lt;420ms</strong> sub-second retrieval across 10 disease classes</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span><strong>100% grounded citations</strong> linking to verified NCCN clinical literature</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span><strong>Zero data leakage:</strong> 100% private in-container vector deployment</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <span><strong>48/48 CI/CD tests:</strong> rock-solid reliability under production loads</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-emerald-400">
+                Outcome: Instant adoption, scalable efficiency, clear ROI
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

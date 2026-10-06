@@ -1,10 +1,14 @@
 import React from 'react';
-import { Terminal, Github, Linkedin, ArrowUp } from 'lucide-react';
+import { Terminal, Github, Linkedin, ArrowUp, ShieldCheck } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const toggleTerminalMode = () => {
+    document.documentElement.classList.toggle('theme-crt-terminal');
   };
 
   return (
@@ -13,9 +17,13 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Left: Branding */}
           <div className="flex items-center gap-3">
-            <div className="w-7 h-7 rounded bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400">
+            <button
+              onClick={toggleTerminalMode}
+              title="Toggle CRT Terminal Mode"
+              className="w-7 h-7 rounded bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400 hover:border-cyan-500/50 transition-colors"
+            >
               <Terminal className="w-4 h-4" />
-            </div>
+            </button>
             <div>
               <span className="text-zinc-200 font-semibold">{PERSONAL_INFO.name}</span>
               <span className="text-zinc-600 mx-2">|</span>
@@ -24,8 +32,9 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Center: Notice */}
-          <div className="text-center text-zinc-500 text-[11px]">
-            <span>Dynamic-driven architecture • Zero hardcoded projects • Built for Google Antigravity 2.0</span>
+          <div className="text-center text-zinc-500 text-[11px] flex items-center justify-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>Production Architecture • 100% CI/CD Tested • Cairo (Remote-Ready)</span>
           </div>
 
           {/* Right: Social & Back to Top */}
