@@ -24,16 +24,28 @@ export const About: React.FC = () => {
       badge: 'Certified Graduate',
     },
     {
+      title: 'DEPI — Digital Egypt Pioneers Initiative',
+      track: 'AI & Machine Learning Trainer',
+      desc: 'Delivered AI/ML training sessions to cohorts of software engineers and developers as part of Egypt\'s national digital transformation initiative.',
+      badge: 'Trainer',
+    },
+    {
+      title: 'NTI — National Telecommunications Institute',
+      track: 'AI & Machine Learning Trainer',
+      desc: 'Conducted structured AI & ML workshops for engineers and professionals, covering practical deep learning, NLP, and production deployment.',
+      badge: 'Trainer',
+    },
+    {
+      title: 'CREATIVA Innovation Hub',
+      track: 'AI Trainer & Applied AI Program',
+      desc: 'Delivered AI training and advanced sessions in containerized microservice architectures, enterprise cloud deployments, and applied AI systems.',
+      badge: 'Trainer',
+    },
+    {
       title: 'Orange Digital Center (ODC)',
       track: 'Innovation Hackathon Finalist',
       desc: 'Engineered computer vision and multimodal agent prototype under a 48-hour competitive sprint deadline.',
       badge: 'Hackathon Finalist',
-    },
-    {
-      title: 'CREATIVA Innovation Hub',
-      track: 'Applied AI & Systems Incubation',
-      desc: 'Advanced training in containerized microservice architectures, enterprise cloud deployments, and AI ethics.',
-      badge: 'Verified Program',
     },
   ];
 
@@ -137,6 +149,33 @@ export const About: React.FC = () => {
                   </div>
                 </div>
 
+                {/* AI & ML Technical Trainer Positions */}
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 text-emerald-400 mt-0.5">
+                    <Award className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">AI & ML Technical Trainer</h3>
+                    <p className="text-sm font-semibold text-zinc-200">DEPI • NTI • CREATIVA</p>
+                    <p className="text-xs text-zinc-400 font-sans">Conducting AI/ML engineering cohorts & hands-on workshops</p>
+                  </div>
+                </div>
+
+                {/* Official Certificates Verification Link */}
+                <a
+                  href={PERSONAL_INFO.certificatesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 hover:border-cyan-600/80 flex items-center justify-between text-xs font-mono text-cyan-300 transition-colors group"
+                  title="View Verified Certificates & Official Credentials"
+                >
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                    <span className="font-semibold">Official Credentials & Certificates</span>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+
                 {/* Human Voice Note */}
                 <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80 text-xs text-zinc-400 font-sans leading-relaxed italic">
                   "{PERSONAL_INFO.humanTouch}"
@@ -204,26 +243,50 @@ export const About: React.FC = () => {
 
             {/* Verified Hackathon & Training Badges */}
             <div>
-              <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Award className="w-4 h-4 text-cyan-400" />
-                <span>Verified Programs & Technical Fellowships</span>
-              </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-2">
+                  <Award className="w-4 h-4 text-cyan-400" />
+                  <span>Technical Fellowships & AI Trainer Roles</span>
+                </h3>
+                <a
+                  href={PERSONAL_INFO.certificatesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 bg-cyan-950/60 hover:bg-cyan-950/90 border border-cyan-800/60 px-2.5 py-1 rounded-lg transition-colors group"
+                >
+                  <span>Verify Certificates</span>
+                  <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              </div>
               <div className="space-y-2.5">
                 {hackathons.map((h, idx) => (
                   <div
                     key={idx}
-                    className="p-3 sm:p-3.5 rounded-xl bg-zinc-900/40 border border-zinc-800 flex items-start justify-between gap-4"
+                    className="p-3 sm:p-3.5 rounded-xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700/80 transition-colors flex items-start justify-between gap-4"
                   >
-                    <div>
+                    <div className="flex-1">
                       <div className="flex items-center gap-2 mb-0.5">
                         <h4 className="text-xs font-semibold text-zinc-200">{h.title}</h4>
-                        <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-1.5 py-0.2 rounded">
+                        <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
+                          h.badge === 'Trainer'
+                            ? 'text-emerald-400 bg-emerald-950/80 border-emerald-700/80 font-semibold'
+                            : 'text-cyan-400 bg-cyan-950/60 border-cyan-800/60'
+                        }`}>
                           {h.badge}
                         </span>
                       </div>
                       <p className="text-xs font-mono text-zinc-400 mb-0.5">{h.track}</p>
                       <p className="text-xs text-zinc-400 font-sans leading-relaxed hidden sm:block">{h.desc}</p>
                     </div>
+                    <a
+                      href={PERSONAL_INFO.certificatesUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="View Certificate / Credential"
+                      className="p-1.5 text-zinc-500 hover:text-cyan-400 transition-colors shrink-0"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 ))}
               </div>

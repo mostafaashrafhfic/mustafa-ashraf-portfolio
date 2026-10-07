@@ -1,5 +1,5 @@
 import React from 'react';
-import { Terminal, Github, Linkedin, ArrowUp, ShieldCheck } from 'lucide-react';
+import { Terminal, Github, Linkedin, ArrowUp, ShieldCheck, Award } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 
 export const Footer: React.FC = () => {
@@ -61,6 +61,16 @@ export const Footer: React.FC = () => {
               className="w-9 h-9 rounded-lg bg-zinc-900/60 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800/80 flex items-center justify-center transition-colors"
             >
               <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href={PERSONAL_INFO.certificatesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Verified Certificates on Google Drive"
+              title="Verified Certificates on Google Drive"
+              className="w-9 h-9 rounded-lg bg-zinc-900/60 hover:bg-zinc-800 text-cyan-400 hover:text-cyan-300 border border-zinc-800/80 flex items-center justify-center transition-colors"
+            >
+              <Award className="w-4 h-4" />
             </a>
             <button
               onClick={scrollToTop}

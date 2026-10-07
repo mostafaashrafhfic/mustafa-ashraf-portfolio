@@ -9,6 +9,7 @@ import {
   Sparkles,
   Github,
   Linkedin,
+  Award,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 
@@ -217,6 +218,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               <span>Resume</span>
             </a>
 
+            {/* Certificates Button (Wide Screens) */}
+            <a
+              href={PERSONAL_INFO.certificatesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors"
+              aria-label="View Certificates on Google Drive"
+            >
+              <Award className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Certificates</span>
+            </a>
+
             {/* Direct Discovery Call CTA */}
             <a
               href="#contact"
@@ -348,6 +361,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               >
                 <FileText className="w-4 h-4 text-cyan-400" />
                 <span>Resume (PDF)</span>
+              </a>
+
+              <a
+                href={PERSONAL_INFO.certificatesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-cyan-300 bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 transition-all"
+              >
+                <Award className="w-4 h-4 text-cyan-400" />
+                <span>Verified Certificates (Drive)</span>
               </a>
 
               <div className="flex items-center justify-center gap-3 pt-2">

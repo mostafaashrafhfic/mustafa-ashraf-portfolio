@@ -16,7 +16,8 @@ export const PERSONAL_INFO = {
   github: "https://github.com/mostafaashrafhfic",
   linkedin: "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/",
   resumeUrl: "/assets/05_resume/Mustafa-Ashraf-Resume.pdf",
-  bio: "Systems engineer and AI developer focused on building end-to-end Machine Learning pipelines, clinical RAG architectures with strict guardrails, and stateful agent orchestration. Committed to verifiable proof of work, honest benchmarks, and resilient microservices that survive production.",
+  certificatesUrl: "https://drive.google.com/drive/folders/1sJCDIt3O7ut0yxjdyNBiukWV9XvVXLpF?usp=sharing",
+  bio: "Systems engineer, AI developer, and technical trainer (DEPI, NTI, CREATIVA) focused on building end-to-end Machine Learning pipelines, clinical RAG architectures with strict guardrails, and stateful agent orchestration. Committed to verifiable proof of work, honest benchmarks, and resilient microservices that survive production.",
   humanTouch: "Based in Cairo, engineering AI systems that don't break when real users touch them — usually over a glass of strong mint tea.",
   education: {
     degree: "B.Sc. in Telecommunications & Electronics Engineering",
@@ -24,21 +25,41 @@ export const PERSONAL_INFO = {
     graduation: "Expected 2028",
     focus: "Applied AI, Machine Learning, Signal Processing, and Systems Integration"
   },
+  trainerRoles: [
+    { organization: "DEPI", role: "AI & Machine Learning Trainer", fullName: "Digital Egypt Pioneers Initiative" },
+    { organization: "NTI", role: "AI & Machine Learning Trainer", fullName: "National Telecommunications Institute" },
+    { organization: "CREATIVA", role: "AI & Machine Learning Trainer", fullName: "CREATIVA Innovation Hub" }
+  ],
   hackathons: [
+    {
+      name: "DEPI — Digital Egypt Pioneers Initiative",
+      issuer: "Ministry of Communications and Information Technology (MCIT)",
+      role: "AI & Machine Learning Trainer",
+      description: "Delivered AI/ML training sessions to cohorts of software engineers and developers as part of Egypt's national digital transformation initiative."
+    },
+    {
+      name: "NTI — National Telecommunications Institute",
+      issuer: "National Telecommunications Institute (NTI)",
+      role: "AI & Machine Learning Trainer",
+      description: "Conducted structured AI & ML workshops for engineers and professionals, covering practical deep learning, NLP, and production deployment."
+    },
+    {
+      name: "CREATIVA Innovation Hub",
+      issuer: "CREATIVA Innovation Hubs",
+      role: "AI Trainer & Applied AI Program",
+      description: "Delivered AI training and advanced sessions in containerized microservice architectures, enterprise cloud deployments, and applied AI systems."
+    },
     {
       name: "ITI — AI Agents Development using Python",
       issuer: "Information Technology Institute (ITI)",
+      role: "Certified Graduate",
       description: "Intensive applied program focused on autonomous agentic workflows, function calling, state orchestration, and production deployments."
     },
     {
       name: "Orange AI Hackathon",
       issuer: "Orange Egypt & Partners",
+      role: "Hackathon Finalist",
       description: "Applied artificial intelligence challenge developing intelligent predictive models for real-world enterprise constraints."
-    },
-    {
-      name: "INSTANT x ODC x CREATIVA AI Hackathon",
-      issuer: "Orange Digital Center & CREATIVA",
-      description: "Collaborative technical hackathon engineering software solutions powered by domain-tuned AI and machine learning."
     }
   ]
 };
