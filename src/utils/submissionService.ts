@@ -35,7 +35,12 @@ function escapeTelegramHtml(text: string): string {
 export async function resolveTelegramChatIds(): Promise<string[]> {
   const chatIds = new Set<string>();
 
-  // 1. Cached ID
+  // 1. Hardcoded / Configured Chat ID
+  if (PERSONAL_INFO.telegramChatId) {
+    chatIds.add(String(PERSONAL_INFO.telegramChatId));
+  }
+
+  // 2. Cached ID from localStorage
   try {
     const cached = localStorage.getItem('portfolio_telegram_chat_id');
     if (cached) {
@@ -187,9 +192,3 @@ export function getWhatsAppUrl(customText?: string): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
-/**
- * Returns formatted Telegram Bot URL
- */
-export function getTelegramBotUrl(): string {
-  return PERSONAL_INFO.telegramBot;
-}
