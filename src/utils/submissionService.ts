@@ -192,3 +192,65 @@ export function getWhatsAppUrl(customText?: string): string {
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
+/**
+ * Constructs a direct Gmail Web Compose URL with the entire form specifications pre-filled
+ */
+export function getGmailComposeUrl(payload: {
+  name?: string;
+  email?: string;
+  projectType?: string;
+  message?: string;
+}): string {
+  const to = PERSONAL_INFO.email;
+  const clientName = payload.name?.trim() || 'Prospective Client';
+  const service = payload.projectType?.trim() || 'AI / ML System Engagement';
+  const clientEmail = payload.email?.trim() || 'Not specified';
+  const scope =
+    payload.message?.trim() ||
+    'I would like to discuss system architecture, dataset feasibility, and deployment timeline.';
+
+  const subject = `[Project Inquiry: ${service}] from ${clientName}`;
+
+  const body =
+    `Hi Mustafa,\n\n` +
+    `I would like to discuss an engineering project with you.\n\n` +
+    `=============================\n` +
+    `ENGINEERING INQUIRY SPECIFICATIONS\n` +
+    `=============================\n` +
+    `Client / Organization: ${clientName}\n` +
+    `Contact Work Email: ${clientEmail}\n` +
+    `Engagement / Service: ${service}\n\n` +
+    `Project Scope & Requirements:\n` +
+    `${scope}\n\n` +
+    `Best regards,\n` +
+    `${clientName}`;
+
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * Constructs a standard mailto: URL as a native mail client fallback
+ */
+export function getMailtoUrl(payload: {
+  name?: string;
+  email?: string;
+  projectType?: string;
+  message?: string;
+}): string {
+  const to = PERSONAL_INFO.email;
+  const clientName = payload.name?.trim() || 'Client';
+  const service = payload.projectType?.trim() || 'AI / ML Project';
+  const clientEmail = payload.email?.trim() || 'N/A';
+  const scope = payload.message?.trim() || '';
+
+  const subject = `[Inquiry: ${service}] from ${clientName}`;
+  const body =
+    `Client Name: ${clientName}\n` +
+    `Work Email: ${clientEmail}\n` +
+    `Service Type: ${service}\n\n` +
+    `Project Scope:\n${scope}`;
+
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+
