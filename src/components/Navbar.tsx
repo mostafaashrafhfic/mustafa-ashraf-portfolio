@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Terminal,
   Menu,
@@ -16,10 +17,15 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
+  const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [terminalMode, setTerminalMode] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Scroll detection for navbar background
   useEffect(() => {
@@ -70,6 +76,29 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
     };
   }, [mobileMenuOpen]);
 
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
+  const handleNavClick = (href: string) => {
+    setMobileMenuOpen(false);
+    document.body.style.overflow = '';
+    const id = href.replace('#', '');
+    const element = document.getElementById(id);
+    if (element) {
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    }
+  };
+
   // Terminal Mode Easter Egg Toggle
   const toggleTerminalMode = () => {
     const nextState = !terminalMode;
@@ -95,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 shadow-lg shadow-black/40 py-2.5'
           : 'bg-transparent py-3.5 sm:py-5'
@@ -208,41 +237,50 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               <Terminal className="w-4 h-4 text-cyan-400" />
             </button>
             <button
-              onClick={() => setMobileMenuOpen(true)}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white rounded-xl bg-zinc-900/90 border border-zinc-800"
-              aria-label="Open Navigation Menu"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-300 hover:text-white rounded-xl bg-zinc-900/90 border border-zinc-800 active:scale-95 transition-all"
+              aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}
             >
-              <Menu className="w-5 h-5 text-zinc-200" />
+              {mobileMenuOpen ? (
+                <X className="w-5 h-5 text-cyan-400" />
+              ) : (
+                <Menu className="w-5 h-5 text-zinc-200" />
+              )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Fullscreen Slide-over Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      {/* Fullscreen Slide-over Mobile Drawer (Rendered via Portal to break out of containing blocks) */}
+      {mounted && mobileMenuOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[9999] lg:hidden flex justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
           {/* Backdrop Blur */}
           <div
-            className="fixed inset-0 bg-zinc-950/80 backdrop-blur-md transition-opacity duration-300"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           {/* Drawer Container */}
-          <div className="fixed top-0 right-0 bottom-0 w-[85%] max-w-xs bg-zinc-900/95 border-l border-zinc-800 p-5 sm:p-6 flex flex-col justify-between shadow-2xl backdrop-blur-xl overflow-y-auto">
+          <div className="relative z-10 w-[85%] max-w-[320px] h-full bg-zinc-950 border-l border-zinc-800/90 p-5 sm:p-6 flex flex-col justify-between shadow-2xl shadow-black overflow-y-auto">
             <div>
               {/* Drawer Header with 44px close target */}
               <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center text-cyan-400">
+                  <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400">
                     <Terminal className="w-4 h-4" />
                   </div>
                   <span className="font-semibold text-zinc-100 text-sm">MUSTAFA.AI</span>
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-lg text-zinc-400 hover:text-white bg-zinc-800/80 hover:bg-zinc-700"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700"
                   aria-label="Close Navigation Menu"
                 >
                   <X className="w-5 h-5" />
@@ -257,11 +295,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                     <a
                       key={link.name}
                       href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(link.href);
+                      }}
                       className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                         isActive
                           ? 'bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 font-semibold'
-                          : 'text-zinc-300 hover:text-white hover:bg-zinc-800/60'
+                          : 'text-zinc-300 hover:text-white hover:bg-zinc-900/80'
                       }`}
                     >
                       {link.name}
@@ -279,7 +320,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                     setMobileMenuOpen(false);
                     onOpenAiAudit();
                   }}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-cyan-300 bg-cyan-950/60 border border-cyan-800"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 hover:bg-cyan-900/60 transition-colors"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>AI Readiness Audit</span>
@@ -288,7 +329,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
 
               <a
                 href="#contact"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('#contact');
+                }}
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20"
               >
                 <Calendar className="w-4 h-4" />
@@ -300,7 +344,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Mustafa-Ashraf-Resume.pdf"
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-zinc-300 bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700 transition-all"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all"
               >
                 <FileText className="w-4 h-4 text-cyan-400" />
                 <span>Resume (PDF)</span>
@@ -311,7 +355,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-800/80 rounded-xl"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 rounded-xl transition-colors"
                   aria-label="Mustafa Ashraf on GitHub"
                 >
                   <Github className="w-4 h-4" />
@@ -320,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-800/80 rounded-xl"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 rounded-xl transition-colors"
                   aria-label="Mustafa Ashraf on LinkedIn"
                 >
                   <Linkedin className="w-4 h-4" />
@@ -328,7 +372,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   );

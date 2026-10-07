@@ -49,7 +49,7 @@ export const MetricsBanner: React.FC = () => {
   ];
 
   return (
-    <section className="py-12 bg-zinc-950 border-y border-zinc-900 relative overflow-hidden">
+    <section className="py-8 sm:py-12 bg-zinc-950 border-y border-zinc-900 relative overflow-hidden">
       {/* Subtle Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[150px] bg-cyan-500/5 blur-[100px] pointer-events-none rounded-full" />
 

@@ -5,6 +5,7 @@ import { TechRadar } from './TechRadar';
 
 export const SkillsMatrix: React.FC = () => {
   const [selectedIndustry, setSelectedIndustry] = useState<string>('healthcare');
+  const [showAllIndustries, setShowAllIndustries] = useState(false);
 
   const getCategoryIcon = (index: number) => {
     switch (index) {
@@ -73,7 +74,7 @@ export const SkillsMatrix: React.FC = () => {
   ];
 
   return (
-    <section id="skills" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+    <section id="skills" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
@@ -83,12 +84,12 @@ export const SkillsMatrix: React.FC = () => {
           <span className="text-zinc-500 font-mono text-sm">// TECHNICAL STACK & ARCHITECTURE RADAR</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
               Production Stack & Technical Capabilities
             </h2>
-            <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl font-sans leading-relaxed">
+            <p className="text-zinc-400 text-xs sm:text-base mt-2 max-w-2xl font-sans leading-relaxed">
               Real frameworks and tools battle-tested in deployed systems, free from arbitrary percentage bars.
             </p>
           </div>
@@ -99,11 +100,11 @@ export const SkillsMatrix: React.FC = () => {
         </div>
 
         {/* Matrix Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
           {SKILL_CATEGORIES.map((cat, idx) => (
             <div
               key={idx}
-              className="glass-panel rounded-2xl p-6 border border-zinc-800/90 border-t-zinc-700/50 hover:border-cyan-500/30 transition-all flex flex-col justify-between shadow-sm"
+              className="glass-panel rounded-2xl p-5 sm:p-6 border border-zinc-800/90 border-t-zinc-700/50 hover:border-cyan-500/30 transition-all flex flex-col justify-between shadow-sm"
             >
               <div>
                 <div className="flex items-center gap-3 mb-4">
@@ -116,7 +117,7 @@ export const SkillsMatrix: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-2 pt-4 border-t border-zinc-800/80">
+                <div className="space-y-2 pt-3 sm:pt-4 border-t border-zinc-800/80">
                   {cat.skills.map((skill, sIdx) => (
                     <div
                       key={sIdx}
@@ -136,7 +137,7 @@ export const SkillsMatrix: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 pt-3 border-t border-zinc-800/40 text-[11px] font-mono text-zinc-500">
+              <div className="mt-5 sm:mt-6 pt-3 border-t border-zinc-800/40 text-[11px] font-mono text-zinc-500">
                 Verified in project pipelines
               </div>
             </div>
@@ -144,7 +145,7 @@ export const SkillsMatrix: React.FC = () => {
         </div>
 
         {/* Industry-Specific Use Case Mapping Matrix */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 mb-16">
+        <div className="p-5 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 mb-12 sm:mb-16">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-zinc-800">
             <div>
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
@@ -160,12 +161,15 @@ export const SkillsMatrix: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {industries.map((ind) => {
+            {industries.map((ind, idx) => {
               const Icon = ind.icon;
+              const isHiddenOnMobile = !showAllIndustries && idx >= 2;
               return (
                 <div
                   key={ind.id}
-                  className="p-5 rounded-xl bg-zinc-950/80 border border-zinc-800/80 hover:border-cyan-500/40 transition-all flex flex-col justify-between"
+                  className={`p-5 rounded-xl bg-zinc-950/80 border border-zinc-800/80 hover:border-cyan-500/40 transition-all flex-col justify-between ${
+                    isHiddenOnMobile ? 'hidden md:flex' : 'flex'
+                  }`}
                 >
                   <div>
                     <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400 mb-3">
@@ -197,6 +201,16 @@ export const SkillsMatrix: React.FC = () => {
               );
             })}
           </div>
+
+          {/* Mobile Industry Solutions Expander */}
+          <div className="md:hidden text-center mt-5">
+            <button
+              onClick={() => setShowAllIndustries(!showAllIndustries)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors shadow-sm"
+            >
+              <span>{showAllIndustries ? 'Show Fewer Solutions ↑' : 'View All 4 Industry Solutions (2 More) ↓'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Interactive Technology Radar */}
@@ -205,3 +219,4 @@ export const SkillsMatrix: React.FC = () => {
     </section>
   );
 };
+

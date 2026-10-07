@@ -72,7 +72,7 @@ export const Contact: React.FC<ContactProps> = ({
   };
 
   return (
-    <section id="contact" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+    <section id="contact" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center justify-center gap-3 mb-4">
@@ -98,11 +98,11 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-zinc-800/80 relative overflow-hidden mb-16">
+        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-5 sm:p-10 border border-zinc-800/80 relative overflow-hidden mb-10 sm:mb-16">
           {/* Subtle Accent Glow */}
           <div className="absolute top-0 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-100 tracking-tight mb-3">
               Let's Engineer Scalable Intelligence Together
             </h2>
@@ -111,7 +111,7 @@ export const Contact: React.FC<ContactProps> = ({
             </p>
           </div>
 
-          {/* Interactive Form & Discovery Call Grid (IMP-27) */}
+          {/* Interactive Form & Discovery Call Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left mb-10">
             {/* Interactive Contact Form (7 cols) */}
             <form onSubmit={handleSubmitForm} className="lg:col-span-7 space-y-4">

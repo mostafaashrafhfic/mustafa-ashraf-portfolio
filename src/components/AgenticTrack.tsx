@@ -132,7 +132,7 @@ export const AgenticTrack: React.FC = () => {
   const activeNode = nodes.find((n) => n.id === activeNodeId) || nodes[1];
 
   return (
-    <section id="agentic" className="py-20 sm:py-24 bg-zinc-950 border-t border-zinc-900 relative overflow-hidden">
+    <section id="agentic" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative overflow-hidden">
       {/* Background glow accent */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[300px] bg-cyan-500/5 blur-[120px] pointer-events-none rounded-full" />
 

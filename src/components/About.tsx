@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   GraduationCap,
   Award,
@@ -14,6 +14,8 @@ import {
 import { PERSONAL_INFO } from '../data/personal';
 
 export const About: React.FC = () => {
+  const [showAllMatrix, setShowAllMatrix] = useState(false);
+
   const hackathons = [
     {
       title: 'Information Technology Institute (ITI)',
@@ -69,7 +71,7 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+    <section id="about" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
@@ -277,7 +279,7 @@ export const About: React.FC = () => {
 
           {/* Mobile Stacked Cards (Zero Horizontal Scroll on 360px-430px) */}
           <div className="md:hidden space-y-3">
-            {productionProofMatrix.map((row, idx) => (
+            {(showAllMatrix ? productionProofMatrix : productionProofMatrix.slice(0, 3)).map((row, idx) => (
               <div key={idx} className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/90 flex flex-col gap-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono font-bold text-sm text-zinc-100">{row.domain}</span>
@@ -290,6 +292,14 @@ export const About: React.FC = () => {
                 </p>
               </div>
             ))}
+            {productionProofMatrix.length > 3 && (
+              <button
+                onClick={() => setShowAllMatrix(!showAllMatrix)}
+                className="w-full py-2.5 px-4 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800/70 text-xs font-mono text-cyan-400 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>{showAllMatrix ? 'Show Top 3 Domains ↑' : `View Full Proof Matrix (${productionProofMatrix.length - 3} More) ↓`}</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

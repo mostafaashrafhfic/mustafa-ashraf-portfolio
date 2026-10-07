@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { AlertTriangle, ArrowRight, CheckCircle2, ShieldCheck, Database, Cpu, Bot, Zap, Sparkles } from 'lucide-react';
 
 interface DiagnosticProblem {
@@ -12,6 +12,8 @@ interface DiagnosticProblem {
 }
 
 export const ProblemsSolved: React.FC = () => {
+  const [showAllProblems, setShowAllProblems] = useState(false);
+
   const problems: DiagnosticProblem[] = [
     {
       id: 'rag-chaos',
@@ -52,7 +54,7 @@ export const ProblemsSolved: React.FC = () => {
   ];
 
   return (
-    <section id="problems" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+    <section id="problems" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
@@ -62,19 +64,19 @@ export const ProblemsSolved: React.FC = () => {
           <span className="text-zinc-500 font-mono text-sm">// PROBLEM DIAGNOSTICS & VALUE CREATION</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
               Enterprise Problems I Solve
             </h2>
-            <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+            <p className="text-zinc-400 text-xs sm:text-base mt-2 max-w-2xl leading-relaxed">
               Most AI initiatives stall between research notebooks and production deployment. I bridge that gap by engineering robust, tested microservices designed for verifiable accuracy and zero downtime.
             </p>
           </div>
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20 self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs font-mono font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20 self-start md:self-auto"
           >
             <span>Have a Specific Problem? Let's Talk</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -82,16 +84,19 @@ export const ProblemsSolved: React.FC = () => {
         </div>
 
         {/* 2x2 Problem Diagnostics Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {problems.map((prob) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 md:mb-16">
+          {problems.map((prob, idx) => {
             const Icon = prob.icon;
+            const isHiddenOnMobile = !showAllProblems && idx >= 2;
             return (
               <div
                 key={prob.id}
-                className="p-6 sm:p-7 rounded-2xl bg-zinc-900/40 border border-zinc-800/90 border-t-zinc-700/50 hover:border-zinc-700 transition-all flex flex-col justify-between shadow-sm"
+                className={`p-5 sm:p-7 rounded-2xl bg-zinc-900/40 border border-zinc-800/90 border-t-zinc-700/50 hover:border-zinc-700 transition-all flex-col justify-between shadow-sm ${
+                  isHiddenOnMobile ? 'hidden md:flex' : 'flex'
+                }`}
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
                     <span className="text-[11px] font-mono text-amber-400 bg-amber-950/40 border border-amber-800/50 px-2.5 py-1 rounded flex items-center gap-1.5">
                       <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
                       <span>{prob.symptom}</span>
@@ -101,16 +106,16 @@ export const ProblemsSolved: React.FC = () => {
                     </span>
                   </div>
 
-                  <p className="text-sm font-medium text-zinc-300 mb-6 leading-relaxed italic">
+                  <p className="text-xs sm:text-sm font-medium text-zinc-300 mb-4 sm:mb-6 leading-relaxed italic">
                     "{prob.painPoint}"
                   </p>
 
-                  <div className="pt-4 border-t border-zinc-800/80">
-                    <div className="flex items-center gap-2 mb-2">
+                  <div className="pt-3 sm:pt-4 border-t border-zinc-800/80">
+                    <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
                       <div className="p-1.5 rounded-lg bg-cyan-950/60 border border-cyan-800/60 text-cyan-400">
                         <Icon className="w-4 h-4" />
                       </div>
-                      <h4 className="text-sm font-semibold text-zinc-100">
+                      <h4 className="text-xs sm:text-sm font-semibold text-zinc-100">
                         {prob.solutionTitle}
                       </h4>
                     </div>
@@ -122,6 +127,16 @@ export const ProblemsSolved: React.FC = () => {
               </div>
             );
           })}
+        </div>
+
+        {/* Mobile Toggle Button (Saves ~600px of scrolling) */}
+        <div className="md:hidden text-center mb-10">
+          <button
+            onClick={() => setShowAllProblems(!showAllProblems)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors shadow-sm"
+          >
+            <span>{showAllProblems ? 'Show Fewer Problems ↑' : 'View All 4 Problem Diagnostics (2 More) ↓'}</span>
+          </button>
         </div>
 
         {/* Before / After AI Transformation Workflow Diagram */}

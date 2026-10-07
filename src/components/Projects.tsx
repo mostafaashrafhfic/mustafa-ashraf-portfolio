@@ -15,7 +15,9 @@ export const Projects: React.FC = () => {
   const [selectedTech, setSelectedTech] = useState<string>('All Tech');
   const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
   const [simulatorProject, setSimulatorProject] = useState<ProjectData | null>(null);
-  const [activeShowcase, setActiveShowcase] = useState<'oncorag' | 'benchmark' | 'none'>('oncorag');
+  const [activeShowcase, setActiveShowcase] = useState<'oncorag' | 'benchmark' | 'none'>(() => {
+    return typeof window !== 'undefined' && window.innerWidth >= 1024 ? 'oncorag' : 'none';
+  });
 
   // Available facet technologies
   const techFacets = [
@@ -45,7 +47,7 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <section id="projects" className="py-20 sm:py-24 bg-zinc-950 border-t border-zinc-900 relative">
+    <section id="projects" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">

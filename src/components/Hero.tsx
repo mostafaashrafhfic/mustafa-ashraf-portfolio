@@ -5,60 +5,53 @@ import { PERSONAL_INFO } from '../data/personal';
 export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // Check screen width for mobile bandwidth optimization
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-
     // Respect user's reduced motion preference
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (mediaQuery.matches && videoRef.current) {
       videoRef.current.pause();
+      return;
     }
 
-    return () => window.removeEventListener('resize', checkMobile);
+    // Programmatically trigger play for mobile browsers
+    if (videoRef.current) {
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // Autoplay prevented; fallback gracefully to poster
+        });
+      }
+    }
   }, []);
 
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-16 bg-zinc-950"
+      className="relative min-h-[88vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-12 sm:pt-28 sm:pb-16 bg-zinc-950"
     >
-      {/* Background Video Pipeline with instant WebP poster */}
+      {/* Background Video Pipeline - active on all devices with dedicated mobile source */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        {!isMobile && (
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            poster="/assets/06_hero_video/hero-poster.webp"
-            onLoadedData={() => setVideoLoaded(true)}
-            className={`w-full h-full object-cover object-center transition-opacity duration-1000 scale-105 pointer-events-none ${
-              videoLoaded ? 'opacity-40' : 'opacity-20'
-            }`}
-          >
-            <source src="/assets/06_hero_video/hero-background.webm" type="video/webm" />
-            <source src="/assets/06_hero_video/hero-background-opt.mp4" type="video/mp4" />
-          </video>
-        )}
-
-        {/* Mobile static poster fallback for instant loading and zero mobile bandwidth drain */}
-        {isMobile && (
-          <img
-            src="/assets/06_hero_video/hero-poster.webp"
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover object-center opacity-30 pointer-events-none"
-          />
-        )}
+        <video
+          ref={videoRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="/assets/06_hero_video/hero-poster.webp"
+          onLoadedData={() => setVideoLoaded(true)}
+          className={`w-full h-full object-cover object-center transition-opacity duration-1000 scale-105 pointer-events-none ${
+            videoLoaded ? 'opacity-40' : 'opacity-25'
+          }`}
+        >
+          {/* Mobile lightweight version (< 1MB) */}
+          <source src="/assets/06_hero_video/hero-background-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+          {/* Desktop high-fidelity versions */}
+          <source src="/assets/06_hero_video/hero-background.webm" type="video/webm" />
+          <source src="/assets/06_hero_video/hero-background-opt.mp4" type="video/mp4" />
+          <source src="/assets/06_hero_video/hero-background-mobile.mp4" type="video/mp4" />
+        </video>
 
         {/* Ambient Dark Overlays for Readability & High Contrast */}
         <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/85 via-zinc-950/70 to-zinc-950" />

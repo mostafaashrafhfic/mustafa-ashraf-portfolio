@@ -15,6 +15,7 @@ interface BenchmarkModel {
 
 export const NlpBenchmarkMatrix: React.FC = () => {
   const [suite, setSuite] = useState<'binary' | 'multiclass'>('binary');
+  const [showAllMobile, setShowAllMobile] = useState(false);
 
   // Real empirical data from the 19-model evaluation suite
   const binaryModels: BenchmarkModel[] = [
@@ -313,7 +314,7 @@ export const NlpBenchmarkMatrix: React.FC = () => {
 
       {/* Mobile Stacked Cards Presentation (Below md) */}
       <div className="md:hidden space-y-3">
-        {currentModels.map((m, idx) => (
+        {(showAllMobile ? currentModels : currentModels.slice(0, 3)).map((m, idx) => (
           <div
             key={idx}
             className={`p-3.5 rounded-xl border ${
@@ -359,6 +360,15 @@ export const NlpBenchmarkMatrix: React.FC = () => {
             </div>
           </div>
         ))}
+
+        {currentModels.length > 3 && (
+          <button
+            onClick={() => setShowAllMobile(!showAllMobile)}
+            className="w-full py-2.5 px-4 rounded-xl border border-dashed border-zinc-700 bg-zinc-900/60 hover:bg-zinc-800/70 text-xs font-mono text-cyan-400 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <span>{showAllMobile ? 'Show Top 3 Evaluated Models ↑' : `View Full Model Benchmark (${currentModels.length - 3} More) ↓`}</span>
+          </button>
+        )}
       </div>
     </div>
   );

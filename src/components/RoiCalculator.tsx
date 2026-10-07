@@ -16,7 +16,7 @@ export const RoiCalculator: React.FC = () => {
   const annualCostSavings = monthlyCostSavings * 12;
 
   return (
-    <div className="my-16 p-6 sm:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 relative overflow-hidden">
+    <div className="my-10 sm:my-16 p-5 sm:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/5 blur-3xl pointer-events-none rounded-full" />
 
@@ -29,7 +29,7 @@ export const RoiCalculator: React.FC = () => {
             </div>
             <div>
               <span className="text-[11px] font-mono text-cyan-400 uppercase tracking-wider block">
-                // Interactive ROI Engine (IMP-40)
+                // Interactive ROI Engine
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-zinc-100">
                 Estimate Your Team's AI ROI & Cost Savings

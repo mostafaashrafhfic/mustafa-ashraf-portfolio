@@ -19,7 +19,7 @@ export const Pillars: React.FC = () => {
   };
 
   return (
-    <section id="pillars" className="py-24 bg-zinc-950/60 border-t border-zinc-900 relative">
+    <section id="pillars" className="py-14 sm:py-20 md:py-24 bg-zinc-950/60 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
@@ -29,7 +29,7 @@ export const Pillars: React.FC = () => {
           <span className="text-zinc-500 font-mono text-sm">// TECHNICAL PILLARS</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
               Architectural Domains of Specialization
@@ -41,7 +41,7 @@ export const Pillars: React.FC = () => {
         </div>
 
         {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {TECHNICAL_PILLARS.map((pillar) => (
             <div
               key={pillar.id}
