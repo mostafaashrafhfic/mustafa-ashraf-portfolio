@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import { sendTelegramActionAlert } from '../utils/submissionService';
 
 interface NavbarProps {
   onOpenAiAudit?: () => void;
@@ -223,6 +224,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               target="_blank"
               rel="noopener noreferrer"
               download="Mustafa-Ashraf-Resume.pdf"
+              onClick={() =>
+                sendTelegramActionAlert(
+                  'تحميل / فتح السيرة الذاتية (CV / Resume)',
+                  PERSONAL_INFO.resumeUrl
+                )
+              }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors"
               aria-label="Download Resume"
             >
@@ -235,6 +242,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               href={PERSONAL_INFO.certificatesUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                sendTelegramActionAlert(
+                  'فتح الشهادات على Google Drive (Navbar)',
+                  PERSONAL_INFO.certificatesUrl
+                )
+              }
               className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors"
               aria-label="View Certificates on Google Drive"
             >
@@ -245,6 +258,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
             {/* Direct Discovery Call CTA */}
             <a
               href="#contact"
+              onClick={() =>
+                sendTelegramActionAlert(
+                  'الضغط على Book Call في الـ Navbar',
+                  'Section 09 Contact'
+                )
+              }
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 border border-cyan-300 rounded-lg shadow-sm shadow-cyan-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -365,6 +384,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
+                  sendTelegramActionAlert(
+                    'الضغط على Start a Project في قائمة الموبايل',
+                    'Mobile Drawer #contact'
+                  );
                   handleNavClick('#contact');
                 }}
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20"
@@ -378,6 +401,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 download="Mustafa-Ashraf-Resume.pdf"
+                onClick={() =>
+                  sendTelegramActionAlert(
+                    'تحميل / فتح السيرة الذاتية (قائمة الموبايل)',
+                    PERSONAL_INFO.resumeUrl
+                  )
+                }
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all"
               >
                 <FileText className="w-4 h-4 text-cyan-400" />
@@ -388,6 +417,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 href={PERSONAL_INFO.certificatesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  sendTelegramActionAlert(
+                    'فتح الشهادات على Google Drive (قائمة الموبايل)',
+                    PERSONAL_INFO.certificatesUrl
+                  )
+                }
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-cyan-300 bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 transition-all"
               >
                 <Award className="w-4 h-4 text-cyan-400" />

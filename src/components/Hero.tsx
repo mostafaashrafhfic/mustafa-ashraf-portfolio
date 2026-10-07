@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { ArrowDown, ArrowUpRight, Sparkles, Layers, MessageSquare, Terminal } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import { sendTelegramActionAlert } from '../utils/submissionService';
 
 export const Hero: React.FC = () => {
   const { language, t } = useLanguage();
@@ -129,6 +130,12 @@ export const Hero: React.FC = () => {
           {/* Secondary CTA */}
           <a
             href="#contact"
+            onClick={() =>
+              sendTelegramActionAlert(
+                'الضغط على START A PROJECT في الـ Hero',
+                '#contact'
+              )
+            }
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-zinc-200 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-all hover:-translate-y-0.5 active:translate-y-0"
           >
             <MessageSquare className="w-4 h-4 text-cyan-400" />

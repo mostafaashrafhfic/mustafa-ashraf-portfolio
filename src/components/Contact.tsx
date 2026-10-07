@@ -19,6 +19,7 @@ import {
   dispatchInquiry,
   getWhatsAppUrl,
   getGmailComposeUrl,
+  sendTelegramActionAlert,
   SubmissionPayload,
   SubmissionResult,
 } from '../utils/submissionService';
@@ -70,10 +71,12 @@ export const Contact: React.FC<ContactProps> = ({
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
     setCopied(true);
+    sendTelegramActionAlert('نسخ البريد الإلكتروني (Copy Email)', PERSONAL_INFO.email);
     setTimeout(() => setCopied(false), 2500);
   };
 
   const handlePreFillDiscoveryCall = () => {
+    sendTelegramActionAlert('طلب ملء بيانات الموعد بالنموذج', 'Discovery Call Pre-fill');
     setProjectType('Architecture Audit & PoC Sprint');
     const scheduleTemplate =
       language === 'ar'
@@ -240,7 +243,10 @@ export const Contact: React.FC<ContactProps> = ({
                   {onOpenBriefGenerator && (
                     <button
                       type="button"
-                      onClick={onOpenBriefGenerator}
+                      onClick={() => {
+                        sendTelegramActionAlert('فتح منشئ الموجز الهندسي (Guided Brief Builder)', 'Contact Section');
+                        onOpenBriefGenerator();
+                      }}
                       className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors"
                     >
                       <Sparkles className="w-3 h-3 text-cyan-400" />
@@ -421,6 +427,12 @@ export const Contact: React.FC<ContactProps> = ({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      sendTelegramActionAlert(
+                        'ضغط على حجز موعد عبر واتساب (WhatsApp Booking)',
+                        'جلسة تقنية 20 دقيقة'
+                      )
+                    }
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-sm"
                   >
                     <WhatsAppIcon className="w-4 h-4 text-zinc-950" />
@@ -438,6 +450,12 @@ export const Contact: React.FC<ContactProps> = ({
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      sendTelegramActionAlert(
+                        'ضغط على حجز موعد عبر Gmail (Gmail Booking)',
+                        'جلسة تقنية 20 دقيقة'
+                      )
+                    }
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-mono text-xs font-semibold text-zinc-200 bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 hover:border-red-500/50 transition-all group"
                   >
                     <GmailIcon className="w-3.5 h-3.5 text-red-400 group-hover:scale-110 transition-transform" />
@@ -455,6 +473,12 @@ export const Contact: React.FC<ContactProps> = ({
                     </button>
                     <a
                       href={`mailto:${PERSONAL_INFO.email}?subject=Discovery%20Call%20Request%20-%20Mustafa%20Ashraf&body=Hi%20Mustafa,%0D%0A%0D%0AI'd%20like%20to%20schedule%20a%2020-minute%20technical%20discovery%20call%20regarding%20an%20AI/ML%20project.%0D%0A%0D%0AProject%20Scope%20/%20Goals:%0D%0A-%20...%0D%0A%0D%0APreferred%20Days%20and%20Time%20Windows:%0D%0A-%20...`}
+                      onClick={() =>
+                        sendTelegramActionAlert(
+                          'ضغط على مراسلة بريدية (Native mail app)',
+                          'Discovery Call mailto'
+                        )
+                      }
                       className="hover:text-zinc-200 transition-colors flex items-center gap-1"
                     >
                       <Mail className="w-3 h-3 text-zinc-400" />
@@ -469,6 +493,12 @@ export const Contact: React.FC<ContactProps> = ({
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  sendTelegramActionAlert(
+                    'ضغط على كارت واتساب المباشر',
+                    PERSONAL_INFO.phone
+                  )
+                }
                 className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 transition-all flex items-center justify-between group"
               >
                 <div className="flex items-center gap-2.5">
@@ -514,6 +544,12 @@ export const Contact: React.FC<ContactProps> = ({
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    sendTelegramActionAlert(
+                      'زيارة بروفايل LinkedIn',
+                      PERSONAL_INFO.linkedin
+                    )
+                  }
                   className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center justify-center gap-2 text-xs font-mono text-zinc-300"
                 >
                   <Linkedin className="w-3.5 h-3.5 text-cyan-400" />
@@ -525,6 +561,12 @@ export const Contact: React.FC<ContactProps> = ({
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    sendTelegramActionAlert(
+                      'زيارة بروفايل GitHub',
+                      PERSONAL_INFO.github
+                    )
+                  }
                   className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 transition-colors flex items-center justify-center gap-2 text-xs font-mono text-zinc-300"
                 >
                   <Github className="w-3.5 h-3.5 text-cyan-400" />

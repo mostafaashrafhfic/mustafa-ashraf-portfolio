@@ -27,6 +27,47 @@ function escapeTelegramHtml(text: string): string {
     .replace(/>/g, '&gt;');
 }
 
+// In-memory throttle to avoid duplicate notifications on rapid spam-clicking
+const recentAlerts = new Map<string, number>();
+
+/**
+ * Sends a lightweight action notification to Telegram whenever a visitor interacts
+ * with key contact/conversion touchpoints (WhatsApp, Gmail, CV, Drive, etc.)
+ */
+export function sendTelegramActionAlert(actionTitle: string, details?: string): void {
+  const now = Date.now();
+  const lastSent = recentAlerts.get(actionTitle);
+  if (lastSent && now - lastSent < 4000) {
+    return; // Throttled to max 1 alert per 4s per action type
+  }
+  recentAlerts.set(actionTitle, now);
+
+  const chatId = PERSONAL_INFO.telegramChatId || '6559309961';
+  const cairoTime = new Date().toLocaleString('en-US', {
+    timeZone: 'Africa/Cairo',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+
+  const formattedMessage =
+    `🔔 <b>تفاعل جديد في الموقع / Visitor Action</b>\n\n` +
+    `⚡ <b>الحدث:</b> ${escapeTelegramHtml(actionTitle)}\n` +
+    (details ? `ℹ️ <b>التفاصيل:</b> ${escapeTelegramHtml(details)}\n` : '') +
+    `🕒 <i>${cairoTime} (بتوقيت القاهرة)</i>`;
+
+  try {
+    fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: formattedMessage,
+        parse_mode: 'HTML',
+      }),
+    }).catch(() => {});
+  } catch {}
+}
+
 /**
  * Resolves Telegram Chat IDs:
  * 1. Checks localStorage for a previously verified chat_id.

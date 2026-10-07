@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, FileText, Copy, Check, Send, Sparkles } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
+import { sendTelegramActionAlert } from '../utils/submissionService';
 
 interface BriefGeneratorModalProps {
   isOpen: boolean;
@@ -47,12 +48,17 @@ ${problemStatement || 'Not yet specified — requires architecture discovery ses
   };
 
   const handleCopy = () => {
+    sendTelegramActionAlert('نسخ موجز المشروع كـ Markdown (Copy Brief)', dataType);
     navigator.clipboard.writeText(generateMarkdownBrief());
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleSendToContact = () => {
+    sendTelegramActionAlert(
+      'إنشاء وتطبيق موجز مشروع بالنموذج (Project Brief Applied)',
+      problemStatement || `${dataType} - ${interfaceType}`
+    );
     const brief = generateMarkdownBrief();
     if (onApplyBriefToContact) {
       onApplyBriefToContact(brief);

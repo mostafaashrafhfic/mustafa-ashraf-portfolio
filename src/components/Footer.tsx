@@ -2,6 +2,7 @@ import React from 'react';
 import { Terminal, Github, Linkedin, ArrowUp, ShieldCheck, Award } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import { sendTelegramActionAlert } from '../utils/submissionService';
 
 export const Footer: React.FC = () => {
   const { language, t } = useLanguage();
@@ -69,6 +70,12 @@ export const Footer: React.FC = () => {
               href={PERSONAL_INFO.certificatesUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                sendTelegramActionAlert(
+                  'فتح الشهادات على Google Drive من الفوتر',
+                  PERSONAL_INFO.certificatesUrl
+                )
+              }
               aria-label="Verified Certificates on Google Drive"
               title="Verified Certificates on Google Drive"
               className="w-9 h-9 rounded-lg bg-zinc-900/60 hover:bg-zinc-800 text-cyan-400 hover:text-cyan-300 border border-zinc-800/80 flex items-center justify-center transition-colors"

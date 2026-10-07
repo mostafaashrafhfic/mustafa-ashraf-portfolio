@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import { sendTelegramActionAlert } from '../utils/submissionService';
 
 export const About: React.FC = () => {
   const { language, t } = useLanguage();
@@ -168,6 +169,12 @@ export const About: React.FC = () => {
                   href={PERSONAL_INFO.certificatesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    sendTelegramActionAlert(
+                      'فتح الشهادات على Google Drive من قسم About',
+                      PERSONAL_INFO.certificatesUrl
+                    )
+                  }
                   className="p-3 rounded-xl bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 hover:border-cyan-600/80 flex items-center justify-between text-xs font-mono text-cyan-300 transition-colors group"
                   title="View Verified Certificates & Official Credentials"
                 >
@@ -188,6 +195,12 @@ export const About: React.FC = () => {
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    sendTelegramActionAlert(
+                      'زيارة بروفايل GitHub من قسم About',
+                      PERSONAL_INFO.github
+                    )
+                  }
                   className="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-300 hover:text-cyan-300 transition-colors group/pulse"
                   title="View Mustafa Ashraf on GitHub"
                 >
@@ -258,6 +271,12 @@ export const About: React.FC = () => {
                   href={PERSONAL_INFO.certificatesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    sendTelegramActionAlert(
+                      'التحقق من الشهادات والاعتمادات (Verify Certificates)',
+                      PERSONAL_INFO.certificatesUrl
+                    )
+                  }
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 bg-cyan-950/60 hover:bg-cyan-950/90 border border-cyan-800/60 px-2.5 py-1 rounded-lg transition-colors group"
                 >
                   <span>{t('about', 'verifyBtn', 'Verify Certificates')}</span>
@@ -288,6 +307,12 @@ export const About: React.FC = () => {
                       href={PERSONAL_INFO.certificatesUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        sendTelegramActionAlert(
+                          `فتح شهادة معتمدة: ${h.title}`,
+                          h.badge
+                        )
+                      }
                       title="View Certificate / Credential"
                       className="p-1.5 text-zinc-500 hover:text-cyan-400 transition-colors shrink-0"
                     >
