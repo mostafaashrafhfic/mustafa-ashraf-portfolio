@@ -188,8 +188,8 @@ export const AgenticTrack: React.FC = () => {
           </div>
         </div>
 
-        {/* Conceptual Pipeline Strip: Input → Planner → Tools → Memory → Response */}
-        <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 mb-8 overflow-x-auto shadow-inner">
+        {/* Conceptual Pipeline Strip — hidden on mobile (horizontal layout) */}
+        <div className="hidden sm:block p-3.5 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 mb-8 overflow-x-auto shadow-inner">
           <div className="flex items-center justify-between min-w-[560px] text-xs font-mono">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
@@ -361,8 +361,8 @@ export const AgenticTrack: React.FC = () => {
                 </div>
               </div>
 
-              {/* State Schema JSON (Safe Wrapping) */}
-              <div className="mb-4">
+              {/* State Schema JSON (Safe Wrapping) — hidden on mobile */}
+              <div className="mb-4 hidden sm:block">
                 <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
                   Active State Schema:
                 </span>
@@ -371,8 +371,8 @@ export const AgenticTrack: React.FC = () => {
                 </div>
               </div>
 
-              {/* Prompt Template / Node Logic */}
-              <div className="mb-4">
+              {/* Prompt Template / Node Logic — hidden on mobile */}
+              <div className="mb-4 hidden sm:block">
                 <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider block mb-1.5">
                   Prompt Constraint / Node Logic:
                 </span>

@@ -54,7 +54,7 @@ export const MetricsBanner: React.FC = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[150px] bg-cyan-500/5 blur-[100px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-4 sm:mb-8">
           <div>
             <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
               // Quantitative Proof

@@ -278,8 +278,8 @@ export const Contact: React.FC<ContactProps> = ({
             </div>
           </div>
 
-          {/* Async-First Collaboration & SLA Statement */}
-          <div className="pt-6 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left text-xs font-mono text-zinc-400">
+          {/* Async-First Collaboration & SLA Statement — hidden on mobile */}
+          <div className="hidden sm:grid pt-6 border-t border-zinc-800 grid-cols-1 sm:grid-cols-3 gap-4 text-left text-xs font-mono text-zinc-400">
             <div className="flex items-start gap-2">
               <Clock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
               <div>

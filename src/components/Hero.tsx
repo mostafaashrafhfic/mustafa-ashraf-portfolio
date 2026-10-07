@@ -28,7 +28,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-[88vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-12 sm:pt-28 sm:pb-16 bg-zinc-950"
+      className="relative min-h-[82vh] sm:min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10 sm:pt-28 sm:pb-16 bg-zinc-950"
     >
       {/* Background Video Pipeline - active on all devices with dedicated mobile source */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
@@ -96,7 +96,7 @@ export const Hero: React.FC = () => {
         </p>
 
         {/* 5. PROOF STRIP */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-2 px-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 text-[11px] sm:text-xs font-mono text-zinc-300 mb-8 backdrop-blur-sm">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-2 px-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 text-[11px] sm:text-xs font-mono text-zinc-300 mb-5 sm:mb-8 backdrop-blur-sm">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
             <strong className="text-zinc-100 font-semibold">3</strong> Production Systems
@@ -114,7 +114,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* 6 & 7. HERO CTA RULE: ONLY 2 MAJOR CTAS ABOVE THE FOLD */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto mb-10">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto mb-6 sm:mb-10">
           {/* Primary CTA */}
           <a
             href="#projects"

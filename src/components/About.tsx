@@ -166,38 +166,38 @@ export const About: React.FC = () => {
           </div>
 
           {/* Detailed Philosophy & Hackathons (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col gap-8">
-            {/* Engineering Manifesto */}
-            <div className="space-y-4 text-zinc-300 text-base leading-relaxed font-sans">
-              <p>
-                As an AI and Machine Learning Engineer, my focus centers on the transition from experimental notebooks to reproducible, scalable systems. Rather than treating deep learning models as isolated black boxes, I design the entire lifecycle: high-throughput data extraction, deterministic validations, hybrid vector retrieval, and low-latency inference pipelines.
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            {/* Engineering Manifesto - compact on mobile */}
+            <div className="space-y-3 text-zinc-300 text-sm sm:text-base leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm">
+                My focus is the transition from experimental notebooks to reproducible, scalable systems — designing the full lifecycle: high-throughput data extraction, hybrid vector retrieval, and low-latency inference pipelines.
               </p>
-              <p className="text-zinc-400">
-                In my clinical oncology platform (<span className="text-zinc-200 font-medium">OncoRAG Ultra</span>), I engineered deterministic 4-factor risk scorers to prevent clinical hallucination. In <span className="text-zinc-200 font-medium">Chef AI Pro 2.0</span>, I structured autonomous agent state machines with LangGraph backed by 48 passing tests and immediate abort controls. In <span className="text-zinc-200 font-medium">Women's Clothing Sentiment</span>, I rigorously evaluated 19 distinct model architectures on 23,000+ reviews before selecting calibrated endpoints.
+              <p className="text-zinc-400 text-xs sm:text-sm hidden sm:block">
+                In <span className="text-zinc-200 font-medium">OncoRAG Ultra</span>, I engineered deterministic 4-factor risk scorers to prevent clinical hallucination. In <span className="text-zinc-200 font-medium">Chef AI Pro 2.0</span>, I built autonomous state machines with LangGraph backed by 48 passing tests. In <span className="text-zinc-200 font-medium">Women's Clothing Sentiment</span>, I rigorously evaluated 19 model architectures on 23,000+ reviews.
               </p>
             </div>
 
             {/* Core Values Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs mb-1">
                   <Cpu className="w-3.5 h-3.5" />
-                  <span>DATA-FIRST ARCHITECTURE</span>
+                  <span>DATA-FIRST</span>
                 </div>
-                <h4 className="text-sm font-semibold text-zinc-100 mb-1">Clean Embeddings & Layout Chunking</h4>
-                <p className="text-xs text-zinc-400 font-sans">
-                  RAG performance is dictated by preprocessing quality. I prioritize layout-aware text chunking and metadata enrichment.
+                <h4 className="text-xs sm:text-sm font-semibold text-zinc-100 mb-1">Clean Embeddings & Chunking</h4>
+                <p className="text-xs text-zinc-400 font-sans hidden sm:block">
+                  RAG performance is dictated by preprocessing quality. I prioritize layout-aware chunking and metadata enrichment.
                 </p>
               </div>
 
-              <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800">
+              <div className="p-3 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs mb-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>EMPIRICAL VALIDATION</span>
+                  <span>EMPIRICAL</span>
                 </div>
-                <h4 className="text-sm font-semibold text-zinc-100 mb-1">Calibrated Probabilities & Tests</h4>
-                <p className="text-xs text-zinc-400 font-sans">
-                  Avoiding vanity metrics. Every system includes automated unit/integration suites and calibrated probability distributions.
+                <h4 className="text-xs sm:text-sm font-semibold text-zinc-100 mb-1">Calibrated Tests & Benchmarks</h4>
+                <p className="text-xs text-zinc-400 font-sans hidden sm:block">
+                  Every system includes automated unit/integration suites and calibrated probability distributions.
                 </p>
               </div>
             </div>
@@ -208,21 +208,21 @@ export const About: React.FC = () => {
                 <Award className="w-4 h-4 text-cyan-400" />
                 <span>Verified Programs & Technical Fellowships</span>
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {hackathons.map((h, idx) => (
                   <div
                     key={idx}
-                    className="p-3.5 rounded-xl bg-zinc-900/40 border border-zinc-800 flex items-start justify-between gap-4"
+                    className="p-3 sm:p-3.5 rounded-xl bg-zinc-900/40 border border-zinc-800 flex items-start justify-between gap-4"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
-                        <h4 className="text-xs sm:text-sm font-semibold text-zinc-200">{h.title}</h4>
+                        <h4 className="text-xs font-semibold text-zinc-200">{h.title}</h4>
                         <span className="text-[10px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-1.5 py-0.2 rounded">
                           {h.badge}
                         </span>
                       </div>
-                      <p className="text-xs font-mono text-zinc-400 mb-1">{h.track}</p>
-                      <p className="text-xs text-zinc-400 font-sans leading-relaxed">{h.desc}</p>
+                      <p className="text-xs font-mono text-zinc-400 mb-0.5">{h.track}</p>
+                      <p className="text-xs text-zinc-400 font-sans leading-relaxed hidden sm:block">{h.desc}</p>
                     </div>
                   </div>
                 ))}
