@@ -11,17 +11,36 @@ import {
   ShieldCheck,
   Clock,
   Sparkles,
-  FileText,
-  AlertCircle,
+  Loader2,
+  ExternalLink,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  dispatchInquiry,
+  getWhatsAppUrl,
+  getTelegramBotUrl,
+  SubmissionPayload,
+  SubmissionResult,
+} from '../utils/submissionService';
 
 interface ContactProps {
   onOpenBriefGenerator?: () => void;
   externalMessage?: string;
   selectedService?: string;
 }
+
+export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+  </svg>
+);
+
+export const TelegramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.832.965z" />
+  </svg>
+);
 
 export const Contact: React.FC<ContactProps> = ({
   onOpenBriefGenerator,
@@ -35,6 +54,7 @@ export const Contact: React.FC<ContactProps> = ({
   const [projectType, setProjectType] = useState(selectedService || 'Build Custom AI / Clinical RAG System');
   const [message, setMessage] = useState(externalMessage || '');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [submissionFeedback, setSubmissionFeedback] = useState<SubmissionResult | null>(null);
 
   React.useEffect(() => {
     if (externalMessage) {
@@ -54,23 +74,44 @@ export const Contact: React.FC<ContactProps> = ({
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmitForm = (e: React.FormEvent) => {
+  const handlePreFillDiscoveryCall = () => {
+    setProjectType('Architecture Audit & PoC Sprint');
+    const scheduleTemplate =
+      language === 'ar'
+        ? `أود حجز جلسة استكشافية تقنية (20 دقيقة) لمناقشة المتطلبات.\n\nالمواعيد المفضلة: الأيام القادمة، فترة مسائية\nالهدف الأساسي: مراجعة المعمارية والجدول الزمني.`
+        : `I would like to schedule a 20-minute technical discovery call.\n\nPreferred Windows: Next available weekdays\nPrimary Focus: System architecture review & timeline feasibility.`;
+    setMessage(scheduleTemplate);
+    const formElem = document.getElementById('inquiry-form');
+    if (formElem) {
+      formElem.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSubmitForm = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!clientName || !clientEmail || !message) {
-      alert('Please fill in your name, email, and project scope.');
+    if (!clientName.trim() || !clientEmail.trim() || !message.trim()) {
+      alert(language === 'ar' ? 'يرجى كتابة الاسم، البريد الإلكتروني، وتفاصيل المشروع.' : 'Please fill in your name, email, and project scope.');
       return;
     }
 
     setFormStatus('submitting');
 
-    // Smooth client submission simulation with guaranteed SLA feedback
-    setTimeout(() => {
+    const payload: SubmissionPayload = {
+      name: clientName.trim(),
+      email: clientEmail.trim(),
+      projectType,
+      message: message.trim(),
+    };
+
+    try {
+      // Dispatches asynchronously to FormSubmit (Email) and Telegram Bot API simultaneously with zero backend
+      const result = await dispatchInquiry(payload);
+      setSubmissionFeedback(result);
       setFormStatus('success');
-      // Construct fallback mailto in background
-      const subject = encodeURIComponent(`[Inquiry: ${projectType}] from ${clientName}`);
-      const body = encodeURIComponent(`Client Name: ${clientName}\nEmail: ${clientEmail}\nService Type: ${projectType}\n\nProject Scope:\n${message}`);
-      window.open(`mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`, '_blank');
-    }, 800);
+    } catch (err) {
+      console.error('Submission failed:', err);
+      setFormStatus('error');
+    }
   };
 
   return (
@@ -113,28 +154,28 @@ export const Contact: React.FC<ContactProps> = ({
             </p>
           </div>
 
-          {/* Interactive Form & Discovery Call Grid */}
+          {/* Interactive Form & Direct Channels Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left mb-10">
             {/* Interactive Contact Form (7 cols) */}
-            <form onSubmit={handleSubmitForm} className="lg:col-span-7 space-y-4">
+            <form id="inquiry-form" onSubmit={handleSubmitForm} className="lg:col-span-7 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
-                    Your Name / Organization
+                    {language === 'ar' ? 'الاسم / المؤسسة *' : 'Your Name / Organization *'}
                   </label>
                   <input
                     type="text"
                     required
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    placeholder="e.g. Dr. Sarah Jenkins"
+                    placeholder={language === 'ar' ? 'د. سارة جينكنز' : 'e.g. Dr. Sarah Jenkins'}
                     className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
-                    Work Email
+                    {language === 'ar' ? 'بريد العمل *' : 'Work Email *'}
                   </label>
                   <input
                     type="email"
@@ -149,7 +190,7 @@ export const Contact: React.FC<ContactProps> = ({
 
               <div className="space-y-1">
                 <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
-                  Engagement / Project Type
+                  {language === 'ar' ? 'نوع المشروع أو التعاقد *' : 'Engagement / Project Type *'}
                 </label>
                 <select
                   value={projectType}
@@ -167,7 +208,7 @@ export const Contact: React.FC<ContactProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
-                    Project Scope / Problem Statement
+                    {language === 'ar' ? 'نطاق المشروع / المشكلة التقنية *' : 'Project Scope / Problem Statement *'}
                   </label>
                   {onOpenBriefGenerator && (
                     <button
@@ -176,7 +217,7 @@ export const Contact: React.FC<ContactProps> = ({
                       className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors"
                     >
                       <Sparkles className="w-3 h-3 text-cyan-400" />
-                      <span>Use Guided Brief Builder</span>
+                      <span>{language === 'ar' ? 'إنشاء موجز مخصص' : 'Use Guided Brief Builder'}</span>
                     </button>
                   )}
                 </div>
@@ -185,15 +226,86 @@ export const Contact: React.FC<ContactProps> = ({
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Describe your current bottleneck, dataset format, and target timeline..."
+                  placeholder={
+                    language === 'ar'
+                      ? 'اكتب وصفاً للاختناق الحالي، صيغة البيانات، والجدول الزمني المستهدف...'
+                      : 'Describe your current bottleneck, dataset format, and target timeline...'
+                  }
                   className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all leading-relaxed placeholder:text-zinc-600"
                 />
               </div>
 
+              {/* Status & Feedback */}
               {formStatus === 'success' ? (
-                <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/60 text-xs font-mono text-emerald-300 flex items-center gap-2">
-                  <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Inquiry received! I will review your requirements and respond within 24 hours.</span>
+                <div className="space-y-3 p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/60 text-xs font-mono text-emerald-200">
+                  <div className="flex items-start gap-2.5">
+                    <Check className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                    <div>
+                      <strong className="text-emerald-300 block mb-1">
+                        {language === 'ar' ? 'تم استلام طلبك بنجاح!' : 'Inquiry Successfully Dispatched!'}
+                      </strong>
+                      <p className="text-zinc-300 leading-relaxed font-sans text-xs">
+                        {language === 'ar'
+                          ? 'تم إرسال إشعار فوري لمصطفى عبر Telegram والبريد الإلكتروني. سأقوم بمراجعة المتطلبات والرد خلال 24 ساعة.'
+                          : 'Instant notification dispatched to Mustafa via Telegram & Email. Requirements will be reviewed and answered within 24 hours.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Quick Confirmation Actions */}
+                  <div className="pt-2 border-t border-emerald-800/60 flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] text-zinc-400 block w-full sm:w-auto">
+                      {language === 'ar' ? 'تأكيد فوري عبر المحادثة:' : 'Instant Direct Confirmation:'}
+                    </span>
+                    <a
+                      href={getWhatsAppUrl(
+                        language === 'ar'
+                          ? `مرحباً مصطفى، أرسلت للتو استفساراً من الموقع بخصوص: ${projectType} (الاسم: ${clientName})`
+                          : `Hi Mustafa, I just submitted an inquiry regarding: ${projectType} (Name: ${clientName})`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-[11px] transition-colors"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 text-zinc-950" />
+                      <span>{language === 'ar' ? 'واتساب فوري' : 'WhatsApp'}</span>
+                    </a>
+                    <a
+                      href={getTelegramBotUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-bold text-[11px] transition-colors"
+                    >
+                      <TelegramIcon className="w-3.5 h-3.5 text-zinc-950" />
+                      <span>{language === 'ar' ? 'تليجرام بوت' : 'Telegram Bot'}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormStatus('idle');
+                        setMessage('');
+                      }}
+                      className="text-[11px] text-zinc-400 hover:text-white underline ml-auto py-1"
+                    >
+                      {language === 'ar' ? 'إرسال استفسار جديد' : 'Send Another Inquiry'}
+                    </button>
+                  </div>
+                </div>
+              ) : formStatus === 'error' ? (
+                <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-500/60 text-xs font-mono text-red-300 flex items-center justify-between">
+                  <span>
+                    {language === 'ar'
+                      ? 'حدث خطأ في الإرسال. يمكنك المراسلة عبر واتساب أو تليجرام مباشرة.'
+                      : 'Submission failed. Please reach out via WhatsApp or Telegram directly.'}
+                  </span>
+                  <a
+                    href={getWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1 bg-red-800 text-white rounded text-[10px]"
+                  >
+                    WhatsApp
+                  </a>
                 </div>
               ) : (
                 <button
@@ -201,18 +313,28 @@ export const Contact: React.FC<ContactProps> = ({
                   disabled={formStatus === 'submitting'}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20 disabled:opacity-50 hover:-translate-y-0.5 active:translate-y-0"
                 >
-                  <Send className="w-3.5 h-3.5 text-zinc-950" />
-                  <span>{formStatus === 'submitting' ? 'Submitting Inquiry...' : 'Submit Engineering Inquiry'}</span>
+                  {formStatus === 'submitting' ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-zinc-950" />
+                      <span>{language === 'ar' ? 'جاري الإرسال للبوت والبريد...' : 'Dispatching to Telegram & Email...'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5 text-zinc-950" />
+                      <span>{language === 'ar' ? 'إرسال الاستفسار الهندسي' : 'Submit Engineering Inquiry'}</span>
+                    </>
+                  )}
                 </button>
               )}
             </form>
 
-            {/* Direct Booking & Action Cards (5 cols) */}
+            {/* Direct Booking & Multi-Channel Action Cards (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
-              {/* Schedule Discovery Call */}
-              <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between">
+              {/* Technical Discovery Call Card */}
+              <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none" />
                 <div>
-                  <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold mb-2">
+                  <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-bold mb-2">
                     <Calendar className="w-4 h-4" />
                     <span>{language === 'ar' ? 'جلسة تقنية مباشرة' : 'Technical Discovery Call'}</span>
                   </div>
@@ -221,24 +343,112 @@ export const Contact: React.FC<ContactProps> = ({
                   </h3>
                   <p className="text-xs text-zinc-400 font-sans mb-4 leading-relaxed">
                     {language === 'ar'
-                      ? 'مراجعة مباشرة لنطاق العمل والجدول الزمني. نقاش معماري بحت بدون أي التزامات مسبقة أو حشو تسويقي.'
+                      ? 'مراجعة هندسية لنطاق العمل والجدول الزمني. نقاش معماري بحت بدون أي التزامات مسبقة أو حشو تسويقي.'
                       : 'Direct technical scope review. No obligation or sales fluff — pure architectural feasibility and stack alignment.'}
                   </p>
                 </div>
 
+                {/* Direct Booking Buttons */}
+                <div className="space-y-2">
+                  {/* WhatsApp Direct Booking Button */}
+                  <a
+                    href={getWhatsAppUrl(
+                      language === 'ar'
+                        ? 'مرحباً مصطفى، أود حجز جلسة استكشافية تقنية (20 دقيقة) لمناقشة مشروع ذكاء اصطناعي.'
+                        : 'Hi Mustafa, I would like to schedule a 20-minute technical AI discovery call.'
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-sm"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-zinc-950" />
+                    <span>{language === 'ar' ? 'حجز موعد عبر واتساب (فوري)' : 'BOOK VIA WHATSAPP (INSTANT)'}</span>
+                  </a>
+
+                  {/* Telegram Bot Direct Booking Button */}
+                  <a
+                    href={getTelegramBotUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-mono text-xs font-semibold text-cyan-300 bg-cyan-950/60 hover:bg-cyan-900/60 border border-cyan-800/80 transition-colors"
+                  >
+                    <TelegramIcon className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>{language === 'ar' ? 'تواصل عبر تليجرام بوت' : 'OPEN TELEGRAM BOT'}</span>
+                  </a>
+
+                  {/* Pre-fill Form / Email Option */}
+                  <div className="flex items-center justify-between pt-1 text-[11px] font-mono text-zinc-400">
+                    <button
+                      type="button"
+                      onClick={handlePreFillDiscoveryCall}
+                      className="hover:text-cyan-300 transition-colors underline"
+                    >
+                      {language === 'ar' ? 'ملء بيانات الموعد بالنموذج' : 'Fill details in form'}
+                    </button>
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}?subject=Discovery%20Call%20Request%20-%20Mustafa%20Ashraf&body=Hi%20Mustafa,%0D%0A%0D%0AI'd%20like%20to%20schedule%20a%2020-minute%20technical%20discovery%20call%20regarding%20an%20AI/ML%20project.%0D%0A%0D%0AProject%20Scope%20/%20Goals:%0D%0A-%20...%0D%0A%0D%0APreferred%20Days%20and%20Time%20Windows:%0D%0A-%20...`}
+                      className="hover:text-zinc-200 transition-colors flex items-center gap-1"
+                    >
+                      <Mail className="w-3 h-3 text-zinc-400" />
+                      <span>{language === 'ar' ? 'مراسلة عبر الإيميل' : 'Email template'}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Direct Instant Channels: WhatsApp & Telegram */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* WhatsApp Card */}
                 <a
-                  href={`mailto:${PERSONAL_INFO.email}?subject=Discovery%20Call%20Request%20-%20Mustafa%20Ashraf&body=Hi%20Mustafa,%0D%0A%0D%0AI'd%20like%20to%20schedule%20a%2020-minute%20technical%20discovery%20call%20regarding%20an%20AI/ML%20project.%0D%0A%0D%0AProject%20Scope%20/%20Goals:%0D%0A-%20...%0D%0A%0D%0APreferred%20Days%20and%20Time%20Windows:%0D%0A-%20...`}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-sm"
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800 hover:border-emerald-500/50 hover:bg-emerald-950/20 transition-all flex items-center justify-between group"
                 >
-                  <Mail className="w-3.5 h-3.5 text-zinc-950" />
-                  <span>{language === 'ar' ? 'مراسلة لتحديد موعد' : 'EMAIL TO SCHEDULE CALL'}</span>
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-emerald-950/80 text-emerald-400 border border-emerald-800/40">
+                      <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono text-zinc-400 block">
+                        {language === 'ar' ? 'واتساب مباشر' : 'WhatsApp'}
+                      </span>
+                      <span className="text-xs font-mono font-bold text-zinc-200 block truncate">
+                        {PERSONAL_INFO.phone}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </a>
+
+                {/* Telegram Bot Card */}
+                <a
+                  href={getTelegramBotUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800 hover:border-cyan-500/50 hover:bg-cyan-950/20 transition-all flex items-center justify-between group"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-cyan-950/80 text-cyan-400 border border-cyan-800/40">
+                      <TelegramIcon className="w-4 h-4 text-cyan-400" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono text-zinc-400 block">
+                        {language === 'ar' ? 'تليجرام بوت' : 'Telegram Bot'}
+                      </span>
+                      <span className="text-xs font-mono font-bold text-zinc-200 block truncate">
+                        @{PERSONAL_INFO.telegramBotUsername}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </a>
               </div>
 
               {/* Direct Email Card */}
-              <div className="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-zinc-800 text-cyan-400">
+              <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="p-2 rounded-lg bg-zinc-800 text-cyan-400 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -247,15 +457,16 @@ export const Contact: React.FC<ContactProps> = ({
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors"
+                  className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors shrink-0 ml-2"
                   title="Copy email to clipboard"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
 
-              {/* Social Channels */}
+              {/* Social Channels: LinkedIn & GitHub */}
               <div className="grid grid-cols-2 gap-3">
                 <a
                   href={PERSONAL_INFO.linkedin}
