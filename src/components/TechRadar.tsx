@@ -72,7 +72,7 @@ export const TechRadar: React.FC = () => {
   });
 
   return (
-    <div className="my-10 sm:my-16 p-5 sm:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 relative">
+    <div id="radar" className="my-10 sm:my-16 p-5 sm:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 relative">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
