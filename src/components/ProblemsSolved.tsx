@@ -68,7 +68,7 @@ export const ProblemsSolved: React.FC = () => {
               Enterprise Problems I Solve
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-              Most AI initiatives stall between research notebooks and real-world deployment. I bridge the gap by engineering resilient, production-ready systems designed for operational ROI.
+              Most AI initiatives stall between research notebooks and production deployment. I bridge that gap by engineering robust, tested microservices designed for verifiable accuracy and zero downtime.
             </p>
           </div>
 
@@ -124,7 +124,7 @@ export const ProblemsSolved: React.FC = () => {
           })}
         </div>
 
-        {/* Before / After AI Transformation Workflow Diagram (IMP-52) */}
+        {/* Before / After AI Transformation Workflow Diagram */}
         <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/90 relative overflow-hidden shadow-xl">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
             <div>

@@ -74,7 +74,7 @@ export const About: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 07
+            SECTION 08
           </span>
           <span className="text-zinc-500 font-mono text-sm">// THE ENGINEERING NARRATIVE</span>
         </div>
@@ -88,7 +88,7 @@ export const About: React.FC = () => {
           {/* Profile Card & Credentials (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="glass-panel rounded-2xl p-6 border border-zinc-800/80 relative overflow-hidden group">
-              {/* Profile Image with subtle high-tech chamfered border (IMP-17) */}
+              {/* Profile Image with subtle high-tech chamfered border */}
               <div className="relative aspect-square max-w-[280px] mx-auto rounded-2xl overflow-hidden mb-6 border border-zinc-700/80 shadow-2xl p-1 bg-gradient-to-br from-cyan-500/20 via-zinc-800 to-zinc-900">
                 <picture>
                   <source srcSet="/assets/02_profile/profile-main.webp" type="image/webp" />
@@ -135,16 +135,30 @@ export const About: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Live GitHub Activity Indicator (IMP-26) */}
-                <div className="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono">
-                  <div className="flex items-center gap-2 text-zinc-300">
+                {/* Human Voice Note */}
+                <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80 text-xs text-zinc-400 font-sans leading-relaxed italic">
+                  "{PERSONAL_INFO.humanTouch}"
+                </div>
+
+                {/* Live GitHub Activity Indicator */}
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-300 hover:text-cyan-300 transition-colors group/pulse"
+                  title="View Mustafa Ashraf on GitHub"
+                >
+                  <div className="flex items-center gap-2">
                     <GitCommit className="w-4 h-4 text-emerald-400" />
                     <span>GitHub Commit Pulse:</span>
                   </div>
-                  <span className="text-emerald-400 font-semibold bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
-                    100+ Commits / 90 Days
-                  </span>
-                </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-emerald-400 font-semibold bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
+                      100+ Commits / 90 Days
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5 text-zinc-500 group-hover/pulse:text-cyan-400 transition-colors" />
+                  </div>
+                </a>
               </div>
             </div>
           </div>
@@ -186,11 +200,11 @@ export const About: React.FC = () => {
               </div>
             </div>
 
-            {/* Verified Hackathon & Training Badges (IMP-25) */}
+            {/* Verified Hackathon & Training Badges */}
             <div>
               <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-3 flex items-center gap-2">
                 <Award className="w-4 h-4 text-cyan-400" />
-                <span>Verified Programs & Hackathons (IMP-25)</span>
+                <span>Verified Programs & Technical Fellowships</span>
               </h3>
               <div className="space-y-3">
                 {hackathons.map((h, idx) => (
@@ -215,12 +229,12 @@ export const About: React.FC = () => {
           </div>
         </div>
 
-        {/* Depth-Over-Breadth Production Proof Matrix (IMP-58) */}
+        {/* Depth-Over-Breadth Production Proof Matrix */}
         <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800/90 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-zinc-800">
             <div>
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
-                // Verifiable Competence (IMP-58)
+                // Verifiable Competence
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-zinc-100">
                 Depth-Over-Breadth Production Proof Matrix
@@ -231,7 +245,8 @@ export const About: React.FC = () => {
             </span>
           </div>
 
-          <div className="overflow-x-auto pb-2">
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto pb-2">
             <table className="w-full text-left text-xs font-mono min-w-[540px]">
               <thead>
                 <tr className="border-b border-zinc-800 text-zinc-400 pb-2">
@@ -258,6 +273,23 @@ export const About: React.FC = () => {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Mobile Stacked Cards (Zero Horizontal Scroll on 360px-430px) */}
+          <div className="md:hidden space-y-3">
+            {productionProofMatrix.map((row, idx) => (
+              <div key={idx} className="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/90 flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono font-bold text-sm text-zinc-100">{row.domain}</span>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${row.badgeColor}`}>
+                    {row.level}
+                  </span>
+                </div>
+                <p className="text-xs text-zinc-300 font-sans leading-relaxed">
+                  {row.artifact}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

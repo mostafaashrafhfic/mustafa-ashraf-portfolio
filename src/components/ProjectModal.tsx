@@ -23,6 +23,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ProjectData } from '../types/project';
+import { OncoRagFlow } from './OncoRagFlow';
+import { NlpBenchmarkMatrix } from './NlpBenchmarkMatrix';
 
 interface ProjectModalProps {
   project: ProjectData | null;
@@ -355,7 +357,7 @@ class DeBERTaInferenceEngine:
             </div>
           </div>
 
-          {/* Tab Bar (IMP-08) */}
+          {/* Tab Bar */}
           <div className="flex items-center gap-1 px-4 sm:px-6 bg-zinc-900/60 border-b border-zinc-800 overflow-x-auto text-xs font-mono">
             <button
               onClick={() => setActiveTab('architecture')}
@@ -408,12 +410,12 @@ class DeBERTaInferenceEngine:
             {/* TAB 1: ARCHITECTURE & PIPELINE */}
             {activeTab === 'architecture' && (
               <div className="space-y-8 animate-fadeIn">
-                {/* System Architecture Diagram (IMP-03) */}
+                {/* System Architecture Diagram */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Layers className="w-4 h-4" />
-                      <span>System Architecture Blueprint (IMP-03)</span>
+                      <span>System Architecture Blueprint</span>
                     </span>
                     <div className="flex items-center gap-2">
                       {project.media.architectureDiagram && (
@@ -450,6 +452,8 @@ class DeBERTaInferenceEngine:
                     </div>
                   ) : null}
                 </div>
+
+                {project.id === 'oncorag' && <OncoRagFlow />}
 
                 {/* Pipeline Steps (Architecture Flow) */}
                 {project.caseStudy.pipelineSteps && (
@@ -521,10 +525,10 @@ class DeBERTaInferenceEngine:
                   </div>
                 )}
 
-                {/* Architectural Trade-offs & Stack Rationale (IMP-39) */}
+                {/* Architectural Trade-offs & Stack Rationale */}
                 <div>
                   <h3 className="text-xs font-mono text-amber-400 uppercase tracking-wider mb-3">
-                    Architectural Trade-offs & Technology Selection Rationale (IMP-39)
+                    Architectural Trade-offs & Technology Selection Rationale
                   </h3>
                   <div className="space-y-3">
                     {tradeOffs.map((t, idx) => (
@@ -555,7 +559,7 @@ class DeBERTaInferenceEngine:
             {/* TAB 2: PROBLEM & BUSINESS ROI */}
             {activeTab === 'roi' && (
               <div className="space-y-8 animate-fadeIn">
-                {/* Industry Reality Prelude (IMP-51) */}
+                {/* Industry Reality Prelude */}
                 <div className="p-4 rounded-xl bg-zinc-900/40 border-l-2 border-amber-400/80 text-xs sm:text-sm text-zinc-300 italic leading-relaxed">
                   <span className="text-amber-400 font-mono not-italic font-bold block mb-1">
                     // Industry Operational Reality:
@@ -567,7 +571,7 @@ class DeBERTaInferenceEngine:
                     : 'E-commerce operations process thousands of unfiltered user reviews daily. Manual sentiment auditing is cost-prohibitive, while unoptimized commercial LLM APIs cost hundreds of dollars monthly with slow multi-second response latencies.'}
                 </div>
 
-                {/* Problem vs Solution (IMP-32) */}
+                {/* Problem vs Solution */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-5 rounded-xl bg-zinc-900/50 border border-amber-950/60">
                     <span className="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-2 font-semibold">
@@ -588,10 +592,10 @@ class DeBERTaInferenceEngine:
                   </div>
                 </div>
 
-                {/* Dual Metric Formatting: Technical + Business ROI (IMP-35) */}
+                {/* Dual Metric Formatting: Technical + Business ROI */}
                 <div>
                   <h3 className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-3">
-                    Dual Metrics: Technical Benchmark + Business Consequence (IMP-35)
+                    Dual Metrics: Technical Benchmark + Business Consequence
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {project.metrics.map((m, idx) => (
@@ -608,12 +612,14 @@ class DeBERTaInferenceEngine:
                   </div>
                 </div>
 
-                {/* Total Cost of Ownership (TCO) & Economics (IMP-48) */}
+                {project.id === 'womens-clothing-sentiment' && <NlpBenchmarkMatrix />}
+
+                {/* Total Cost of Ownership (TCO) & Economics */}
                 <div className="p-6 rounded-xl bg-zinc-900/50 border border-zinc-800">
                   <div className="flex items-center gap-2 mb-3">
                     <DollarSign className="w-4 h-4 text-emerald-400" />
                     <h3 className="text-sm font-bold text-zinc-100 font-mono">
-                      Total Cost of Ownership (TCO) & Infrastructure Economics (IMP-48)
+                      Total Cost of Ownership (TCO) & Infrastructure Economics
                     </h3>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono pt-2">
@@ -645,7 +651,7 @@ class DeBERTaInferenceEngine:
                   <div className="flex items-center gap-2">
                     <Terminal className="w-4 h-4 text-cyan-400" />
                     <span className="text-xs font-mono text-zinc-300 font-semibold">
-                      Production Architecture Implementation (IMP-09)
+                      Production Architecture Implementation
                     </span>
                   </div>
                   <button
@@ -683,7 +689,7 @@ class DeBERTaInferenceEngine:
 
                   {/* Code Screen */}
                   <div className="p-4 sm:p-6 overflow-x-auto text-zinc-300 leading-relaxed font-mono">
-                    <pre className="text-xs text-zinc-300 font-mono">
+                    <pre className="text-xs text-zinc-300 font-mono whitespace-pre-wrap break-words">
                       <code>{codeData.code}</code>
                     </pre>
                   </div>
@@ -712,12 +718,12 @@ class DeBERTaInferenceEngine:
             {/* TAB 4: BENCHMARKS & VERIFICATION */}
             {activeTab === 'verification' && (
               <div className="space-y-8 animate-fadeIn">
-                {/* 48/48 Test Suite Discipline (IMP-10) */}
+                {/* 48/48 Test Suite Discipline */}
                 <div className="p-6 rounded-xl bg-zinc-900/60 border border-emerald-500/30">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2 text-emerald-400 font-mono text-sm font-bold">
                       <CheckCircle2 className="w-5 h-5" />
-                      <span>Automated Test Coverage & CI/CD Discipline (IMP-10)</span>
+                      <span>Automated Test Coverage & CI/CD Discipline</span>
                     </div>
                     <span className="text-xs font-mono text-emerald-300 bg-emerald-950/80 border border-emerald-700/80 px-2.5 py-0.5 rounded">
                       100% Pass Rate
@@ -746,10 +752,10 @@ class DeBERTaInferenceEngine:
                   </div>
                 </div>
 
-                {/* 8-Point Production Readiness Checklist (IMP-50) */}
+                {/* 8-Point Production Readiness Checklist */}
                 <div>
                   <h3 className="text-xs font-mono text-cyan-400 uppercase tracking-wider mb-3">
-                    DevOps & Production Readiness Maturity Checklist (IMP-50)
+                    DevOps & Production Readiness Maturity Checklist
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {checklist.map((item, idx) => (
@@ -770,11 +776,11 @@ class DeBERTaInferenceEngine:
                   </div>
                 </div>
 
-                {/* Hardest Engineering Decision & v2 Retrospective (IMP-53 & IMP-55) */}
+                {/* Hardest Engineering Decision & v2 Retrospective */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-5 rounded-xl bg-zinc-900/50 border border-zinc-800">
                     <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-2 font-bold">
-                      Hardest Engineering Decision (IMP-53)
+                      Hardest Engineering Decision
                     </span>
                     <p className="text-xs text-zinc-300 leading-relaxed font-sans mb-3">
                       <strong>Hurdle:</strong> {retro.hurdle}
@@ -786,7 +792,7 @@ class DeBERTaInferenceEngine:
 
                   <div className="p-5 rounded-xl bg-zinc-900/50 border border-zinc-800">
                     <span className="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-2 font-bold">
-                      v2 Engineering Retrospective (IMP-55)
+                      v2 Engineering Retrospective
                     </span>
                     <p className="text-xs text-zinc-300 leading-relaxed font-sans">
                       {retro.v2Roadmap}
@@ -826,7 +832,7 @@ class DeBERTaInferenceEngine:
         </div>
       </div>
 
-      {/* Lightbox Overlay (IMP-03) */}
+      {/* Lightbox Overlay */}
       {lightboxImage && (
         <div
           className="fixed inset-0 z-60 bg-black/95 flex items-center justify-center p-4"

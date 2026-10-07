@@ -75,7 +75,7 @@ ${problemStatement || 'Not yet specified — requires architecture discovery ses
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4 text-cyan-400" />
             <span className="text-xs font-mono text-zinc-300 font-semibold">
-              Interactive Project Brief Generator (IMP-56)
+              Interactive Project Brief Generator
             </span>
           </div>
           <button

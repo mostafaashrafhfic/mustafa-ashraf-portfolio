@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Sparkles, FolderGit2, Filter } from 'lucide-react';
+import { Sparkles, FolderGit2, Filter, Layers, Database, Cpu } from 'lucide-react';
 import { getProjects } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
 import { InteractiveSimulator } from './InteractiveSimulator';
-import { RoiCalculator } from './RoiCalculator';
+import { OncoRagFlow } from './OncoRagFlow';
+import { NlpBenchmarkMatrix } from './NlpBenchmarkMatrix';
 import { ProjectData } from '../types/project';
 import { PERSONAL_INFO } from '../data/personal';
 
@@ -14,6 +15,7 @@ export const Projects: React.FC = () => {
   const [selectedTech, setSelectedTech] = useState<string>('All Tech');
   const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
   const [simulatorProject, setSimulatorProject] = useState<ProjectData | null>(null);
+  const [activeShowcase, setActiveShowcase] = useState<'oncorag' | 'benchmark' | 'none'>('oncorag');
 
   // Available facet technologies
   const techFacets = [
@@ -43,12 +45,12 @@ export const Projects: React.FC = () => {
   });
 
   return (
-    <section id="projects" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
+    <section id="projects" className="py-20 sm:py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 05
+            SECTION 03
           </span>
           <span className="text-zinc-500 font-mono text-sm">// SELECTED WORK & CASE STUDIES</span>
         </div>
@@ -59,7 +61,7 @@ export const Projects: React.FC = () => {
               Production AI Repositories & Systems
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed font-sans">
-              Verified implementations hosted on GitHub. Source code is decoupled into official repositories for maximum build speed and maintainability.
+              Decoupled, verifiable implementations with automated tests, empirical metrics, and production microservice packaging.
             </p>
           </div>
 
@@ -73,7 +75,7 @@ export const Projects: React.FC = () => {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              All Tracks ({allProjects.length})
+              All Systems ({allProjects.length})
             </button>
             <button
               onClick={() => setSelectedTrack('ai')}
@@ -93,13 +95,13 @@ export const Projects: React.FC = () => {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              Agentic Track ({allProjects.filter((p) => p.track === 'automation').length})
+              Agentic ({allProjects.filter((p) => p.track === 'automation').length})
             </button>
           </div>
         </div>
 
-        {/* Secondary Tech Stack Tag Filtering (IMP-11) */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-zinc-800/80">
+        {/* Secondary Tech Stack Tag Filtering */}
+        <div className="flex flex-wrap items-center gap-2 mb-8 pb-4 border-b border-zinc-800/80">
           <span className="text-xs font-mono text-zinc-500 flex items-center gap-1.5 mr-2">
             <Filter className="w-3.5 h-3.5 text-cyan-400" />
             <span>Filter Tech Stack:</span>
@@ -130,8 +132,8 @@ export const Projects: React.FC = () => {
           })}
         </div>
 
-        {/* Project Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Project Cards Grid (1 column on mobile, 3 columns on desktop) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
           {filteredProjects.map((project) => (
             <ProjectCard
               key={project.id}
@@ -142,18 +144,58 @@ export const Projects: React.FC = () => {
           ))}
         </div>
 
-        {/* Interactive AI ROI Calculator Widget (IMP-40) */}
-        <RoiCalculator />
+        {/* Interactive Deep-Dive Showcases Switcher */}
+        <div className="mt-8 pt-8 border-t border-zinc-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
+                // ARCHITECTURAL BLUEPRINTS
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-100">
+                Deep-Dive Visual Systems Telemetry
+              </h3>
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 bg-zinc-900/90 p-1.5 rounded-xl border border-zinc-800 self-start sm:self-auto">
+              <button
+                onClick={() => setActiveShowcase(activeShowcase === 'oncorag' ? 'none' : 'oncorag')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 ${
+                  activeShowcase === 'oncorag'
+                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <Database className="w-3.5 h-3.5 text-cyan-400" />
+                <span>OncoRAG Retrieval Flow</span>
+              </button>
+
+              <button
+                onClick={() => setActiveShowcase(activeShowcase === 'benchmark' ? 'none' : 'benchmark')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 ${
+                  activeShowcase === 'benchmark'
+                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold'
+                    : 'text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+                <span>19-Model NLP Benchmark</span>
+              </button>
+            </div>
+          </div>
+
+          {activeShowcase === 'oncorag' && <OncoRagFlow />}
+          {activeShowcase === 'benchmark' && <NlpBenchmarkMatrix />}
+        </div>
 
         {/* GitHub Footnote Card */}
-        <div className="mt-8 p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-left">
             <div className="p-3 rounded-xl bg-zinc-800/60 border border-zinc-700/60 text-cyan-400">
               <FolderGit2 className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-zinc-200">Want to inspect raw commits and pipelines?</h4>
-              <p className="text-xs text-zinc-400 font-sans">Browse all repositories, branches, and unit tests directly on GitHub.</p>
+              <h4 className="text-sm font-semibold text-zinc-200">Inspect raw source code and test runners</h4>
+              <p className="text-xs text-zinc-400 font-sans">All repositories include full commit histories, PyTests, and Docker configurations.</p>
             </div>
           </div>
 
@@ -161,7 +203,7 @@ export const Projects: React.FC = () => {
             href={PERSONAL_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-medium text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-medium text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-colors self-stretch sm:self-auto justify-center"
           >
             <span>GitHub Profile</span>
           </a>
@@ -174,7 +216,7 @@ export const Projects: React.FC = () => {
         onClose={() => setActiveModalProject(null)}
       />
 
-      {/* Interactive Simulator Modal (IMP-12) */}
+      {/* Interactive Simulator Modal */}
       <InteractiveSimulator
         project={simulatorProject}
         isOpen={Boolean(simulatorProject)}
@@ -183,3 +225,5 @@ export const Projects: React.FC = () => {
     </section>
   );
 };
+
+export default Projects;

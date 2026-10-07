@@ -78,7 +78,7 @@ export const SkillsMatrix: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 08
+            SECTION 07
           </span>
           <span className="text-zinc-500 font-mono text-sm">// TECHNICAL STACK & ARCHITECTURE RADAR</span>
         </div>
@@ -143,12 +143,12 @@ export const SkillsMatrix: React.FC = () => {
           ))}
         </div>
 
-        {/* Industry-Specific Use Case Mapping Matrix (IMP-41) */}
+        {/* Industry-Specific Use Case Mapping Matrix */}
         <div className="p-6 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 mb-16">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-zinc-800">
             <div>
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
-                // Domain Applications (IMP-41)
+                // Domain Applications
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-zinc-100">
                 Industry-Specific Architecture Mapping
@@ -199,7 +199,7 @@ export const SkillsMatrix: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Technology Radar (IMP-54) */}
+        {/* Interactive Technology Radar */}
         <TechRadar />
       </div>
     </section>

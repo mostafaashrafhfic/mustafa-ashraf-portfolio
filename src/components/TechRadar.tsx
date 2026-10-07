@@ -11,6 +11,7 @@ interface RadarItem {
 export const TechRadar: React.FC = () => {
   const [selectedRing, setSelectedRing] = useState<'ALL' | 'ADOPT' | 'TRIAL' | 'ASSESS' | 'HOLD'>('ALL');
   const [selectedCategory, setSelectedCategory] = useState<'ALL' | 'LLM & Agents' | 'Data & Retrieval' | 'Infra & Serving'>('ALL');
+  const [showAllMobile, setShowAllMobile] = useState(false);
 
   const radarItems: RadarItem[] = [
     // ADOPT
@@ -75,7 +76,7 @@ export const TechRadar: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
           <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
-            // Technology Curation & Leadership (IMP-54)
+            // Technology Curation & Standards
           </span>
           <h3 className="text-xl sm:text-2xl font-bold text-zinc-100 flex items-center gap-2">
             <span>Production Technology Radar</span>
@@ -108,10 +109,13 @@ export const TechRadar: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredItems.map((item, idx) => {
           const meta = ringMetadata[item.ring];
+          const isHiddenOnMobile = !showAllMobile && idx >= 6;
           return (
             <div
               key={idx}
-              className={`p-4 rounded-xl border bg-zinc-950/60 ${meta.color} flex flex-col justify-between transition-all`}
+              className={`p-4 rounded-xl border bg-zinc-950/60 ${meta.color} flex-col justify-between transition-all ${
+                isHiddenOnMobile ? 'hidden md:flex' : 'flex'
+              }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
@@ -134,6 +138,19 @@ export const TechRadar: React.FC = () => {
           );
         })}
       </div>
+
+      {/* Mobile Expand / Collapse Button */}
+      {filteredItems.length > 6 && (
+        <div className="md:hidden mt-6 text-center">
+          <button
+            onClick={() => setShowAllMobile(!showAllMobile)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors shadow-sm"
+          >
+            <span>{showAllMobile ? 'Show Fewer Technologies' : `View All ${filteredItems.length} Technologies`}</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 };
+

@@ -50,5 +50,7 @@ __pycache__/
 *.parquet
 *.h5
 *.pkl
+*.zip
 chroma_medical_db/
+
 

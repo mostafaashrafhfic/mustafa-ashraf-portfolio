@@ -19,16 +19,18 @@ import { PERSONAL_INFO } from '../data/personal';
 interface ContactProps {
   onOpenBriefGenerator?: () => void;
   externalMessage?: string;
+  selectedService?: string;
 }
 
 export const Contact: React.FC<ContactProps> = ({
   onOpenBriefGenerator,
   externalMessage,
+  selectedService,
 }) => {
   const [copied, setCopied] = useState(false);
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
-  const [projectType, setProjectType] = useState('Build Custom AI / RAG System');
+  const [projectType, setProjectType] = useState(selectedService || 'Build Custom AI / Clinical RAG System');
   const [message, setMessage] = useState(externalMessage || '');
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
@@ -37,6 +39,12 @@ export const Contact: React.FC<ContactProps> = ({
       setMessage(externalMessage);
     }
   }, [externalMessage]);
+
+  React.useEffect(() => {
+    if (selectedService) {
+      setProjectType(selectedService);
+    }
+  }, [selectedService]);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -66,7 +74,15 @@ export const Contact: React.FC<ContactProps> = ({
   return (
     <section id="contact" className="py-24 bg-zinc-950 border-t border-zinc-900 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Availability & Scarcity Capsule (IMP-37) */}
+        {/* Section Header */}
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
+            SECTION 09
+          </span>
+          <span className="text-zinc-500 font-mono text-sm">// DIRECT ENGINEERING CONSULTATION</span>
+        </div>
+
+        {/* Availability & Scarcity Capsule */}
         <div className="flex justify-center mb-8 px-2">
           <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-2xl sm:rounded-full bg-zinc-900/90 border border-cyan-500/40 text-[10px] sm:text-xs font-mono shadow-lg shadow-cyan-950/40 max-w-full text-center">
             <span className="flex items-center gap-1.5">
@@ -191,27 +207,27 @@ export const Contact: React.FC<ContactProps> = ({
 
             {/* Direct Booking & Action Cards (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
-              {/* Schedule Discovery Call (IMP-37) */}
+              {/* Schedule Discovery Call */}
               <div className="p-5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold mb-2">
                     <Calendar className="w-4 h-4" />
-                    <span>Instant Calendar Scheduling</span>
+                    <span>Technical Discovery Call</span>
                   </div>
                   <h3 className="text-sm font-bold text-zinc-200 mb-1">
                     Book a 20-Min AI Discovery Call
                   </h3>
                   <p className="text-xs text-zinc-400 font-sans mb-4 leading-relaxed">
-                    Direct technical scope review. No obligation or sales fluff — just pure architectural feasibility.
+                    Direct technical scope review. No obligation or sales fluff — pure architectural feasibility and stack alignment.
                   </p>
                 </div>
 
                 <a
-                  href={`mailto:${PERSONAL_INFO.email}?subject=Discovery%20Call%20Request`}
+                  href={`mailto:${PERSONAL_INFO.email}?subject=Discovery%20Call%20Request%20-%20Mustafa%20Ashraf&body=Hi%20Mustafa,%0D%0A%0D%0AI'd%20like%20to%20schedule%20a%2020-minute%20technical%20discovery%20call%20regarding%20an%20AI/ML%20project.%0D%0A%0D%0AProject%20Scope%20/%20Goals:%0D%0A-%20...%0D%0A%0D%0APreferred%20Days%20and%20Time%20Windows:%0D%0A-%20...`}
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-sm"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-zinc-950" />
-                  <span>Schedule 20-Min Call</span>
+                  <Mail className="w-3.5 h-3.5 text-zinc-950" />
+                  <span>EMAIL TO SCHEDULE CALL</span>
                 </a>
               </div>
 
@@ -262,7 +278,7 @@ export const Contact: React.FC<ContactProps> = ({
             </div>
           </div>
 
-          {/* Async-First Collaboration & SLA Statement (IMP-57) */}
+          {/* Async-First Collaboration & SLA Statement */}
           <div className="pt-6 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left text-xs font-mono text-zinc-400">
             <div className="flex items-start gap-2">
               <Clock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
@@ -290,12 +306,12 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
         </div>
 
-        {/* The Engineering Guarantee (IMP-60) */}
+        {/* The Engineering Guarantee */}
         <div className="max-w-4xl mx-auto p-5 sm:p-8 rounded-2xl bg-zinc-900/90 border border-cyan-500/30 shadow-2xl shadow-cyan-950/20 text-center relative overflow-hidden">
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-4">
             <ShieldCheck className="w-4 h-4 text-cyan-400" />
-            <span>PRODUCTION ENGINEERING GUARANTEE (IMP-60)</span>
+            <span>PRODUCTION ENGINEERING GUARANTEE</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
             Built For Production, Guaranteed In Writing.
