@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MetricsBanner } from './components/MetricsBanner';
@@ -15,7 +16,8 @@ import { Footer } from './components/Footer';
 import { AiAuditModal } from './components/AiAuditModal';
 import { BriefGeneratorModal } from './components/BriefGeneratorModal';
 
-export const App: React.FC = () => {
+export const AppContent: React.FC = () => {
+  const { language } = useLanguage();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
   const [isAiAuditOpen, setIsAiAuditOpen] = useState(false);
@@ -95,7 +97,7 @@ export const App: React.FC = () => {
       />
 
       {/* Navigation */}
-      <Navbar onOpenAiAudit={() => setIsAiAuditOpen(true)} />
+      <Navbar onOpenAiAudit={() => setIsAiAuditOpen(false)} />
 
       {/* Main Experience Stream - Logical Narrative Order */}
       <main className="flex-1">
@@ -146,14 +148,16 @@ export const App: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span className="text-zinc-300 font-medium">AVAILABLE FOR Q4</span>
+            <span className="text-zinc-300 font-medium">
+              {language === 'ar' ? 'متاح للتعاقد Q4' : 'AVAILABLE FOR Q4'}
+            </span>
           </div>
 
           <a
             href="#contact"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-colors shadow-sm"
           >
-            <span>START PROJECT</span>
+            <span>{language === 'ar' ? 'بدء مشروع' : 'START PROJECT'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -178,4 +182,13 @@ export const App: React.FC = () => {
   );
 };
 
+export const App: React.FC = () => {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
+  );
+};
+
 export default App;
+

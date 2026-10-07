@@ -12,12 +12,14 @@ import {
   Award,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
+import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
   onOpenAiAudit?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
+  const { language, toggleLanguage, t } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -112,15 +114,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
   };
 
   const navLinks = [
-    { name: 'Problems', href: '#problems', id: 'problems' },
-    { name: 'Selected Work', href: '#projects', id: 'projects' },
-    { name: 'Live DAG', href: '#agentic', id: 'agentic' },
-    { name: 'Services', href: '#services', id: 'services' },
-    { name: 'Process', href: '#process', id: 'process' },
-    { name: 'Proof', href: '#proof', id: 'proof' },
-    { name: 'Tech Radar', href: '#radar', id: 'radar' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
+    { name: t('nav', 'problems', 'Problems'), href: '#problems', id: 'problems' },
+    { name: t('nav', 'projects', 'Selected Work'), href: '#projects', id: 'projects' },
+    { name: t('nav', 'agentic', 'Live DAG'), href: '#agentic', id: 'agentic' },
+    { name: t('nav', 'services', 'Services'), href: '#services', id: 'services' },
+    { name: t('nav', 'process', 'Process'), href: '#process', id: 'process' },
+    { name: t('nav', 'proof', 'Proof'), href: '#proof', id: 'proof' },
+    { name: t('nav', 'radar', 'Tech Radar'), href: '#radar', id: 'radar' },
+    { name: t('nav', 'about', 'About'), href: '#about', id: 'about' },
+    { name: t('nav', 'contact', 'Contact'), href: '#contact', id: 'contact' },
   ];
 
   return (
@@ -189,7 +191,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               }`}
             >
               <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="text-[10px]">{terminalMode ? 'CRT ON' : 'CRT'}</span>
+              <span className="text-[10px]">{terminalMode ? t('nav', 'crtOn', 'CRT ON') : t('nav', 'crtOff', 'CRT')}</span>
+            </button>
+
+            {/* Language Toggle: Exactly 2 characters (AR / EN) */}
+            <button
+              onClick={toggleLanguage}
+              title={language === 'en' ? 'التحويل للعربية' : 'Switch to English'}
+              aria-label="Toggle Language"
+              className="px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-800 hover:border-cyan-500/50 text-cyan-400 hover:text-cyan-300 font-mono text-xs font-bold transition-all select-none"
+            >
+              {language === 'en' ? 'AR' : 'EN'}
             </button>
 
             {/* GitHub Direct Link Button */}
@@ -215,7 +227,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               aria-label="Download Resume"
             >
               <FileText className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Resume</span>
+              <span>{t('nav', 'resume', 'Resume')}</span>
             </a>
 
             {/* Certificates Button (Wide Screens) */}
@@ -227,7 +239,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               aria-label="View Certificates on Google Drive"
             >
               <Award className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Certificates</span>
+              <span>{t('nav', 'certificates', 'Certificates')}</span>
             </a>
 
             {/* Direct Discovery Call CTA */}
@@ -236,12 +248,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 border border-cyan-300 rounded-lg shadow-sm shadow-cyan-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>Book Call</span>
+              <span>{t('nav', 'bookCall', 'Book Call')}</span>
             </a>
           </div>
 
           {/* Mobile Menu Actions (44x44px minimum tap targets) */}
           <div className="flex items-center gap-2 lg:hidden">
+            {/* Mobile Language Toggle: Exactly 2 characters (AR / EN) */}
+            <button
+              onClick={toggleLanguage}
+              aria-label="Toggle Language"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center font-mono text-xs font-bold text-cyan-400 bg-zinc-900/90 border border-zinc-800 rounded-xl active:scale-95 transition-all select-none"
+            >
+              {language === 'en' ? 'AR' : 'EN'}
+            </button>
+
             <button
               onClick={toggleTerminalMode}
               aria-label="Toggle CRT Terminal Mode"
@@ -349,7 +370,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Start a Project / Book Call</span>
+                <span>{t('nav', 'startProject', 'Start a Project / Book Call')}</span>
               </a>
 
               <a
@@ -360,7 +381,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all"
               >
                 <FileText className="w-4 h-4 text-cyan-400" />
-                <span>Resume (PDF)</span>
+                <span>{t('nav', 'resume', 'Resume')} (PDF)</span>
               </a>
 
               <a
@@ -370,7 +391,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-cyan-300 bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 transition-all"
               >
                 <Award className="w-4 h-4 text-cyan-400" />
-                <span>Verified Certificates (Drive)</span>
+                <span>{t('nav', 'certificates', 'Certificates')} (Drive)</span>
               </a>
 
               <div className="flex items-center justify-center gap-3 pt-2">

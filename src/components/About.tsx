@@ -12,8 +12,10 @@ import {
   Flame,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
+import { useLanguage } from '../context/LanguageContext';
 
 export const About: React.FC = () => {
+  const { language, t } = useLanguage();
   const [showAllMatrix, setShowAllMatrix] = useState(false);
 
   const hackathons = [
@@ -88,13 +90,13 @@ export const About: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 08
+            {t('about', 'tag', 'SECTION 08')}
           </span>
-          <span className="text-zinc-500 font-mono text-sm">// THE ENGINEERING NARRATIVE</span>
+          <span className="text-zinc-500 font-mono text-sm">{t('about', 'code', '// THE ENGINEERING NARRATIVE')}</span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight mb-12">
-          Engineering Mindset: Systems, Data Integrity & Proof of Work
+          {t('about', 'title', 'Engineering Mindset: Systems, Data Integrity & Proof of Work')}
         </h2>
 
         {/* Content Grid */}
@@ -117,10 +119,10 @@ export const About: React.FC = () => {
                 </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-zinc-300 bg-zinc-900/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-zinc-700/60">
-                  <span>Mustafa Ashraf</span>
+                  <span>{language === 'ar' ? PERSONAL_INFO.arabicName : PERSONAL_INFO.name}</span>
                   <span className="text-emerald-400 flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Available Q4
+                    {language === 'ar' ? 'متاح للتعاقد Q4' : 'Available Q4'}
                   </span>
                 </div>
               </div>
@@ -132,7 +134,7 @@ export const About: React.FC = () => {
                     <GraduationCap className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Academic Foundation</h3>
+                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">{t('about', 'academicFoundation', 'Academic Foundation')}</h3>
                     <p className="text-sm font-semibold text-zinc-200">{PERSONAL_INFO.education.degree}</p>
                     <p className="text-xs text-zinc-400 font-sans">{PERSONAL_INFO.education.institution} • {PERSONAL_INFO.education.graduation}</p>
                   </div>
@@ -143,9 +145,9 @@ export const About: React.FC = () => {
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Professional Location</h3>
-                    <p className="text-sm font-semibold text-zinc-200">Cairo, Egypt</p>
-                    <p className="text-xs text-zinc-400 font-sans">Available for On-site & Global Remote Collaborations</p>
+                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">{t('about', 'professionalLocation', 'Professional Location')}</h3>
+                    <p className="text-sm font-semibold text-zinc-200">{language === 'ar' ? 'القاهرة، مصر' : 'Cairo, Egypt'}</p>
+                    <p className="text-xs text-zinc-400 font-sans">{language === 'ar' ? 'متاح للتعاون الحضوري والعمل عن بعد عالمياً' : 'Available for On-site & Global Remote Collaborations'}</p>
                   </div>
                 </div>
 
@@ -155,9 +157,9 @@ export const About: React.FC = () => {
                     <Award className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">AI & ML Technical Trainer</h3>
-                    <p className="text-sm font-semibold text-zinc-200">DEPI • NTI • CREATIVA</p>
-                    <p className="text-xs text-zinc-400 font-sans">Conducting AI/ML engineering cohorts & hands-on workshops</p>
+                    <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider">{t('about', 'trainerTitle', 'AI & ML Technical Trainer')}</h3>
+                    <p className="text-sm font-semibold text-zinc-200">{t('about', 'trainerSub', 'DEPI • NTI • CREATIVA')}</p>
+                    <p className="text-xs text-zinc-400 font-sans">{t('about', 'trainerDesc', 'Conducting AI/ML engineering cohorts & hands-on workshops')}</p>
                   </div>
                 </div>
 
@@ -171,7 +173,7 @@ export const About: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-cyan-400" />
-                    <span className="font-semibold">Official Credentials & Certificates</span>
+                    <span className="font-semibold">{t('about', 'verifyCertsBtn', 'Official Credentials & Certificates')}</span>
                   </div>
                   <ExternalLink className="w-3.5 h-3.5 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
@@ -191,11 +193,11 @@ export const About: React.FC = () => {
                 >
                   <div className="flex items-center gap-2">
                     <GitCommit className="w-4 h-4 text-emerald-400" />
-                    <span>GitHub Commit Pulse:</span>
+                    <span>{t('about', 'githubPulse', 'GitHub Commit Pulse:')}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-emerald-400 font-semibold bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
-                      100+ Commits / 90 Days
+                      {t('about', 'commitsBadge', '100+ Commits / 90 Days')}
                     </span>
                     <ExternalLink className="w-3.5 h-3.5 text-zinc-500 group-hover/pulse:text-cyan-400 transition-colors" />
                   </div>
@@ -209,10 +211,10 @@ export const About: React.FC = () => {
             {/* Engineering Manifesto - compact on mobile */}
             <div className="space-y-3 text-zinc-300 text-sm sm:text-base leading-relaxed font-sans">
               <p className="text-xs sm:text-sm">
-                My focus is the transition from experimental notebooks to reproducible, scalable systems — designing the full lifecycle: high-throughput data extraction, hybrid vector retrieval, and low-latency inference pipelines.
+                {t('about', 'manifestoP1', 'My focus is the transition from experimental notebooks to reproducible, scalable systems — designing the full lifecycle: high-throughput data extraction, hybrid vector retrieval, and low-latency inference pipelines.')}
               </p>
               <p className="text-zinc-400 text-xs sm:text-sm hidden sm:block">
-                In <span className="text-zinc-200 font-medium">OncoRAG Ultra</span>, I engineered deterministic 4-factor risk scorers to prevent clinical hallucination. In <span className="text-zinc-200 font-medium">Chef AI Pro 2.0</span>, I built autonomous state machines with LangGraph backed by 48 passing tests. In <span className="text-zinc-200 font-medium">Women's Clothing Sentiment</span>, I rigorously evaluated 19 model architectures on 23,000+ reviews.
+                {t('about', 'manifestoP2', "In OncoRAG Ultra, I engineered deterministic 4-factor risk scorers to prevent clinical hallucination. In Chef AI Pro 2.0, I built autonomous state machines with LangGraph backed by 48 passing tests. In Women's Clothing Sentiment, I rigorously evaluated 19 model architectures on 23,000+ reviews.")}
               </p>
             </div>
 
@@ -221,22 +223,26 @@ export const About: React.FC = () => {
               <div className="p-3 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs mb-1">
                   <Cpu className="w-3.5 h-3.5" />
-                  <span>DATA-FIRST</span>
+                  <span>{t('about', 'dataFirstTitle', 'DATA-FIRST')}</span>
                 </div>
-                <h4 className="text-xs sm:text-sm font-semibold text-zinc-100 mb-1">Clean Embeddings & Chunking</h4>
+                <h4 className="text-xs sm:text-sm font-semibold text-zinc-100 mb-1">{t('about', 'dataFirstSub', 'Clean Embeddings & Chunking')}</h4>
                 <p className="text-xs text-zinc-400 font-sans hidden sm:block">
-                  RAG performance is dictated by preprocessing quality. I prioritize layout-aware chunking and metadata enrichment.
+                  {language === 'ar'
+                    ? 'أداء أنظمة الـ RAG يعتمد مباشرة على جودة المعالجة المسبقة. أمنح الأولوية للتجزئة الواعية للتنسيق وإثراء البيانات الوصفية.'
+                    : 'RAG performance is dictated by preprocessing quality. I prioritize layout-aware chunking and metadata enrichment.'}
                 </p>
               </div>
 
               <div className="p-3 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800">
                 <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs mb-1">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>EMPIRICAL</span>
+                  <span>{t('about', 'empiricalTitle', 'EMPIRICAL')}</span>
                 </div>
-                <h4 className="text-xs sm:text-sm font-semibold text-zinc-100 mb-1">Calibrated Tests & Benchmarks</h4>
+                <h4 className="text-xs sm:text-sm font-semibold text-zinc-100 mb-1">{t('about', 'empiricalSub', 'Calibrated Tests & Benchmarks')}</h4>
                 <p className="text-xs text-zinc-400 font-sans hidden sm:block">
-                  Every system includes automated unit/integration suites and calibrated probability distributions.
+                  {language === 'ar'
+                    ? 'كل نظام يتضمن أجنحة اختبارات وحدة وتكامل مؤتمتة وتوزيعات احتمالية تمت معايرتها بدقة.'
+                    : 'Every system includes automated unit/integration suites and calibrated probability distributions.'}
                 </p>
               </div>
             </div>
@@ -246,7 +252,7 @@ export const About: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-wider flex items-center gap-2">
                   <Award className="w-4 h-4 text-cyan-400" />
-                  <span>Technical Fellowships & AI Trainer Roles</span>
+                  <span>{t('about', 'fellowshipsTitle', 'Technical Fellowships & AI Trainer Roles')}</span>
                 </h3>
                 <a
                   href={PERSONAL_INFO.certificatesUrl}
@@ -254,7 +260,7 @@ export const About: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 bg-cyan-950/60 hover:bg-cyan-950/90 border border-cyan-800/60 px-2.5 py-1 rounded-lg transition-colors group"
                 >
-                  <span>Verify Certificates</span>
+                  <span>{t('about', 'verifyBtn', 'Verify Certificates')}</span>
                   <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               </div>

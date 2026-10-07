@@ -8,8 +8,10 @@ import { OncoRagFlow } from './OncoRagFlow';
 import { NlpBenchmarkMatrix } from './NlpBenchmarkMatrix';
 import { ProjectData } from '../types/project';
 import { PERSONAL_INFO } from '../data/personal';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Projects: React.FC = () => {
+  const { language, t } = useLanguage();
   const allProjects = getProjects();
   const [selectedTrack, setSelectedTrack] = useState<'all' | 'ai' | 'automation'>('all');
   const [selectedTech, setSelectedTech] = useState<string>('All Tech');
@@ -52,18 +54,20 @@ export const Projects: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 03
+            {t('projects', 'tag', 'SECTION 03')}
           </span>
-          <span className="text-zinc-500 font-mono text-sm">// SELECTED WORK & CASE STUDIES</span>
+          <span className="text-zinc-500 font-mono text-sm">{t('projects', 'code', '// SELECTED WORK & CASE STUDIES')}</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
-              Production AI Repositories & Systems
+              {language === 'ar' ? 'مستودعات وأنظمة AI حقيقية للإنتاج' : 'Production AI Repositories & Systems'}
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed font-sans">
-              Decoupled, verifiable implementations with automated tests, empirical metrics, and production microservice packaging.
+              {language === 'ar'
+                ? 'تطبيقات برمجية قابلة للتحقق ومستقلة، مدعومة باختبارات مؤتمتة ومقاييس أداء دقيقة ومجهزة في حاويات Microservices.'
+                : 'Decoupled, verifiable implementations with automated tests, empirical metrics, and production microservice packaging.'}
             </p>
           </div>
 
@@ -77,7 +81,7 @@ export const Projects: React.FC = () => {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              All Systems ({allProjects.length})
+              {language === 'ar' ? `كافة الأنظمة (${allProjects.length})` : `All Systems (${allProjects.length})`}
             </button>
             <button
               onClick={() => setSelectedTrack('ai')}
@@ -87,7 +91,7 @@ export const Projects: React.FC = () => {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              RAG & ML ({allProjects.filter((p) => p.track === 'ai').length})
+              {language === 'ar' ? `RAG & ML (${allProjects.filter((p) => p.track === 'ai').length})` : `RAG & ML (${allProjects.filter((p) => p.track === 'ai').length})`}
             </button>
             <button
               onClick={() => setSelectedTrack('automation')}
@@ -97,7 +101,7 @@ export const Projects: React.FC = () => {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              Agentic ({allProjects.filter((p) => p.track === 'automation').length})
+              {language === 'ar' ? `Agentic (${allProjects.filter((p) => p.track === 'automation').length})` : `Agentic (${allProjects.filter((p) => p.track === 'automation').length})`}
             </button>
           </div>
         </div>

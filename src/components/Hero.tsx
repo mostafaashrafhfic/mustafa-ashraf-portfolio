@@ -1,8 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { ArrowDown, ArrowUpRight, Sparkles, Layers, MessageSquare, Terminal } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Hero: React.FC = () => {
+  const { language, t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
 
@@ -67,49 +69,49 @@ export const Hero: React.FC = () => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span className="text-zinc-500">SYSTEM:</span>
-          <span className="text-emerald-400 font-semibold tracking-wide">PRODUCTION READY</span>
+          <span className="text-zinc-500">{t('hero', 'statusPrefix', 'SYSTEM:')}</span>
+          <span className="text-emerald-400 font-semibold tracking-wide">{t('hero', 'status', 'PRODUCTION READY')}</span>
           <span className="text-zinc-700 hidden sm:inline">•</span>
-          <span className="text-zinc-400 hidden sm:inline font-sans">Cairo / Remote-Ready</span>
+          <span className="text-zinc-400 hidden sm:inline font-sans">{t('hero', 'location', 'Cairo / Remote-Ready')}</span>
           <span className="text-zinc-700 hidden sm:inline">•</span>
-          <span className="text-cyan-400 hidden sm:inline font-sans font-medium">Available Q4</span>
+          <span className="text-cyan-400 hidden sm:inline font-sans font-medium">{t('hero', 'availability', 'Available Q4')}</span>
         </div>
 
         {/* 2. NAME */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-2 leading-[1.08]">
           <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-zinc-100 to-zinc-400">
-            {PERSONAL_INFO.name}
+            {language === 'ar' ? PERSONAL_INFO.arabicName : PERSONAL_INFO.name}
           </span>
         </h1>
 
         {/* 3. ROLE */}
         <p className="text-base sm:text-xl md:text-2xl font-mono text-cyan-400 font-medium mb-5 tracking-tight">
-          {PERSONAL_INFO.title}
+          {t('hero', 'title', PERSONAL_INFO.title)}
         </p>
 
         {/* 4. VALUE PROPOSITION (Direct human engineering voice) */}
         <p className="text-xl sm:text-2xl md:text-3xl text-zinc-100 font-semibold tracking-tight max-w-2xl mb-3">
-          I build AI systems that survive production.
+          {t('hero', 'tagline', 'I build AI systems that survive production.')}
         </p>
         <p className="max-w-2xl text-xs sm:text-base text-zinc-400 font-normal leading-relaxed mb-6 font-sans">
-          Clinical RAG with cited answers, agent workflows with guardrails, and ML APIs backed by tests and measurable performance.
+          {t('hero', 'subtitle', PERSONAL_INFO.subtitle)}
         </p>
 
         {/* 5. PROOF STRIP */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-2 px-4 rounded-xl bg-zinc-900/50 border border-zinc-800/80 text-[11px] sm:text-xs font-mono text-zinc-300 mb-5 sm:mb-8 backdrop-blur-sm">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            <strong className="text-zinc-100 font-semibold">3</strong> Production Systems
+            <strong className="text-zinc-100 font-semibold">{t('hero', 'proof1Val', '3')}</strong> {t('hero', 'proof1Lbl', 'Production Systems')}
           </span>
           <span className="text-zinc-700 hidden sm:inline">|</span>
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <strong className="text-zinc-100 font-semibold">48/48</strong> Tests Passing
+            <strong className="text-zinc-100 font-semibold">{t('hero', 'proof2Val', '48/48')}</strong> {t('hero', 'proof2Lbl', 'Tests Passing')}
           </span>
           <span className="text-zinc-700 hidden sm:inline">|</span>
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-            <strong className="text-zinc-100 font-semibold">&lt;4ms</strong> Inference
+            <strong className="text-zinc-100 font-semibold">&lt;4ms</strong> {t('hero', 'proof3Lbl', 'Inference')}
           </span>
         </div>
 
@@ -121,7 +123,7 @@ export const Hero: React.FC = () => {
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:-translate-y-0.5 active:translate-y-0"
           >
             <Layers className="w-4 h-4 text-zinc-950" />
-            <span>VIEW SELECTED WORK</span>
+            <span>{t('hero', 'ctaWork', 'VIEW SELECTED WORK')}</span>
           </a>
 
           {/* Secondary CTA */}
@@ -130,31 +132,31 @@ export const Hero: React.FC = () => {
             className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm text-zinc-200 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-all hover:-translate-y-0.5 active:translate-y-0"
           >
             <MessageSquare className="w-4 h-4 text-cyan-400" />
-            <span>START A PROJECT</span>
+            <span>{t('hero', 'ctaProject', 'START A PROJECT')}</span>
           </a>
         </div>
 
         {/* Informative Specialization Indicators (Clearly non-button metadata) */}
         <div className="hidden sm:grid grid-cols-2 md:grid-cols-4 gap-2.5 w-full max-w-3xl pt-6 border-t border-zinc-900 text-left">
           <div className="p-2.5 rounded-lg bg-zinc-900/30 border border-zinc-800/60">
-            <span className="text-[10px] font-mono text-cyan-400/80 block">01 // DOMAIN</span>
-            <span className="text-xs font-semibold text-zinc-200 block">Clinical RAG</span>
-            <span className="text-[10px] text-zinc-400 block font-sans">NCCN Evidence</span>
+            <span className="text-[10px] font-mono text-cyan-400/80 block">{t('hero', 'domain1Tag', '01 // DOMAIN')}</span>
+            <span className="text-xs font-semibold text-zinc-200 block">{t('hero', 'domain1Title', 'Clinical RAG')}</span>
+            <span className="text-[10px] text-zinc-400 block font-sans">{t('hero', 'domain1Desc', 'NCCN Evidence')}</span>
           </div>
           <div className="p-2.5 rounded-lg bg-zinc-900/30 border border-zinc-800/60">
-            <span className="text-[10px] font-mono text-cyan-400/80 block">02 // DOMAIN</span>
-            <span className="text-xs font-semibold text-zinc-200 block">Agent Workflows</span>
-            <span className="text-[10px] text-zinc-400 block font-sans">LangGraph Cycles</span>
+            <span className="text-[10px] font-mono text-cyan-400/80 block">{t('hero', 'domain2Tag', '02 // DOMAIN')}</span>
+            <span className="text-xs font-semibold text-zinc-200 block">{t('hero', 'domain2Title', 'Agent Workflows')}</span>
+            <span className="text-[10px] text-zinc-400 block font-sans">{t('hero', 'domain2Desc', 'LangGraph Cycles')}</span>
           </div>
           <div className="p-2.5 rounded-lg bg-zinc-900/30 border border-zinc-800/60">
-            <span className="text-[10px] font-mono text-cyan-400/80 block">03 // DOMAIN</span>
-            <span className="text-xs font-semibold text-zinc-200 block">Model Evaluation</span>
-            <span className="text-[10px] text-zinc-400 block font-sans">19-Model Matrix</span>
+            <span className="text-[10px] font-mono text-cyan-400/80 block">{t('hero', 'domain3Tag', '03 // DOMAIN')}</span>
+            <span className="text-xs font-semibold text-zinc-200 block">{t('hero', 'domain3Title', 'Model Evaluation')}</span>
+            <span className="text-[10px] text-zinc-400 block font-sans">{t('hero', 'domain3Desc', '19-Model Matrix')}</span>
           </div>
           <div className="p-2.5 rounded-lg bg-zinc-900/30 border border-zinc-800/60">
-            <span className="text-[10px] font-mono text-cyan-400/80 block">04 // DOMAIN</span>
-            <span className="text-xs font-semibold text-zinc-200 block">Microservices</span>
-            <span className="text-[10px] text-zinc-400 block font-sans">FastAPI & Docker</span>
+            <span className="text-[10px] font-mono text-cyan-400/80 block">{t('hero', 'domain4Tag', '04 // DOMAIN')}</span>
+            <span className="text-xs font-semibold text-zinc-200 block">{t('hero', 'domain4Title', 'Microservices')}</span>
+            <span className="text-[10px] text-zinc-400 block font-sans">{t('hero', 'domain4Desc', 'FastAPI & Docker')}</span>
           </div>
         </div>
 

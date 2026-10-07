@@ -13,6 +13,7 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ServiceItem {
   id: string;
@@ -39,6 +40,7 @@ interface ServicesProps {
 }
 
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
+  const { language, t } = useLanguage();
   const [isSprintOpenMobile, setIsSprintOpenMobile] = useState(false);
   const [isManifestoOpenMobile, setIsManifestoOpenMobile] = useState(false);
 
@@ -171,18 +173,18 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 05
+            {t('services', 'tag', 'SECTION 05')}
           </span>
-          <span className="text-zinc-500 font-mono text-sm">// COMMERCIAL ENGINEERING SERVICES</span>
+          <span className="text-zinc-500 font-mono text-sm">{t('services', 'code', '// COMMERCIAL ENGINEERING SERVICES')}</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
-              Engineering Solutions & Delivery
+              {t('services', 'title', 'Engineering Solutions & Delivery')}
             </h2>
             <p className="text-zinc-400 text-xs sm:text-base mt-2 max-w-2xl leading-relaxed">
-              End-to-end AI engineering for technical leaders — verified code, reliable tests, zero production crashes.
+              {t('services', 'subtitle', 'End-to-end AI engineering for technical leaders — verified code, reliable tests, zero production crashes.')}
             </p>
           </div>
 
@@ -190,7 +192,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
             onClick={() => handleInquire('Build Custom AI / RAG System')}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20 self-start md:self-auto"
           >
-            <span>Inquire About An Engagement</span>
+            <span>{t('services', 'inquireBtn', 'Inquire About An Engagement')}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

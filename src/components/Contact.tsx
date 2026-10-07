@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ContactProps {
   onOpenBriefGenerator?: () => void;
@@ -27,6 +28,7 @@ export const Contact: React.FC<ContactProps> = ({
   externalMessage,
   selectedService,
 }) => {
+  const { language, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
@@ -90,11 +92,11 @@ export const Contact: React.FC<ContactProps> = ({
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-zinc-400">AVAILABILITY:</span>
-              <span className="text-emerald-400 font-bold">2 SLOTS OPEN FOR Q4</span>
+              <span className="text-zinc-400">{language === 'ar' ? 'التوفر:' : 'AVAILABILITY:'}</span>
+              <span className="text-emerald-400 font-bold">{language === 'ar' ? 'متاح لمشروعين فقط في Q4' : '2 SLOTS OPEN FOR Q4'}</span>
             </span>
             <span className="text-zinc-600 hidden sm:inline">|</span>
-            <span className="text-cyan-300">24H ARCHITECTURE RESPONSE SLA</span>
+            <span className="text-cyan-300">{language === 'ar' ? 'رد هندسي واستجابة خلال 24 ساعة' : '24H ARCHITECTURE RESPONSE SLA'}</span>
           </div>
         </div>
 
@@ -104,10 +106,10 @@ export const Contact: React.FC<ContactProps> = ({
 
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-100 tracking-tight mb-3">
-              Let's Engineer Scalable Intelligence Together
+              {t('contact', 'title', "Let's Build Something Production-Grade.")}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed font-sans">
-              Direct engineer-to-client consultation. Send your project requirements below, schedule a quick discovery call, or use the guided brief builder.
+              {t('contact', 'subtitle', 'Have a clinical RAG challenge, an agent orchestration bottleneck, or need an AI architecture audit? Reach out directly.')}
             </p>
           </div>
 
@@ -212,13 +214,15 @@ export const Contact: React.FC<ContactProps> = ({
                 <div>
                   <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold mb-2">
                     <Calendar className="w-4 h-4" />
-                    <span>Technical Discovery Call</span>
+                    <span>{language === 'ar' ? 'جلسة تقنية مباشرة' : 'Technical Discovery Call'}</span>
                   </div>
                   <h3 className="text-sm font-bold text-zinc-200 mb-1">
-                    Book a 20-Min AI Discovery Call
+                    {language === 'ar' ? 'حجز مكالمة 20 دقيقة لاستكشاف المتطلبات' : 'Book a 20-Min AI Discovery Call'}
                   </h3>
                   <p className="text-xs text-zinc-400 font-sans mb-4 leading-relaxed">
-                    Direct technical scope review. No obligation or sales fluff — pure architectural feasibility and stack alignment.
+                    {language === 'ar'
+                      ? 'مراجعة مباشرة لنطاق العمل والجدول الزمني. نقاش معماري بحت بدون أي التزامات مسبقة أو حشو تسويقي.'
+                      : 'Direct technical scope review. No obligation or sales fluff — pure architectural feasibility and stack alignment.'}
                   </p>
                 </div>
 
@@ -227,7 +231,7 @@ export const Contact: React.FC<ContactProps> = ({
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-colors shadow-sm"
                 >
                   <Mail className="w-3.5 h-3.5 text-zinc-950" />
-                  <span>EMAIL TO SCHEDULE CALL</span>
+                  <span>{language === 'ar' ? 'مراسلة لتحديد موعد' : 'EMAIL TO SCHEDULE CALL'}</span>
                 </a>
               </div>
 
@@ -238,7 +242,7 @@ export const Contact: React.FC<ContactProps> = ({
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-mono text-zinc-400 block">Direct Email</span>
+                    <span className="text-[10px] font-mono text-zinc-400 block">{language === 'ar' ? 'البريد المباشر' : 'Direct Email'}</span>
                     <span className="text-xs font-mono text-zinc-200 block truncate">{PERSONAL_INFO.email}</span>
                   </div>
                 </div>
@@ -311,23 +315,23 @@ export const Contact: React.FC<ContactProps> = ({
           <div className="absolute -right-12 -top-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-4">
             <ShieldCheck className="w-4 h-4 text-cyan-400" />
-            <span>PRODUCTION ENGINEERING GUARANTEE</span>
+            <span>{t('contact', 'guaranteeTag', 'PRODUCTION ENGINEERING GUARANTEE')}</span>
           </div>
           <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">
-            Built For Production, Guaranteed In Writing.
+            {t('contact', 'guaranteeTitle', 'Built For Production, Guaranteed In Writing.')}
           </h3>
           <p className="text-zinc-300 text-xs sm:text-sm max-w-2xl mx-auto mb-6 leading-relaxed font-sans">
-            Every engagement includes 100% automated test coverage, complete Dockerization, zero cloud data leak architecture, and a 14-to-30 day post-delivery warranty window. If a pipeline fails my agreed specifications, I fix it at zero extra charge.
+            {t('contact', 'guaranteeDesc', 'Every engagement includes 100% automated test coverage, complete Dockerization, zero cloud data leak architecture, and a 14-to-30 day post-delivery warranty window. If a pipeline fails my agreed specifications, I fix it at zero extra charge.')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono text-zinc-400">
             <span className="flex items-center gap-1.5 text-emerald-400">
-              <Check className="w-3.5 h-3.5" /> 100% PyTest Passing Rate
+              <Check className="w-3.5 h-3.5" /> {t('contact', 'pytestPassed', '100% PyTest Passing Rate')}
             </span>
             <span className="flex items-center gap-1.5 text-emerald-400">
-              <Check className="w-3.5 h-3.5" /> Docker Containerized
+              <Check className="w-3.5 h-3.5" /> {t('contact', 'dockerReady', 'Docker Containerized')}
             </span>
             <span className="flex items-center gap-1.5 text-emerald-400">
-              <Check className="w-3.5 h-3.5" /> 30-Day Warranty SLA
+              <Check className="w-3.5 h-3.5" /> {t('contact', 'warrantySla', '30-Day Warranty SLA')}
             </span>
           </div>
         </div>

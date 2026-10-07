@@ -1,8 +1,11 @@
 import React from 'react';
 import { Terminal, Github, Linkedin, ArrowUp, ShieldCheck, Award } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
+import { useLanguage } from '../context/LanguageContext';
 
 export const Footer: React.FC = () => {
+  const { language, t } = useLanguage();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -27,19 +30,19 @@ export const Footer: React.FC = () => {
             </button>
             <div>
               <div className="text-zinc-200 font-semibold flex items-center gap-2">
-                <span>© 2026 Mustafa Ashraf</span>
+                <span>{language === 'ar' ? '© 2026 مصطفى أشرف' : '© 2026 Mustafa Ashraf'}</span>
                 <span className="text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded hidden sm:inline">
-                  SYSTEM READY
+                  {t('footer', 'systemReady', 'SYSTEM READY')}
                 </span>
               </div>
-              <span className="text-zinc-500 text-[11px]">{PERSONAL_INFO.title}</span>
+              <span className="text-zinc-500 text-[11px]">{t('hero', 'title', PERSONAL_INFO.title)}</span>
             </div>
           </div>
 
           {/* Center: Notice */}
           <div className="text-center text-zinc-500 text-[11px] flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-            <span>Production AI Engineering • 100% CI/CD Tested • Cairo (Global Remote)</span>
+            <span>{t('footer', 'notice', 'Production AI Engineering • 100% CI/CD Tested • Cairo (Global Remote)')}</span>
           </div>
 
           {/* Right: Social & Back to Top */}

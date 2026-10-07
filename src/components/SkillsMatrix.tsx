@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Terminal, Check, Layers, Cpu, Database, Wrench, ArrowUpRight, Stethoscope, ShoppingBag, Bot, Scale } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/personal';
 import { TechRadar } from './TechRadar';
+import { useLanguage } from '../context/LanguageContext';
 
 export const SkillsMatrix: React.FC = () => {
+  const { language, t } = useLanguage();
   const [selectedIndustry, setSelectedIndustry] = useState<string>('healthcare');
   const [showAllIndustries, setShowAllIndustries] = useState(false);
 
@@ -79,23 +81,23 @@ export const SkillsMatrix: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 07
+            {t('skills', 'tag', 'SECTION 07')}
           </span>
-          <span className="text-zinc-500 font-mono text-sm">// TECHNICAL STACK & ARCHITECTURE RADAR</span>
+          <span className="text-zinc-500 font-mono text-sm">{t('skills', 'code', '// TECHNICAL STACK & ARCHITECTURE RADAR')}</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
           <div>
             <h2 className="text-2xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
-              Production Stack & Technical Capabilities
+              {t('skills', 'title', 'Production Stack & Technical Capabilities')}
             </h2>
             <p className="text-zinc-400 text-xs sm:text-base mt-2 max-w-2xl font-sans leading-relaxed">
-              Real frameworks and tools battle-tested in deployed systems, free from arbitrary percentage bars.
+              {t('skills', 'subtitle', 'Real frameworks and tools battle-tested in deployed systems, free from arbitrary percentage bars.')}
             </p>
           </div>
 
           <div className="text-xs font-mono text-zinc-400 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg self-start md:self-auto">
-            <span>● 0% Vanity Bars • 100% Verifiable Code</span>
+            <span>{t('skills', 'badge', '● 0% Vanity Bars • 100% Verifiable Code')}</span>
           </div>
         </div>
 

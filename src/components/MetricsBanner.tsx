@@ -1,5 +1,6 @@
 import React from 'react';
 import { Layers, Activity, Cpu, CheckCircle2, Zap, ShieldAlert, Award } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface MetricStat {
   value: string;
@@ -9,41 +10,43 @@ interface MetricStat {
 }
 
 export const MetricsBanner: React.FC = () => {
+  const { language, t } = useLanguage();
+
   const stats: MetricStat[] = [
     {
       value: '3',
-      label: 'Production Systems',
-      subtext: 'RAG, Multi-Agent & NLP',
+      label: language === 'ar' ? 'أنظمة Production' : 'Production Systems',
+      subtext: language === 'ar' ? 'أنظمة RAG ووكلاء وNLP' : 'RAG, Multi-Agent & NLP',
       icon: Layers,
     },
     {
       value: '23,486+',
-      label: 'Reviews Processed',
-      subtext: 'E-commerce Benchmark Corpus',
+      label: language === 'ar' ? 'مراجعة تم تحليلها' : 'Reviews Processed',
+      subtext: language === 'ar' ? 'قاعدة بيانات تقييم التجارة' : 'E-commerce Benchmark Corpus',
       icon: Activity,
     },
     {
       value: '19',
-      label: 'Models Evaluated',
-      subtext: 'Comparative Architecture Matrix',
+      label: language === 'ar' ? 'معمارية تم تقييمها' : 'Models Evaluated',
+      subtext: language === 'ar' ? 'مصفوفة مقارنة منهجية' : 'Comparative Architecture Matrix',
       icon: Cpu,
     },
     {
       value: '48 / 48',
-      label: 'CI/CD Tests Passing',
-      subtext: '100% Async Test Coverage',
+      label: language === 'ar' ? 'اختبارات CI/CD ناجحة' : 'CI/CD Tests Passing',
+      subtext: language === 'ar' ? 'تغطية 100% لاختبارات Async' : '100% Async Test Coverage',
       icon: CheckCircle2,
     },
     {
       value: '10 Types',
-      label: 'Oncology Guidelines',
-      subtext: 'Deterministic Clinical Knowledge',
+      label: language === 'ar' ? 'أدلة علاج الأورام' : 'Oncology Guidelines',
+      subtext: language === 'ar' ? 'معرفة سريرية قطعية' : 'Deterministic Clinical Knowledge',
       icon: Award,
     },
     {
       value: '< 4ms',
-      label: 'Inference Latency',
-      subtext: 'DeBERTa ONNX Optimization',
+      label: language === 'ar' ? 'زمن الاستدلال (Latency)' : 'Inference Latency',
+      subtext: language === 'ar' ? 'تسريع DeBERTa عبر ONNX' : 'DeBERTa ONNX Optimization',
       icon: Zap,
     },
   ];
@@ -57,10 +60,10 @@ export const MetricsBanner: React.FC = () => {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-4 sm:mb-8">
           <div>
             <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
-              // Quantitative Proof
+              {t('metrics', 'tag', '// Quantitative Proof')}
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-zinc-100">
-              The Numbers Behind The Engineering
+              {language === 'ar' ? 'الأرقام والإثباتات وراء الهندسة' : 'The Numbers Behind The Engineering'}
             </h3>
           </div>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-400">
@@ -68,7 +71,11 @@ export const MetricsBanner: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span>All Metrics Replicable & Verified on GitHub</span>
+            <span>
+              {language === 'ar'
+                ? 'جميع الأرقام موثقة وقابلة لإعادة التحقق على GitHub'
+                : 'All Metrics Replicable & Verified on GitHub'}
+            </span>
           </div>
         </div>
 

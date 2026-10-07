@@ -19,6 +19,21 @@
   }
 }
 
+/* RTL and Bi-directional Typography Support */
+[dir="rtl"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Noto Sans Arabic", sans-serif;
+}
+
+[dir="rtl"] code,
+[dir="rtl"] pre,
+[dir="rtl"] .font-mono,
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
 /* Fluid Typography via CSS clamp() (IMP-19) */
 .heading-hero {
   font-size: clamp(2rem, 5vw + 0.75rem, 4.75rem);

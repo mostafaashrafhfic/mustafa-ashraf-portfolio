@@ -18,6 +18,7 @@ import {
   Database,
   Search,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AgentNode {
   id: string;
@@ -32,6 +33,7 @@ interface AgentNode {
 }
 
 export const AgenticTrack: React.FC = () => {
+  const { language, t } = useLanguage();
   const [activeNodeId, setActiveNodeId] = useState<string>('node-router');
   const [isRunning, setIsRunning] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState<number | null>(null);
@@ -140,23 +142,23 @@ export const AgenticTrack: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 04
+            {t('agentic', 'tag', 'SECTION 04')}
           </span>
-          <span className="text-zinc-500 font-mono text-sm">// FLAGSHIP LIVE AGENTIC SYSTEM</span>
+          <span className="text-zinc-500 font-mono text-sm">{t('agentic', 'code', '// FLAGSHIP LIVE AGENTIC SYSTEM')}</span>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-700/80 text-[10px] font-mono text-cyan-300 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              FLAGSHIP SHOWCASE // CHEF AI PRO 2.0
+              {t('agentic', 'flagshipBadge', 'FLAGSHIP SHOWCASE // CHEF AI PRO 2.0')}
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight flex items-center gap-3">
-              <span>Live Stateful Agent Architecture</span>
+              <span>{t('agentic', 'title', 'Live Stateful Agent Architecture')}</span>
               <Bot className="w-7 h-7 text-cyan-400 hidden sm:inline" />
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed font-sans">
-              Stateful agent loop coordinating multimodal vision OCR, LangGraph cyclic state routing, verified tool calls, and immediate abort signal controls.
+              {t('agentic', 'subtitle', 'Stateful agent loop coordinating multimodal vision OCR, LangGraph cyclic state routing, verified tool calls, and immediate abort signal controls.')}
             </p>
           </div>
 
@@ -171,7 +173,7 @@ export const AgenticTrack: React.FC = () => {
               }`}
             >
               {isRunning ? <Pause className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-              <span>{isRunning ? 'PAUSE EXECUTION' : 'WATCH SYSTEM RUN'}</span>
+              <span>{isRunning ? t('agentic', 'pauseRun', 'PAUSE EXECUTION') : t('agentic', 'watchRun', 'WATCH SYSTEM RUN')}</span>
             </button>
 
             {/* GitHub Repo Button with fixed URL (no trailing dash) */}
@@ -182,7 +184,7 @@ export const AgenticTrack: React.FC = () => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono font-medium text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-colors"
             >
               <Github className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Chef AI Repo</span>
+              <span>{t('agentic', 'repoBtn', 'Chef AI Repo')}</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
             </a>
           </div>
