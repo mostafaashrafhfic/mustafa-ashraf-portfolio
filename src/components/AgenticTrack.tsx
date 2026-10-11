@@ -56,7 +56,7 @@ export const AgenticTrack: React.FC = () => {
       name: 'LangGraph Cyclical State Router',
       type: 'Router',
       description: 'Coordinates conditional state transitions, branch evaluation, and non-blocking asynchronous execution.',
-      stateSchema: '{\n  "current_step": "evaluate_inventory",\n  "recursion_depth": 1,\n  "max_recursion": 5,\n  "abort_signal": false\n}',
+      stateSchema: '{\n  "current_step": "evaluate_inventory",\n  "recursion_depth": 1,\n  "max_recursion": 3,\n  "abort_signal": false\n}',
       promptSnippet: 'StateGraph(AgentState).add_conditional_edges("evaluator", route_tools_or_generate)',
       fallbackStrategy: 'Deterministic AbortController terminates hung ASGI generators after 1200ms timeout.',
       runtimeLog: '[T+120ms] Router: StateGraph evaluated inventory. Branch chosen: parallel_tool_dispatch (Tavily + USDA).',
@@ -142,7 +142,7 @@ export const AgenticTrack: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            {t('agentic', 'tag', 'SECTION 04')}
+            {t('agentic', 'tag', '04')}
           </span>
           <span className="text-zinc-500 font-mono text-sm">{t('agentic', 'code', '// FLAGSHIP LIVE AGENTIC SYSTEM')}</span>
         </div>
@@ -190,29 +190,29 @@ export const AgenticTrack: React.FC = () => {
           </div>
         </div>
 
-        {/* Conceptual Pipeline Strip — hidden on mobile (horizontal layout) */}
-        <div className="hidden sm:block p-3.5 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 mb-8 overflow-x-auto shadow-inner">
-          <div className="flex items-center justify-between min-w-[560px] text-xs font-mono">
+        {/* Conceptual Pipeline Strip — responsive wrapping without clipping */}
+        <div className="p-3.5 sm:p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 mb-8 shadow-inner">
+          <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 text-xs font-mono">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <strong>Input:</strong> Fridge OCR Photo
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-600 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-600 hidden md:inline shrink-0" />
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <strong>Planner:</strong> LangGraph Router
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-600 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-600 hidden md:inline shrink-0" />
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <strong>Tools:</strong> Tavily + USDA APIs
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-600 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-600 hidden md:inline shrink-0" />
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-200">
               <span className="w-2 h-2 rounded-full bg-cyan-400" />
               <strong>Memory:</strong> State Checkpointer
             </div>
-            <ArrowRight className="w-4 h-4 text-zinc-600 shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-600 hidden md:inline shrink-0" />
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-950 border border-emerald-800/60 text-emerald-300">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <strong>Response:</strong> Verified Recipe

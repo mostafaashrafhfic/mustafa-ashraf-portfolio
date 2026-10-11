@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Search, FileSpreadsheet, Code2, ShieldCheck, Rocket, ArrowRight } from 'lucide-react';
+import { Search, FileSpreadsheet, Code2, ShieldCheck, Rocket, ArrowRight, ChevronDown } from 'lucide-react';
+import { useIntersectionReveal } from '../hooks/useIntersectionReveal';
 
 interface ProcessStep {
   step: string;
@@ -11,6 +12,7 @@ interface ProcessStep {
 }
 
 export const ProcessTimeline: React.FC = () => {
+  const { ref, isRevealed } = useIntersectionReveal();
   const [showAllPhases, setShowAllPhases] = useState(false);
 
   const steps: ProcessStep[] = [
@@ -57,17 +59,18 @@ export const ProcessTimeline: React.FC = () => {
   ];
 
   return (
-    <section id="process" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="process" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative" ref={ref}>
+      <div className={`journey-connector ${isRevealed ? 'is-revealed' : ''}`} />
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal-root ${isRevealed ? 'is-revealed' : ''}`}>
         {/* Section Header */}
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-3 mb-4 reveal-child">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 06
+            06
           </span>
           <span className="text-zinc-500 font-mono text-sm">// ENGINEERING ROADMAP</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-16 reveal-child">
           <div>
             <h2 className="text-2xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
               The AI Engineering Process
@@ -84,7 +87,7 @@ export const ProcessTimeline: React.FC = () => {
         </div>
 
         {/* Process Stepper Grid */}
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-3 sm:space-y-4 reveal-child">
           {steps.map((s, idx) => {
             const Icon = s.icon;
             const isHiddenOnMobile = !showAllPhases && idx >= 3;
@@ -140,7 +143,8 @@ export const ProcessTimeline: React.FC = () => {
             onClick={() => setShowAllPhases(!showAllPhases)}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors shadow-sm"
           >
-            <span>{showAllPhases ? 'Show Fewer Phases ↑' : 'View Full 5-Phase Roadmap (2 More) ↓'}</span>
+            <span>{showAllPhases ? 'Show Fewer Phases' : 'View Full 5-Phase Roadmap (2 More)'}</span>
+            <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showAllPhases ? 'rotate-180' : ''}`} />
           </button>
         </div>
       </div>

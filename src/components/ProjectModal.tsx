@@ -57,9 +57,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     };
   }, [project, lightboxImage, onClose]);
 
-  if (!project) return null;
+  useEffect(() => {
+    if (project) {
+      window.history.replaceState(null, '', `${window.location.pathname}#project-${project.id}`);
+    }
+  }, [project]);
+
+  const handleClose = () => {
+    if (window.location.hash.startsWith('#project-')) {
+      window.history.replaceState(null, '', `${window.location.pathname}#projects`);
+    }
+    onClose();
+  };
 
   const handleCopyLink = () => {
+    if (!project) return;
     const url = `${window.location.origin}${window.location.pathname}#project-${project.id}`;
     navigator.clipboard.writeText(url);
     setCopiedLink(true);
@@ -287,6 +299,8 @@ class DeBERTaInferenceEngine:
     }
   };
 
+  if (!project) return null;
+
   const codeData = getCodeSnippet(project.id);
   const tradeOffs = getTradeOffs(project.id);
   const tco = getTcoEconomics(project.id);
@@ -301,14 +315,19 @@ class DeBERTaInferenceEngine:
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-title"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      >
         {/* Backdrop */}
-        <div className="fixed inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
+        <div className="fixed inset-0 bg-black/85 backdrop-blur-md" onClick={handleClose} />
 
         {/* Modal Dialog */}
         <div className="relative z-10 w-full max-w-5xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col my-6">
           {/* Header */}
-          <div className="p-5 sm:p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-900/90 sticky top-0 z-20 backdrop-blur-md">
+          <div className="p-4 sm:p-6 border-b border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-zinc-900/90 sticky top-0 z-20 backdrop-blur-md">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="text-xs font-mono text-cyan-400 bg-cyan-950/70 border border-cyan-800/80 px-2.5 py-0.5 rounded">
@@ -322,7 +341,7 @@ class DeBERTaInferenceEngine:
                   {project.role}
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-zinc-100">
+              <h2 id="case-study-title" className="text-xl sm:text-2xl font-bold text-zinc-100">
                 {project.title}
               </h2>
             </div>
@@ -330,9 +349,11 @@ class DeBERTaInferenceEngine:
             {/* Actions: Copy Link & Close */}
             <div className="flex items-center gap-2 self-end sm:self-center">
               <button
+                type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-zinc-300 hover:text-white bg-zinc-800/80 hover:bg-zinc-700 border border-zinc-700 transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono text-zinc-300 hover:text-white bg-zinc-800/80 hover:bg-zinc-700 border border-zinc-700 transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Copy Direct Deep Link"
+                aria-label="Copy Direct Deep Link to Case Study"
               >
                 {copiedLink ? (
                   <>
@@ -342,15 +363,16 @@ class DeBERTaInferenceEngine:
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>Copy Deep Link</span>
+                    <span>Copy Link</span>
                   </>
                 )}
               </button>
 
               <button
-                onClick={onClose}
+                type="button"
+                onClick={handleClose}
                 aria-label="Close Case Study Modal"
-                className="p-1.5 text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-lg transition-colors"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-zinc-400 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <X className="w-5 h-5" />
               </button>

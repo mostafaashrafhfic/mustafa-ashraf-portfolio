@@ -23,6 +23,7 @@ import {
   SubmissionPayload,
   SubmissionResult,
 } from '../utils/submissionService';
+import { useIntersectionReveal } from '../hooks/useIntersectionReveal';
 
 interface ContactProps {
   onOpenBriefGenerator?: () => void;
@@ -48,6 +49,7 @@ export const Contact: React.FC<ContactProps> = ({
   selectedService,
 }) => {
   const { language, t } = useLanguage();
+  const { ref, isRevealed } = useIntersectionReveal();
   const [copied, setCopied] = useState(false);
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
@@ -145,18 +147,19 @@ export const Contact: React.FC<ContactProps> = ({
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative" ref={ref}>
+      <div className={`journey-connector ${isRevealed ? 'is-revealed' : ''}`} />
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-root ${isRevealed ? 'is-revealed' : ''}`}>
         {/* Section Header */}
-        <div className="flex items-center justify-center gap-3 mb-4">
+        <div className="flex items-center justify-center gap-3 mb-4 reveal-child">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 09
+            09
           </span>
           <span className="text-zinc-500 font-mono text-sm">// DIRECT ENGINEERING CONSULTATION</span>
         </div>
 
         {/* Availability & Scarcity Capsule */}
-        <div className="flex justify-center mb-8 px-2">
+        <div className="flex justify-center mb-8 px-2 reveal-child">
           <div className="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-2 rounded-2xl sm:rounded-full bg-zinc-900/90 border border-cyan-500/40 text-[10px] sm:text-xs font-mono shadow-lg shadow-cyan-950/40 max-w-full text-center">
             <span className="flex items-center gap-1.5">
               <span className="relative flex h-2 w-2 shrink-0">
@@ -171,7 +174,7 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-5 sm:p-10 border border-zinc-800/80 relative overflow-hidden mb-10 sm:mb-16">
+        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-5 sm:p-10 border border-zinc-800/80 relative overflow-hidden mb-10 sm:mb-16 reveal-child">
           {/* Subtle Accent Glow */}
           <div className="absolute top-0 right-1/4 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -185,47 +188,57 @@ export const Contact: React.FC<ContactProps> = ({
           </div>
 
           {/* Interactive Form & Direct Channels Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left mb-10 reveal-child">
             {/* Interactive Contact Form (7 cols) */}
             <form id="inquiry-form" onSubmit={handleSubmitForm} className="lg:col-span-7 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+                <div className="space-y-1.5">
+                  <label htmlFor="client-name-input" className="text-xs font-mono text-zinc-300 uppercase tracking-wider block">
                     {language === 'ar' ? 'الاسم / المؤسسة *' : 'Your Name / Organization *'}
                   </label>
                   <input
+                    id="client-name-input"
+                    name="name"
                     type="text"
                     required
+                    autoComplete="name"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
                     placeholder={language === 'ar' ? 'د. سارة جينكنز' : 'e.g. Dr. Sarah Jenkins'}
-                    className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
+                    className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
                   />
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
-                    {language === 'ar' ? 'بريد العمل *' : 'Work Email *'}
+                <div className="space-y-1.5">
+                  <label htmlFor="client-email-input" className="text-xs font-mono text-zinc-300 uppercase tracking-wider block">
+                    {language === 'ar' ? 'البريد الإلكتروني *' : 'Work Email *'}
                   </label>
                   <input
+                    id="client-email-input"
+                    name="email"
                     type="email"
+                    inputMode="email"
+                    autoComplete="email"
                     required
                     value={clientEmail}
                     onChange={(e) => setClientEmail(e.target.value)}
                     placeholder="sarah@organization.com"
-                    className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
+                    className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all placeholder:text-zinc-600"
                   />
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label htmlFor="project-type-select" className="text-xs font-mono text-zinc-300 uppercase tracking-wider block">
                   {language === 'ar' ? 'نوع المشروع أو التعاقد *' : 'Engagement / Project Type *'}
                 </label>
                 <select
+                  id="project-type-select"
+                  name="projectType"
+                  aria-label={language === 'ar' ? 'نوع المشروع أو التعاقد' : 'Engagement / Project Type'}
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
-                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-zinc-200 font-mono focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all"
+                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl px-4 py-3 text-base sm:text-sm text-zinc-200 font-mono focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all"
                 >
                   <option>Build Custom AI / Clinical RAG System</option>
                   <option>Autonomous Multi-Agent Workflow (LangGraph)</option>
@@ -235,26 +248,25 @@ export const Contact: React.FC<ContactProps> = ({
                 </select>
               </div>
 
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-mono text-zinc-300 uppercase tracking-wider block">
+                  <label htmlFor="project-scope-textarea" className="text-xs font-mono text-zinc-300 uppercase tracking-wider block">
                     {language === 'ar' ? 'نطاق المشروع / المشكلة التقنية *' : 'Project Scope / Problem Statement *'}
                   </label>
                   {onOpenBriefGenerator && (
                     <button
                       type="button"
-                      onClick={() => {
-                        sendTelegramActionAlert('فتح منشئ الموجز الهندسي (Guided Brief Builder)', 'Contact Section');
-                        onOpenBriefGenerator();
-                      }}
-                      className="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors"
+                      onClick={() => onOpenBriefGenerator()}
+                      className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors min-h-[36px]"
                     >
-                      <Sparkles className="w-3 h-3 text-cyan-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                       <span>{language === 'ar' ? 'إنشاء موجز مخصص' : 'Use Guided Brief Builder'}</span>
                     </button>
                   )}
                 </div>
                 <textarea
+                  id="project-scope-textarea"
+                  name="message"
                   rows={4}
                   required
                   value={message}
@@ -264,8 +276,13 @@ export const Contact: React.FC<ContactProps> = ({
                       ? 'اكتب وصفاً للاختناق الحالي، صيغة البيانات، والجدول الزمني المستهدف...'
                       : 'Describe your current bottleneck, dataset format, and target timeline...'
                   }
-                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all leading-relaxed placeholder:text-zinc-600"
+                  className="w-full bg-zinc-950/90 border border-zinc-800 rounded-xl p-4 text-base sm:text-sm text-zinc-100 font-sans focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/30 transition-all leading-relaxed placeholder:text-zinc-600"
                 />
+                <p className="text-[11px] text-zinc-500 font-sans">
+                  {language === 'ar'
+                    ? '🔒 بيانات الاتصال تُستخدم حصرياً للرد الفني على استفسارك ولا يتم مشاركتها إطلاقاً.'
+                    : '🔒 Inquiries are securely transmitted for direct technical review and never shared.'}
+                </p>
               </div>
 
               {/* Status & Feedback */}

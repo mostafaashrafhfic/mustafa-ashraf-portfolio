@@ -173,7 +173,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            {t('services', 'tag', 'SECTION 05')}
+            {t('services', 'tag', '05')}
           </span>
           <span className="text-zinc-500 font-mono text-sm">{t('services', 'code', '// COMMERCIAL ENGINEERING SERVICES')}</span>
         </div>

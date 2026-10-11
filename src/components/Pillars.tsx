@@ -24,7 +24,7 @@ export const Pillars: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            SECTION 03
+            03
           </span>
           <span className="text-zinc-500 font-mono text-sm">// TECHNICAL PILLARS</span>
         </div>

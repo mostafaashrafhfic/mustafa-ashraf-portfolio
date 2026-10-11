@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { X, Play, RotateCcw, Terminal, CheckCircle2, AlertCircle, Sparkles, Database, Cpu, Bot } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, Play, RotateCcw, Terminal, CheckCircle2, Sparkles } from 'lucide-react';
 import { ProjectData } from '../types/project';
 
 interface InteractiveSimulatorProps {
@@ -17,14 +17,19 @@ interface SimulationLog {
 
 export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ project, isOpen, onClose }) => {
   const [isRunning, setIsRunning] = useState(false);
-  const [currentStep, setCurrentStep] = useState(0);
   const [logs, setLogs] = useState<SimulationLog[]>([]);
   const [queryInput, setQueryInput] = useState('');
+  const timerHandlesRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const defaultQueries: Record<string, string> = {
     oncorag: 'Stage III Colorectal Cancer with KRAS G12D mutation: NCCN 1st line recommendations',
     'chef-ai-pro': '[IMAGE UPLOAD]: fridge_shelf_01.jpg (Eggs, Greek Yogurt, Spinach, Garlic, Tomatoes)',
     'womens-clothing-sentiment': 'Review #18492: "Fabric quality was unexpectedly durable, but waist sizing runs 2 inches smaller than stated."',
+  };
+
+  const clearTimers = () => {
+    timerHandlesRef.current.forEach((t) => clearTimeout(t));
+    timerHandlesRef.current = [];
   };
 
   const getSimulatedSteps = (id: string, query: string): SimulationLog[] => {
@@ -61,66 +66,104 @@ export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ proj
     if (project) {
       setQueryInput(defaultQueries[project.id] || 'Test input query');
       setLogs([]);
-      setCurrentStep(0);
       setIsRunning(false);
+      clearTimers();
     }
+    return () => clearTimers();
   }, [project]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        clearTimers();
+        setIsRunning(false);
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   const runSimulation = () => {
     if (!project) return;
+    clearTimers();
     setIsRunning(true);
     setLogs([]);
-    setCurrentStep(0);
 
     const steps = getSimulatedSteps(project.id, queryInput);
     steps.forEach((step, idx) => {
-      setTimeout(() => {
+      const handle = setTimeout(() => {
         setLogs((prev) => [...prev, step]);
-        setCurrentStep(idx + 1);
         if (idx === steps.length - 1) {
           setIsRunning(false);
         }
       }, (idx + 1) * 600);
+      timerHandlesRef.current.push(handle);
     });
   };
 
   const resetSimulation = () => {
+    clearTimers();
     setIsRunning(false);
     setLogs([]);
-    setCurrentStep(0);
   };
 
   if (!isOpen || !project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-      <div className="fixed inset-0 bg-black/85 backdrop-blur-md" onClick={onClose} />
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="simulator-dialog-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+    >
+      <div
+        className="fixed inset-0 bg-black/85 backdrop-blur-md"
+        onClick={() => {
+          clearTimers();
+          setIsRunning(false);
+          onClose();
+        }}
+      />
 
-      <div className="relative z-10 w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-8">
-        {/* Terminal Header */}
-        <div className="px-6 py-4 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-              <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-              <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+      <div className="relative z-10 w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-6">
+        {/* Terminal Header — Responsive to prevent clipping close button */}
+        <div className="px-4 sm:px-6 py-3.5 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
             </div>
-            <span className="text-xs font-mono text-zinc-400 pl-2 border-l border-zinc-800">
-              simulator://{project.id}/interactive-repl
-            </span>
+            <h2 id="simulator-dialog-title" className="text-xs font-mono text-zinc-300 font-semibold truncate">
+              simulator://{project.id}
+            </h2>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
-              ● Client Simulator
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
+              ● Sandbox Simulator
             </span>
             <button
-              onClick={onClose}
-              className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+              type="button"
+              onClick={() => {
+                clearTimers();
+                setIsRunning(false);
+                onClose();
+              }}
+              aria-label="Close Simulator"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
+        </div>
+
+        {/* Educational Sandbox Notice */}
+        <div className="px-4 py-2 bg-cyan-950/30 border-b border-cyan-900/40 text-[11px] font-mono text-cyan-300/90 flex items-center gap-2">
+          <span className="shrink-0">ℹ️</span>
+          <span>Educational Simulation: Illustrates asynchronous execution pipeline. Does not query real hospital databases.</span>
         </div>
 
         {/* Input Bar */}

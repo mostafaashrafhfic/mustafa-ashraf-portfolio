@@ -3,9 +3,11 @@ import { Terminal, Check, Layers, Cpu, Database, Wrench, ArrowUpRight, Stethosco
 import { SKILL_CATEGORIES } from '../data/personal';
 import { TechRadar } from './TechRadar';
 import { useLanguage } from '../context/LanguageContext';
+import { useIntersectionReveal } from '../hooks/useIntersectionReveal';
 
 export const SkillsMatrix: React.FC = () => {
   const { language, t } = useLanguage();
+  const { ref, isRevealed } = useIntersectionReveal();
   const [selectedIndustry, setSelectedIndustry] = useState<string>('healthcare');
   const [showAllIndustries, setShowAllIndustries] = useState(false);
 
@@ -76,17 +78,18 @@ export const SkillsMatrix: React.FC = () => {
   ];
 
   return (
-    <section id="skills" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative" ref={ref}>
+      <div className={`journey-connector ${isRevealed ? 'is-revealed' : ''}`} />
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-root ${isRevealed ? 'is-revealed' : ''}`}>
         {/* Section Header */}
-        <div className="flex items-center gap-3 mb-4">
+        <div className="hidden md:flex items-center gap-3 mb-4 reveal-child">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            {t('skills', 'tag', 'SECTION 07')}
+            {t('skills', 'tag', '07')}
           </span>
           <span className="text-zinc-500 font-mono text-sm">{t('skills', 'code', '// TECHNICAL STACK & ARCHITECTURE RADAR')}</span>
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+        <div className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12 reveal-child">
           <div>
             <h2 className="text-2xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
               {t('skills', 'title', 'Production Stack & Technical Capabilities')}
@@ -102,7 +105,57 @@ export const SkillsMatrix: React.FC = () => {
         </div>
 
         {/* Matrix Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
+        
+          {/* Mobile Skills Grid (2 Categories) */}
+          
+          <div className="md:hidden w-full mb-4 reveal-child">
+            <h2 className="text-xl font-bold text-zinc-100">Skills</h2>
+            <p className="text-sm text-zinc-400 mt-1">Technologies and engineering tools I use to build AI systems.</p>
+          </div>
+          <div className="grid grid-cols-1 md:hidden gap-4 mb-10 reveal-child">
+
+            <div className="glass-panel rounded-2xl p-5 border border-zinc-800/90 border-t-zinc-700/50 flex flex-col shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-xl bg-zinc-950 border border-zinc-800">
+                  <Cpu className="w-5 h-5 text-emerald-400" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-zinc-100">{language === 'ar' ? 'الذكاء الاصطناعي وتعلم الآلة' : 'AI & Machine Learning'}</h3>
+                  <p className="text-[11px] font-mono text-zinc-400">{language === 'ar' ? 'نماذج، وكلاء، وبيانات' : 'Models, RAG, Agents & Data'}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-3 border-t border-zinc-800/80">
+                {SKILL_CATEGORIES.slice(0, 2).flatMap(cat => cat.skills).map((skill, idx) => (
+                  <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-900/60 border border-zinc-800/60 text-xs font-medium text-zinc-300">
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="glass-panel rounded-2xl p-5 border border-zinc-800/90 border-t-zinc-700/50 flex flex-col shadow-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-xl bg-zinc-950 border border-zinc-800">
+                  <Wrench className="w-5 h-5 text-amber-400" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-zinc-100">{language === 'ar' ? 'الهندسة والأدوات' : 'Engineering & Tools'}</h3>
+                  <p className="text-[11px] font-mono text-zinc-400">{language === 'ar' ? 'واجهات خلفية، قواعد بيانات، وعمليات' : 'Backend, APIs, DBs & DevOps'}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-3 border-t border-zinc-800/80">
+                {SKILL_CATEGORIES.slice(2, 4).flatMap(cat => cat.skills).map((skill, idx) => (
+                  <span key={idx} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-900/60 border border-zinc-800/60 text-xs font-medium text-zinc-300">
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop Matrix Grid */}
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16 reveal-child">
+
           {SKILL_CATEGORIES.map((cat, idx) => (
             <div
               key={idx}
@@ -147,7 +200,7 @@ export const SkillsMatrix: React.FC = () => {
         </div>
 
         {/* Industry-Specific Use Case Mapping Matrix */}
-        <div className="p-5 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 mb-12 sm:mb-16">
+        <div className="p-5 sm:p-8 rounded-2xl bg-zinc-900/50 border border-zinc-800 mb-12 sm:mb-16 reveal-child">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b border-zinc-800">
             <div>
               <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
@@ -214,9 +267,6 @@ export const SkillsMatrix: React.FC = () => {
             </button>
           </div>
         </div>
-
-        {/* Interactive Technology Radar */}
-        <TechRadar />
       </div>
     </section>
   );

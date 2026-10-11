@@ -15,8 +15,6 @@ export const PERSONAL_INFO = {
   phone: "+20 101 063 5632",
   rawPhone: "201010635632",
   whatsapp: "https://wa.me/201010635632",
-  telegramBotToken: "8778468048:AAHyrHLqXhu5cA2iDUUlWaMmCNmKUck04zo",
-  telegramChatId: "6559309961",
   github: "https://github.com/mostafaashrafhfic",
   linkedin: "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/",
   resumeUrl: "/assets/05_resume/Mustafa-Ashraf-Resume.pdf",

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ArrowRight, CheckCircle2, ShieldCheck, Database, Cpu, Bot, Zap, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, ShieldCheck, Database, Cpu, Bot, Zap, Sparkles , ChevronDown } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface DiagnosticProblem {
@@ -77,7 +77,7 @@ export const ProblemsSolved: React.FC = () => {
         {/* Section Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            {t('problems', 'tag', 'SECTION 02')}
+            {t('problems', 'tag', '02')}
           </span>
           <span className="text-zinc-500 font-mono text-sm">{t('problems', 'code', '// PROBLEM DIAGNOSTICS & VALUE CREATION')}</span>
         </div>
@@ -153,11 +153,8 @@ export const ProblemsSolved: React.FC = () => {
             onClick={() => setShowAllProblems(!showAllProblems)}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors shadow-sm"
           >
-            <span>
-              {showAllProblems
-                ? t('problems', 'collapseBtn', 'Show Fewer Problems ↑')
-                : t('problems', 'expandBtn', 'View All 4 Problem Diagnostics (2 More) ↓')}
-            </span>
+            <span>{showAllProblems ? t('problems', 'collapseBtn', 'Show Fewer Problems') : t('problems', 'expandBtn', 'View All 4 Problem Diagnostics (2 More)')}</span>
+            <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showAllProblems ? 'rotate-180' : ''}`} />
           </button>
         </div>
 

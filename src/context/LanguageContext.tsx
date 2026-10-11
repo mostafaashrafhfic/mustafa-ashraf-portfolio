@@ -59,7 +59,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       domain4Desc: 'FastAPI & Docker',
     },
     problems: {
-      tag: 'SECTION 02',
+      tag: '02',
       code: '// PRODUCTION PROBLEMS & FAILURE MODES',
       title: 'Where AI Systems Fail in Production',
       subtitle: 'Notebook prototypes collapse when faced with real-world latency constraints, hallucinations, and unverified outputs. Here is how I solve them.',
@@ -68,7 +68,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       approachLabel: 'Production Engineering Approach:',
     },
     projects: {
-      tag: 'SECTION 03',
+      tag: '03',
       code: '// VERIFIABLE PRODUCTION WORK',
       title: 'Engineered Systems with Verifiable Outcomes',
       subtitle: 'Three real production-grade systems engineered with rigorous architectures, extensive tests, and measurable outcomes.',
@@ -78,7 +78,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       caseStudy: 'Engineering Case Study',
     },
     agentic: {
-      tag: 'SECTION 04',
+      tag: '04',
       code: '// FLAGSHIP LIVE AGENTIC SYSTEM',
       flagshipBadge: 'FLAGSHIP SHOWCASE // CHEF AI PRO 2.0',
       title: 'Live Stateful Agent Architecture',
@@ -96,7 +96,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       feedbackLoop: 'Cyclical Feedback Loop: Guardrail ➔ Synthesizer',
     },
     services: {
-      tag: 'SECTION 05',
+      tag: '05',
       code: '// COMMERCIAL ENGINEERING SERVICES',
       title: 'Engineering Solutions & Delivery',
       subtitle: 'End-to-end AI engineering for technical leaders — verified code, reliable tests, zero production crashes.',
@@ -116,7 +116,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       discussModel: 'Discuss This Model',
     },
     process: {
-      tag: 'SECTION 06',
+      tag: '06',
       code: '// HOW I WORK',
       title: '5-Phase Production Engineering Process',
       subtitle: "Rigorous, test-driven methodology ensuring AI systems don't collapse when deployed into real production traffic.",
@@ -141,7 +141,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       card4Sub: 'Clinical Oncology RAG Verification',
     },
     skills: {
-      tag: 'SECTION 07',
+      tag: '07',
       code: '// TECHNICAL STACK & ARCHITECTURE RADAR',
       title: 'Production Stack & Technical Capabilities',
       subtitle: 'Real frameworks and tools battle-tested in deployed systems, free from arbitrary percentage bars.',
@@ -153,7 +153,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       collapseSolutions: 'Show Fewer Solutions ↑',
     },
     about: {
-      tag: 'SECTION 08',
+      tag: '08',
       code: '// THE ENGINEERING NARRATIVE',
       title: 'Engineering Mindset: Systems, Data Integrity & Proof of Work',
       academicFoundation: 'Academic Foundation',
@@ -178,7 +178,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       proofMatrixSub: 'Zero keyword stuffing • Verifiable repositories',
     },
     contact: {
-      tag: 'SECTION 09',
+      tag: '09',
       code: '// START AN ENGAGEMENT',
       title: "Let's Build Something Production-Grade.",
       subtitle: 'Have a clinical RAG challenge, an agent orchestration bottleneck, or need an AI architecture audit? Reach out directly.',
@@ -255,7 +255,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       domain4Desc: 'بيئات FastAPI & Docker',
     },
     problems: {
-      tag: 'القسم 02',
+      tag: '02',
       code: '// مشكلات بيئات الـ Production وأنماط الفشل',
       title: 'أين تفشل أنظمة الـ AI في بيئات الـ Production',
       subtitle: 'النماذج التجريبية في دفاتر الملاحظات تنهار أمام متطلبات زمن الاستجابة (Latency)، والهلوسة، والمخرجات غير الموثوقة. هكذا أقوم بحلها هندسياً.',
@@ -264,7 +264,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       approachLabel: 'النهج الهندسي في بيئات الـ Production:',
     },
     projects: {
-      tag: 'القسم 03',
+      tag: '03',
       code: '// مشاريع PRODUCTION موثقة وقابلة للتحقق',
       title: 'أنظمة هندسية بنتائج قابلة للتحقق والقياس',
       subtitle: 'ثلاثة أنظمة حقيقية بمعايير إنتاجية، تم بناؤها بمعماريات رصينة، واختبارات شاملة، ونتائج مقاسة.',
@@ -274,7 +274,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       caseStudy: 'دراسة الحالة الهندسية',
     },
     agentic: {
-      tag: 'القسم 04',
+      tag: '04',
       code: '// نظام الوكلاء التفاعلي الرئيسي (AGENTIC SYSTEM)',
       flagshipBadge: 'عرض المنظومة الرئيسية // CHEF AI PRO 2.0',
       title: 'معمارية الوكلاء التفاعلية متعددة الحالات',
@@ -292,7 +292,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       feedbackLoop: 'حلقة تغذية دورية: Guardrail ➔ Synthesizer',
     },
     services: {
-      tag: 'القسم 05',
+      tag: '05',
       code: '// خدمات هندسية تجارية',
       title: 'الحلول الهندسية ونماذج التسليم',
       subtitle: 'هندسة ذكاء اصطناعي متكاملة للقادة التقنيين — كود موثق، اختبارات موثوقة، وانعدام للأعطال في الإنتاج.',
@@ -312,7 +312,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       discussModel: 'مناقشة هذا النموذج',
     },
     process: {
-      tag: 'القسم 06',
+      tag: '06',
       code: '// منهجية العمل الهندسية',
       title: 'مسار هندسة الإنتاج المكون من 5 مراحل',
       subtitle: 'منهجية دقيقة مدفوعة بالاختبارات تضمن استقرار أنظمة الـ AI وعدم انهيارها أمام حركة المستخدمين الحقيقية.',
@@ -337,7 +337,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       card4Sub: 'تحقق دقيق من مراجع Clinical Oncology RAG',
     },
     skills: {
-      tag: 'القسم 07',
+      tag: '07',
       code: '// المكدس التقني ورادار المعمارية البرمجية',
       title: 'المكدس التقني والقدرات الهندسية للإنتاج',
       subtitle: 'أطر عمل وأدوات حقيقية تم اختبارها في أنظمة فعلية، بعيداً عن أشرطة النسب المئوية الوهمية.',
@@ -349,7 +349,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       collapseSolutions: 'عرض أقل ↑',
     },
     about: {
-      tag: 'القسم 08',
+      tag: '08',
       code: '// الرؤية والمسار الهندسي',
       title: 'العقلية الهندسية: تكامل الأنظمة، موثوقية البيانات، وإثبات العمل',
       academicFoundation: 'الأساس الأكاديمي',
@@ -374,7 +374,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       proofMatrixSub: 'صفر كلمات رنانة • مستودعات برمجية قابلة للتحقق',
     },
     contact: {
-      tag: 'القسم 09',
+      tag: '09',
       code: '// بدء مشروع أو استشارة',
       title: 'لنقم ببناء نظام جاهز للإنتاج الحقيقي.',
       subtitle: 'هل لديك تحدٍ في أنظمة الـ Clinical RAG، أو اختناق في مسارات الـ Agent Loops، أو تحتاج مراجعة معمارية؟ تواصل معي مباشرة.',

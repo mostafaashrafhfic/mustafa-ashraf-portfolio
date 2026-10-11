@@ -261,7 +261,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
               onClick={() =>
                 sendTelegramActionAlert(
                   'الضغط على Book Call في الـ Navbar',
-                  'Section 09 Contact'
+                  '09 Contact'
                 )
               }
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 border border-cyan-300 rounded-lg shadow-sm shadow-cyan-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
