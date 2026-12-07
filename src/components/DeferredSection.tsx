@@ -1,7 +1,10 @@
+// Viewport-triggered lazy loader for below-the-fold sections with instant deep-link hash wakeup.
+
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 
 interface DeferredSectionProps {
   id: string;
+  aliases?: string[];
   load: () => Promise<{ default: React.ComponentType<any> }>;
   componentProps?: Record<string, unknown>;
   minHeight?: number;
@@ -10,34 +13,38 @@ interface DeferredSectionProps {
 
 export const DeferredSection: React.FC<DeferredSectionProps> = ({
   id,
+  aliases = [],
   load,
   componentProps,
   minHeight = 560,
   forceLoad = false,
 }) => {
   const anchorRef = useRef<HTMLDivElement | null>(null);
-  const isHashTarget = () => {
-    if (typeof window === 'undefined') return false;
-    const hash = window.location.hash.toLowerCase().replace('#', '');
-    if (!hash) return false;
-    if (hash === id.toLowerCase()) return true;
-    if (id === 'projects' && hash.startsWith('project-')) return true;
+
+  const matchesHash = (rawHash: string): boolean => {
+    const clean = rawHash.toLowerCase().replace(/^#/, '');
+    if (!clean) return false;
+    if (clean === id.toLowerCase()) return true;
+    if (aliases.some((a) => a.toLowerCase() === clean)) return true;
+    if (id === 'work' && (clean.startsWith('project-') || clean === 'arsenal')) return true;
     return false;
   };
 
-  const [shouldLoad, setShouldLoad] = useState(() => forceLoad || isHashTarget());
+  const [shouldLoad, setShouldLoad] = useState(
+    () => forceLoad || (typeof window !== 'undefined' && matchesHash(window.location.hash))
+  );
   const [LoadedComponent, setLoadedComponent] = useState<React.ComponentType<any> | null>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
-      if (isHashTarget()) {
+      if (matchesHash(window.location.hash)) {
         setShouldLoad(true);
       }
     };
 
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, [id]);
+  }, [id, aliases]);
 
   useEffect(() => {
     if (shouldLoad || forceLoad) {
@@ -55,7 +62,7 @@ export const DeferredSection: React.FC<DeferredSectionProps> = ({
           observer.disconnect();
         }
       },
-      { rootMargin: '900px 0px' }
+      { rootMargin: '1100px 0px' }
     );
 
     observer.observe(element);
@@ -64,7 +71,6 @@ export const DeferredSection: React.FC<DeferredSectionProps> = ({
 
   useEffect(() => {
     let cancelled = false;
-
     if (!shouldLoad || LoadedComponent) return;
 
     load()
@@ -91,7 +97,6 @@ export const DeferredSection: React.FC<DeferredSectionProps> = ({
   return (
     <div
       ref={anchorRef}
-      id={id}
       aria-hidden="true"
       className="deferred-shell"
       style={{ height: `${minHeight}px` }}

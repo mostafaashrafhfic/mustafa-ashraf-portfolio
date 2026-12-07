@@ -1,0 +1,141 @@
+{
+  "id": "momation-studio",
+  "slug": "momation-studio",
+  "priority": 9,
+  "lenses": ["media", "agents", "automation"],
+  "title": "MoMation 3D AI Office & Zero-Browser Social API Engine",
+  "category": "3D Agent Workspaces & Media Pipelines",
+  "track": "automation",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Three.js 3D virtual agent office paired with a 22-tool autonomous animation production MCP pipeline and an 8-tool zero-browser official Social API publisher.",
+  "role": "Creator & Principal Pipeline Architect",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/momation-studio/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/momation-studio/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/momation-studio/01-main.webp",
+      "/assets/03_projects/momation-studio/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Three.js & React 18", "category": "3D Virtual Office MCP App" },
+    { "name": "Python MCP Servers (30 Tools)", "category": "Studio + Social Orchestration" },
+    { "name": "FFmpeg & Whisper Alignment", "category": "Word-Timed Video Assembly" },
+    { "name": "YouTube v3 / Meta v21 / TikTok v2", "category": "Zero-Browser Official APIs" },
+    { "name": "Lifecycle Guard Hooks", "category": "42+ Regression Checks" }
+  ],
+  "metrics": [
+    {
+      "label": "Native MCP Surface",
+      "value": "30 Tools",
+      "context": "22 animation studio tools + 8 official social API publishing tools"
+    },
+    {
+      "label": "Shipped Productions",
+      "value": "16+ Episodes",
+      "context": "Bilingual AR/EN animated episodes and vertical shorts assembled end-to-end"
+    },
+    {
+      "label": "Regression Guardrails",
+      "value": "42+ Tests",
+      "context": "Automated lifecycle hooks, script/prompt linters, and YouTube trust preflight"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Producing recurring bilingual animated episodes and vertical shorts manually across scriptwriting, character continuity, TTS voiceovers, word-level subtitle timing, FFmpeg compositing, and multi-platform social uploads takes days per episode and breaks whenever browser UI uploaders change.",
+    "solution": "Built an integrated media automation ecosystem: a Three.js 3D AI Virtual Office (`@modelcontextprotocol/ext-apps`) visualizing live agent desks and task telemetry; a 22-tool `momation-studio` MCP pipeline managing stages S0 through S10 with Whisper word-level audio alignment, FFmpeg vertical reframing, and programmatic PreToolUse safety hooks; and an 8-tool `social-api-publisher` MCP server pushing directly to official YouTube Data v3, Meta Graph v21 (`rupload.facebook.com`), and TikTok v2 APIs without opening a browser.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "3D Virtual Office & Lifecycle Hook Guards",
+        "description": "Monitors specialized creative, script, and ops agents inside a Three.js 3D workspace while enforcing UTF-8 and policy lint gates on every tool call."
+      },
+      {
+        "step": 2,
+        "title": "Character-Locked Visual & Dry-Zero TTS Synthesis",
+        "description": "Locks character continuity sheets across batch scene generation and synthesizes temperature-locked narration with automated script and prompt linting."
+      },
+      {
+        "step": 3,
+        "title": "Whisper Word-Timed EDL & FFmpeg Assembly",
+        "description": "Aligns timelines to measured Whisper word timestamps, renders master 16:9 episodes, and extracts clean 9:16 vertical shorts and CapCut drafts."
+      },
+      {
+        "step": 4,
+        "title": "Zero-Browser Multi-Platform Official API Publishing",
+        "description": "Runs `youtube_trust_preflight` compliance checks, schedules resumable uploads across YouTube v3, Meta Graph v21, and TikTok v2, and pulls retention analytics."
+      }
+    ],
+    "challengesAndLearnings": "Browser-automated video uploads frequently broke on DOM changes and session expirations; migrating publishing to an isolated 8-tool MCP server using permanent Meta System User tokens and resumable binary uploads removed browser fragility completely.",
+    "mySpecificContributions": [
+      "Built the Three.js + React MCP Ext-App 3D AI Virtual Office (`D:\\MoMation_AI_Office`) with live desk state and Telegram notifications.",
+      "Architected the 22-tool `momation-studio` v4.0 pipeline, `momation_hook_guard.py` PreToolUse/PostToolUse enforcer, and 42+ regression tests.",
+      "Developed the standalone 8-tool `social-api-publisher` MCP server integrating YouTube Data/Analytics APIs, Meta Graph v21, and TikTok API v2."
+    ]
+  },
+  "ar": {
+    "title": "MoMation Studio: مكتب الوكلاء ثلاثي الأبعاد ومحرك الإنتاج والنشر المباشر",
+    "category": "بيئات الوكلاء ثلاثية الأبعاد وأتمتة الميديا",
+    "status": "جاهز للإنتاج",
+    "tagline": "مكتب افتراضي ثلاثي الأبعاد بمحرك Three.js متصل بخط إنتاج أنيميشن من 22 أداة MCP ومحرك نشر مباشر عبر الواجهات الرسمية ليوتيوب وميتا وتيك توك.",
+    "role": "مبتكر المنظومة والمعماري الرئيسي لخط الإنتاج",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "ترسانة أدوات MCP",
+        "value": "30 أداة",
+        "context": "22 أداة لإنتاج ومونتاج الحلقات + 8 أدوات نشر وتحليلات عبر API رسمي"
+      },
+      {
+        "label": "الإنتاج الفعلي",
+        "value": "16+ حلقة",
+        "context": "حلقات وشورتس عربية وإنجليزية مكتملة المونتاج والترجمة والنشر"
+      },
+      {
+        "label": "حواجز الفحص الآلي",
+        "value": "42+ اختبارا",
+        "context": "خطافات فحص برمجية ومدققات نصوص وبوابة توافق سياسات النشر"
+      }
+    ],
+    "caseStudy": {
+      "problem": "يستغرق إنتاج حلقات الأنيميشن والمقاطع الطولية يدويا أيام عمل طويلة بين ضبط ثبات الشخصيات، وتوليد الصوت، ومزامنة الكلمات على خط الزمن، والمونتاج عبر FFmpeg، ثم الرفع اليدوي المتكرر على منصات التواصل الذي يتعطل مع أي تغيير في واجهة المتصفح.",
+      "solution": "صممت منظومة أتمتة متكاملة من ثلاثة أجزاء؛ مكتب افتراضي ثلاثي الأبعاد بـ Three.js يعرض حالة الوكلاء والمهام مباشرة كـ MCP App، ومحرك إنتاج من 22 أداة يدير المراحل من S0 إلى S10 شاملة مزامنة Whisper على مستوى الكلمة وتجميع الفيديو واستخراج الشورتس عبر FFmpeg مع حارس دورة حياة برمجي، إضافة إلى خادم نشر مستقل من 8 أدوات يرفع المقاطع ويسحب التحليلات مباشرة عبر الواجهات الرسمية دون فتح المتصفح.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "المكتب ثلاثي الأبعاد وحارس دورة الحياة",
+          "description": "متابعة وكلاء الإخراج والكتابة والتشغيل في بيئة Three.js تفاعلية مع خطافات PreToolUse تفحص الترميز والسياسات قبل كل أمر."
+        },
+        {
+          "step": 2,
+          "title": "قفل هوية الشخصيات وتوليد الصوت المنضبط",
+          "description": "تثبيت بطاقات الشخصيات المرجعية عبر دفعات المشاهد وتوليد السرد الصوتي بنبرة موحدة مع فحص آلي للسكريبت والبرومبت."
+        },
+        {
+          "step": 3,
+          "title": "مزامنة Whisper الزمنية والتجميع الآلي بـ FFmpeg",
+          "description": "ربط اللقطات والترجمات بالتوقيت الفعلي لكل كلمة وتوليد الحلقة الرئيسية واستخراج المقاطع العمودية ومسودات CapCut."
+        },
+        {
+          "step": 4,
+          "title": "النشر والجدولة المباشرة بدون متصفح",
+          "description": "اجتياز فحص التوافق المسبق ثم الرفع المباشر القابل للاستئناف عبر YouTube Data v3 وMeta Graph v21 وTikTok v2 مع سحب إحصائيات الاحتفاظ."
+        }
+      ],
+      "challengesAndLearnings": "الرفع عبر أتمتة المتصفح كان هشا أمام انتهاء الجلسات وتغير عناصر الصفحات؛ ففصلت النشر بالكامل في خادم MCP مستقل يعتمد على توكنات النظام الدائمة والرفع الثنائي القابل للاستئناف عبر واجهات المنصات الرسمية.",
+      "mySpecificContributions": [
+        "بناء تطبيق المكتب الافتراضي ثلاثي الأبعاد بـ Three.js وReact مع تنبيهات تليجرام اللحظية.",
+        "تطوير خادم `momation-studio` الإصدار الرابع بـ 22 أداة وحارس الخطافات البرمجي وحزمة 42+ اختبار انحدار.",
+        "بناء إضافة `social-api-publisher` المستقلة بـ 8 أدوات للنشر والجدولة والتحليلات المباشرة على يوتيوب وفيسبوك وإنستغرام وتيك توك."
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+// Client-side inquiry transport: dispatches verified submissions to serverless Telegram and FormSubmit
 import { PERSONAL_INFO } from '../data/personal';
 
 export interface SubmissionPayload {
@@ -14,42 +15,24 @@ export interface SubmissionResult {
   message?: string;
 }
 
-const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${PERSONAL_INFO.email}`;
-
-function escapeTelegramHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-// Visitor interactions are no longer dispatched to Telegram to prevent spam, API exhaustion, and rate-limiting
+// Visitor UI clicks do not trigger external chat messages to prevent rate-limiting and notification noise
 export function sendTelegramActionAlert(_actionTitle: string, _details?: string): void {
-  // Safe no-op: user action tracking is handled without external chat notifications
+  // Intentional no-op
 }
 
 export async function sendTelegramMessage(
   payload: SubmissionPayload
 ): Promise<{ success: boolean; chatIdFound: boolean }> {
-  const cairoTime = new Date().toLocaleString('en-US', {
-    timeZone: 'Africa/Cairo',
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  });
-
-  const message =
-    `🚀 <b>New Portfolio Engineering Inquiry</b>\n\n` +
-    `👤 <b>Name:</b> ${escapeTelegramHtml(payload.name)}\n` +
-    `📧 <b>Email:</b> ${escapeTelegramHtml(payload.email)}\n` +
-    `📌 <b>Project:</b> ${escapeTelegramHtml(payload.projectType)}\n\n` +
-    `📝 <b>Requirements / Scope:</b>\n${escapeTelegramHtml(payload.message)}\n\n` +
-    `🕒 <i>Submitted: ${cairoTime} (Cairo Time)</i>`;
-
   try {
     const res = await fetch('/api/telegram', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'inquiry', message }),
+      body: JSON.stringify({
+        name: payload.name,
+        email: payload.email,
+        projectType: payload.projectType,
+        message: payload.message,
+      }),
     });
     const data = (await res.json().catch(() => null)) as
       | { success?: boolean; chatIdFound?: boolean }
@@ -65,9 +48,13 @@ export async function sendTelegramMessage(
   }
 }
 
-export async function sendEmailFormSubmit(payload: SubmissionPayload): Promise<boolean> {
+export async function sendEmailFormSubmit(
+  payload: SubmissionPayload,
+  targetEmail: string = PERSONAL_INFO.email
+): Promise<boolean> {
   try {
-    const res = await fetch(FORMSUBMIT_URL, {
+    const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(targetEmail.trim())}`;
+    const res = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -83,16 +70,20 @@ export async function sendEmailFormSubmit(payload: SubmissionPayload): Promise<b
         _captcha: 'false',
       }),
     });
-    return res.ok;
+    const data = (await res.json().catch(() => null)) as { success?: boolean | string } | null;
+    return Boolean(res.ok && data && data.success !== false && data.success !== 'false');
   } catch (err) {
     console.error('FormSubmit error:', err);
     return false;
   }
 }
 
-export async function dispatchInquiry(payload: SubmissionPayload): Promise<SubmissionResult> {
+export async function dispatchInquiry(
+  payload: SubmissionPayload,
+  targetEmail: string = PERSONAL_INFO.email
+): Promise<SubmissionResult> {
   const [emailResult, telegramResult] = await Promise.allSettled([
-    sendEmailFormSubmit(payload),
+    sendEmailFormSubmit(payload, targetEmail),
     sendTelegramMessage(payload),
   ]);
 
@@ -109,19 +100,22 @@ export async function dispatchInquiry(payload: SubmissionPayload): Promise<Submi
   };
 }
 
-export function getWhatsAppUrl(customText?: string): string {
-  const phone = PERSONAL_INFO.rawPhone;
+export function getWhatsAppUrl(customText?: string, targetRawPhone?: string): string {
+  const phone = (targetRawPhone || PERSONAL_INFO.rawPhone).replace(/[^\d]/g, '');
   const text = customText || 'Hi Mustafa, I would like to discuss an AI/ML engineering project.';
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
-export function getGmailComposeUrl(payload: {
-  name?: string;
-  email?: string;
-  projectType?: string;
-  message?: string;
-}): string {
-  const to = PERSONAL_INFO.email;
+export function getGmailComposeUrl(
+  payload: {
+    name?: string;
+    email?: string;
+    projectType?: string;
+    message?: string;
+  },
+  targetEmail?: string
+): string {
+  const to = (targetEmail || PERSONAL_INFO.email).trim();
   const clientName = payload.name?.trim() || 'Prospective Client';
   const service = payload.projectType?.trim() || 'AI / ML System Engagement';
   const clientEmail = payload.email?.trim() || 'Not specified';
@@ -145,26 +139,4 @@ export function getGmailComposeUrl(payload: {
     `${clientName}`;
 
   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
-export function getMailtoUrl(payload: {
-  name?: string;
-  email?: string;
-  projectType?: string;
-  message?: string;
-}): string {
-  const clientName = payload.name?.trim() || 'Prospective Client';
-  const service = payload.projectType?.trim() || 'AI / ML System Engagement';
-  const clientEmail = payload.email?.trim() || 'Not specified';
-  const message =
-    payload.message?.trim() ||
-    'I would like to discuss system architecture, dataset feasibility, and deployment timeline.';
-  const subject = `[Project Inquiry: ${service}] from ${clientName}`;
-  const body =
-    `Client / Organization: ${clientName}\n` +
-    `Contact Work Email: ${clientEmail}\n` +
-    `Engagement / Service: ${service}\n\n` +
-    `Project Scope & Requirements:\n${message}`;
-
-  return `mailto:${encodeURIComponent(PERSONAL_INFO.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

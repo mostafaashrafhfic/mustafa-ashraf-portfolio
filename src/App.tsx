@@ -1,61 +1,76 @@
-import React, { Suspense, useEffect, useRef, useState } from 'react';
+// Root portfolio application mounting either the dedicated local /studio cockpit or the 6 crisp unified EN/AR sections.
 
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { PortfolioConfigProvider, usePortfolioConfig } from './context/PortfolioConfigContext';
+import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Footer } from './components/Footer';
-import { CredentialsBlock } from './components/CredentialsBlock';
 import { DeferredSection } from './components/DeferredSection';
-import { ExpandableMobileSection } from './components/ExpandableMobileSection';
-import { MobileExperience } from './components/MobileExperience';
-import type { MobileSectionId } from './components/MobileExperience';
 
-const DesktopNavbar = React.lazy(() => import('./components/Navbar'));
 const AiAuditModal = React.lazy(() =>
   import('./components/AiAuditModal').then((module) => ({ default: module.AiAuditModal }))
 );
 const BriefGeneratorModal = React.lazy(() =>
-  import('./components/BriefGeneratorModal').then((module) => ({ default: module.BriefGeneratorModal }))
+  import('./components/BriefGeneratorModal').then((module) => ({
+    default: module.BriefGeneratorModal,
+  }))
+);
+const CommandPalette = React.lazy(() =>
+  import('./components/CommandPalette').then((module) => ({ default: module.CommandPalette }))
+);
+const PortfolioStudioDashboard = React.lazy(() =>
+  import('./components/PortfolioStudioDashboard').then((module) => ({
+    default: module.PortfolioStudioDashboard,
+  }))
 );
 
-const loadProblems = () =>
-  import('./components/ProblemsSolved').then((module) => ({ default: module.ProblemsSolved }));
 const loadProjects = () => import('./components/Projects');
-const loadAgentic = () => import('./components/AgenticTrack');
-const loadServices = () => import('./components/Services');
-const loadProcess = () =>
-  import('./components/ProcessTimeline').then((module) => ({ default: module.ProcessTimeline }));
-const loadProof = () =>
-  import('./components/MetricsBanner').then((module) => ({ default: module.MetricsBanner }));
-const loadSkills = () => import('./components/SkillsMatrix').then((module) => ({ default: module.SkillsMatrix }));
-const loadTechRadar = () => import('./components/TechRadar').then((module) => ({ default: module.TechRadar }));
-  import('./components/SkillsMatrix').then((module) => ({ default: module.SkillsMatrix }));
-const loadAbout = () => import('./components/About').then((module) => ({ default: module.About }));
-const loadContact = () => import('./components/Contact').then((module) => ({ default: module.Contact }));
-
-const MOBILE_BREAKPOINT = '(max-width: 767px)';
+const loadArchitecture = () =>
+  import('./components/ArchitectureInspector').then((module) => ({
+    default: module.ArchitectureInspector,
+  }));
+const loadCapabilities = () =>
+  import('./components/CapabilitiesSection').then((module) => ({
+    default: module.CapabilitiesSection,
+  }));
+const loadEngagements = () =>
+  import('./components/EngagementsSection').then((module) => ({
+    default: module.EngagementsSection,
+  }));
+const loadContact = () =>
+  import('./components/Contact').then((module) => ({ default: module.Contact }));
 
 export const AppContent: React.FC = () => {
-  const { language, t } = useLanguage();
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia(MOBILE_BREAKPOINT).matches
-  );
+  const { language } = useLanguage();
+  const { config, isStudioOpen, isStudioRoute } = usePortfolioConfig();
+  const studioActive = Boolean(isStudioOpen || isStudioRoute);
+
   const [isAiAuditOpen, setIsAiAuditOpen] = useState(false);
   const [isBriefOpen, setIsBriefOpen] = useState(false);
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [contactInitialMessage, setContactInitialMessage] = useState('');
   const [selectedService, setSelectedService] = useState('Build Custom AI / Clinical RAG System');
-  const [mobileSectionRequest, setMobileSectionRequest] = useState<MobileSectionId | null>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
 
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette (active on public portfolio view)
   useEffect(() => {
-    const mediaQuery = window.matchMedia(MOBILE_BREAKPOINT);
-    const updateDeviceMode = () => setIsMobile(mediaQuery.matches);
-    updateDeviceMode();
-    mediaQuery.addEventListener?.('change', updateDeviceMode);
-    return () => mediaQuery.removeEventListener?.('change', updateDeviceMode);
-  }, []);
+    if (studioActive) return;
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [studioActive]);
 
+  // Reading progress indicator
   useEffect(() => {
+    if (studioActive) return;
+
     let totalScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
     const refreshTotalScroll = () => {
@@ -63,9 +78,8 @@ export const AppContent: React.FC = () => {
     };
 
     const updateProgress = () => {
-      const clamped = totalScroll > 0
-        ? Math.min(100, Math.max(0, (window.scrollY / totalScroll) * 100))
-        : 0;
+      const clamped =
+        totalScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / totalScroll) * 100)) : 0;
       if (progressRef.current) {
         progressRef.current.style.transform = `scaleX(${clamped / 100})`;
         progressRef.current.setAttribute('aria-valuenow', String(Math.round(clamped)));
@@ -93,18 +107,25 @@ export const AppContent: React.FC = () => {
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
     };
-  }, []);
+  }, [studioActive]);
 
+  // Subtle ambient cursor spotlight on desktop pointers only
   useEffect(() => {
-    if (isMobile) return;
+    if (studioActive) return;
+    const isDesktop =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 768px) and (hover: hover)').matches;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || !config.settings.enableAmbientMotion || prefersReduced) return;
 
     let frame = 0;
     const handleMouseMove = (event: MouseEvent) => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         if (spotlightRef.current) {
-          spotlightRef.current.style.background =
-            `radial-gradient(650px circle at ${event.clientX}px ${event.clientY}px, rgba(6, 182, 212, 0.05), transparent 80%)`;
+          spotlightRef.current.style.background = `radial-gradient(620px circle at ${event.clientX}px ${event.clientY}px, rgba(6, 182, 212, 0.045), transparent 80%)`;
         }
         frame = 0;
       });
@@ -115,22 +136,51 @@ export const AppContent: React.FC = () => {
       window.removeEventListener('mousemove', handleMouseMove);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [isMobile]);
+  }, [studioActive, config.settings.enableAmbientMotion]);
 
-  const handleSelectService = (service: string) => {
+  // Dedicated full-screen /studio workspace without mounting heavy deferred public sections underneath
+  if (studioActive) {
+    return (
+      <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-cyan-500/25 selection:text-cyan-200">
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-zinc-950 flex items-center justify-center font-mono text-xs text-cyan-400">
+              {language === 'ar' ? 'جاري فتح استوديو البورتفوليو...' : 'Loading Portfolio Studio...'}
+            </div>
+          }
+        >
+          <PortfolioStudioDashboard />
+        </Suspense>
+      </div>
+    );
+  }
+
+  const handleSelectService = (service: string, initialMessage?: string) => {
     setSelectedService(service);
-    if (isMobile) {
-      setMobileSectionRequest('contact');
-      return;
+    if (initialMessage) {
+      setContactInitialMessage(initialMessage);
     }
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      const y = contactEl.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
   };
 
   return (
-    <div className="relative min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="relative min-h-screen bg-zinc-950 text-zinc-100 flex flex-col selection:bg-cyan-500/25 selection:text-cyan-200">
+      {/* Accessible Skip-to-Content Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[120] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-cyan-400 focus:text-zinc-950 focus:font-semibold focus:text-xs"
+      >
+        {language === 'ar' ? 'تخطي إلى المحتوى الرئيسي' : 'Skip to main content'}
+      </a>
+
+      {/* Reading Progress Bar */}
       <div
         ref={progressRef}
-        className="fixed top-0 left-0 right-0 h-[2.5px] origin-left scale-x-0 bg-gradient-to-r from-cyan-500 via-cyan-400 to-emerald-400 z-[60] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[2px] origin-left rtl:origin-right scale-x-0 bg-cyan-400 z-[60] pointer-events-none"
         role="progressbar"
         aria-valuenow={0}
         aria-valuemin={0}
@@ -144,160 +194,73 @@ export const AppContent: React.FC = () => {
         aria-hidden="true"
       />
 
-      {!isMobile && (
-        <Suspense fallback={null}>
-          <DesktopNavbar onOpenAiAudit={() => setIsAiAuditOpen(true)} />
-        </Suspense>
-      )}
+      {/* Top Navigation */}
+      <Navbar
+        onOpenAiAudit={() => setIsAiAuditOpen(true)}
+        onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+      />
 
-      <main className="flex-1 w-full">
-        {/* 1. Hero */}
-        <Hero
-          onMobileOpenSection={(section) => {
-            const el = document.getElementById(section);
-            if (el) {
-              const y = el.getBoundingClientRect().top + window.scrollY - 80;
-              window.scrollTo({ top: y, behavior: 'smooth' });
-            }
-          }}
-        />
+      {/* Unified Desktop & Mobile 6-Section Engineering Flow */}
+      <main id="main-content" className="flex-1 w-full">
+        {/* Section 1: Lens-Adaptive Hero */}
+        <Hero onOpenAiAudit={() => setIsAiAuditOpen(true)} />
 
-        {/* 2. Mobile Command Center (Compact Overview Navigation) */}
-        <div id="mobile-modules" className="md:hidden">
-          {isMobile && (
-            <MobileExperience
-              requestedSection={mobileSectionRequest}
-              onRequestHandled={() => setMobileSectionRequest(null)}
-              onOpenAiAudit={() => setIsAiAuditOpen(true)}
-              onOpenBrief={() => setIsBriefOpen(true)}
-              selectedService={selectedService}
-              contactInitialMessage={contactInitialMessage}
-              onSelectService={handleSelectService}
-            />
-          )}
+        {/* Section 2: Rule-of-3 Spotlight Trio + Full Arsenal Drawer */}
+        <div id="work" className="w-full">
+          <DeferredSection
+            id="work"
+            aliases={['projects', 'arsenal']}
+            load={loadProjects}
+            minHeight={880}
+          />
         </div>
 
-        {/* 3. Selected Projects / Production Work */}
-        <div id="projects-section-wrapper" className="w-full">
-          <div className="md:hidden w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-2">
-            <h2 className="text-xl font-bold text-zinc-100">{language === 'ar' ? 'المشاريع الهندسية' : 'Featured Projects'}</h2>
-            <p className="text-sm text-zinc-400 mt-1">{language === 'ar' ? 'أنظمة الذكاء الاصطناعي التي بنيتها، المشاكل التي تحلها، وكيف تعمل.' : 'AI systems I\'ve built, the problems they solve, and how they work.'}</p>
-          </div>
-          <DeferredSection id="projects" load={loadProjects} minHeight={980} />
+        {/* Section 3: Unified 3-Tab Architecture & Telemetry Inspector */}
+        <div id="architecture" className="w-full">
+          <DeferredSection
+            id="architecture"
+            aliases={['agentic']}
+            load={loadArchitecture}
+            minHeight={720}
+          />
         </div>
 
-        {/* 4. Skills & Technical Capabilities */}
-        <div id="skills-section-wrapper" className="w-full">
-          <DeferredSection id="radar" load={loadSkills} minHeight={850} />
-          <div className="md:hidden w-full">
-            <ExpandableMobileSection 
-              id="credentials-mobile" 
-              targetId="credentials" 
-              title={language === 'ar' ? 'الشهادات والتدريب التقني' : 'Certifications & Training'} 
-              description={language === 'ar' ? 'استكشف شهاداتي وتدريبي التقني المعتمد.' : 'Explore verified certificates and technical training credentials.'}
-            >
-              <div className="px-4 sm:px-6 w-full max-w-7xl mx-auto mb-8"><CredentialsBlock /></div>
-            </ExpandableMobileSection>
-          </div>
+        {/* Section 4: Production Failure Modes & Verifiable Stack */}
+        <div id="capabilities" className="w-full">
+          <DeferredSection
+            id="capabilities"
+            aliases={['problems', 'skills', 'radar']}
+            load={loadCapabilities}
+            minHeight={780}
+          />
         </div>
 
-        {/* 5. Verified Evidence / Metrics Banner */}
-        <DeferredSection id="proof" load={loadProof} minHeight={320} />
-
-        {/* 6. How I Work & Engineering Methodologies */}
-        <div id="how-i-work-section-wrapper" className="w-full">
-          <div className="md:hidden w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-2">
-            <h2 className="text-xl font-bold text-zinc-100">{language === 'ar' ? 'منهجية العمل والخدمات' : 'How I Work & Services'}</h2>
-            <p className="text-sm text-zinc-400 mt-1">{language === 'ar' ? 'تعرف على خدماتي، العملية الهندسية، ونهجي في حل مشاكل الإنتاج.' : 'See my services, engineering process, and approach to solving production problems.'}</p>
-          </div>
-
-          <ExpandableMobileSection 
-            id="services-mobile" 
-            targetId="services" 
-            title={language === 'ar' ? 'الخدمات الهندسية' : 'Engineering Services'} 
-            description={language === 'ar' ? 'شاهد ما يمكنني بناؤه أو تدقيقه لمشروعك.' : 'See what I can build or audit for your project.'}
-          >
-            <DeferredSection
-              id="services"
-              load={loadServices}
-              minHeight={950}
-              componentProps={{ onSelectService: handleSelectService }}
-            />
-          </ExpandableMobileSection>
-
-          <ExpandableMobileSection 
-            id="process-mobile" 
-            targetId="process" 
-            title={language === 'ar' ? 'العملية ومراحل التسليم' : 'Engineering Process'} 
-            description={language === 'ar' ? 'اكتشف كيف أنقل النظام من مرحلة المراجعة إلى النشر.' : 'Follow how I take a system from review to deployment.'}
-          >
-            <DeferredSection id="process" load={loadProcess} minHeight={720} />
-          </ExpandableMobileSection>
-
-          <ExpandableMobileSection 
-            id="agentic-mobile" 
-            targetId="agentic" 
-            title={language === 'ar' ? 'سير عمل الوكيل (LangGraph)' : 'Live Agent Workflow'} 
-            description={language === 'ar' ? 'استكشف كيف ينفذ الوكيل المهام ويدير حالتها وحواجز الأمان.' : 'Explore how the agent executes tasks and manages state.'}
-          >
-            <DeferredSection id="agentic" load={loadAgentic} minHeight={850} />
-          </ExpandableMobileSection>
-
-          <ExpandableMobileSection 
-            id="problems-mobile" 
-            targetId="problems" 
-            title={language === 'ar' ? 'حلول مشاكل الإنتاج' : 'Production Problems Solved'} 
-            description={language === 'ar' ? 'اطلع على كيفية تشخيص وإصلاح المشاكل الهندسية في بيئات التشغيل.' : 'See how engineering issues are diagnosed and fixed in production.'}
-          >
-            <DeferredSection id="problems" load={loadProblems} minHeight={620} />
-          </ExpandableMobileSection>
-
-          <div className="md:hidden w-full">
-            <ExpandableMobileSection 
-              id="techradar-mobile" 
-              targetId="techradar" 
-              title={language === 'ar' ? 'رادار التقنيات' : 'Tech Radar'} 
-              description={language === 'ar' ? 'استكشف الأدوات وأطر العمل وراء مشاريعي.' : 'Explore the tools and frameworks behind my work.'}
-            >
-              <DeferredSection id="techradar" load={loadTechRadar} minHeight={480} />
-            </ExpandableMobileSection>
-          </div>
+        {/* Section 5: Engagements, 30-Day Delivery Sprint & Verified Credentials */}
+        <div id="engagements" className="w-full">
+          <DeferredSection
+            id="engagements"
+            aliases={['services', 'process', 'about', 'credentials']}
+            load={loadEngagements}
+            minHeight={880}
+            componentProps={{
+              onSelectService: handleSelectService,
+              onOpenAiAudit: () => setIsAiAuditOpen(true),
+            }}
+          />
         </div>
 
-        {/* 7. About The Engineer */}
-        <div id="about-section-wrapper" className="w-full">
-          <ExpandableMobileSection 
-            id="about-mobile" 
-            targetId="about"
-            title={language === 'ar' ? 'نبذة عن المهندس' : 'About the Engineer'} 
-            description={language === 'ar' ? 'تعرف على خلفيتي المهنية والأكاديمية وكيف أقارب الهندسة.' : 'Learn about my background, methodology, and engineering ethos.'}
-            actionText={language === 'ar' ? 'اقرأ القصة كاملة' : 'Read the Full Story'}
-          >
-            <DeferredSection id="about" load={loadAbout} minHeight={950} />
-          </ExpandableMobileSection>
-        </div>
-
-        {/* 8. Contact / Start a Project */}
-        <div id="contact-section-wrapper" className="w-full">
-          <ExpandableMobileSection 
-            id="contact-mobile" 
-            targetId="contact"
-            title={language === 'ar' ? 'تواصل معي وبدء مشروع' : 'Start a Project / Contact'} 
-            description={language === 'ar' ? 'أخبرني عن مشروعك أو المشكلة التي تحتاج إلى حلها.' : 'Tell me about your project or the problem you need to solve.'}
-            actionText={language === 'ar' ? 'أخبرني عن مشروعك' : 'Tell Me About Your Project'}
-            initiallyExpanded={true}
-          >
-            <DeferredSection
-              id="contact"
-              load={loadContact}
-              minHeight={880}
-              componentProps={{
-                onOpenBriefGenerator: () => setIsBriefOpen(true),
-                externalMessage: contactInitialMessage,
-                selectedService,
-              }}
-            />
-          </ExpandableMobileSection>
+        {/* Section 6: Frictionless Direct Contact & 30-Day Production Warranty */}
+        <div id="contact" className="w-full">
+          <DeferredSection
+            id="contact"
+            load={loadContact}
+            minHeight={820}
+            componentProps={{
+              onOpenBriefGenerator: () => setIsBriefOpen(true),
+              externalMessage: contactInitialMessage,
+              selectedService,
+            }}
+          />
         </div>
       </main>
 
@@ -310,7 +273,7 @@ export const AppContent: React.FC = () => {
             onClose={() => setIsAiAuditOpen(false)}
             onApplyAuditToContact={(auditSummary) => {
               setContactInitialMessage(auditSummary);
-              if (isMobile) setMobileSectionRequest('contact');
+              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             }}
           />
         </Suspense>
@@ -323,8 +286,19 @@ export const AppContent: React.FC = () => {
             onClose={() => setIsBriefOpen(false)}
             onApplyBriefToContact={(briefText) => {
               setContactInitialMessage(briefText);
-              if (isMobile) setMobileSectionRequest('contact');
+              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
             }}
+          />
+        </Suspense>
+      )}
+
+      {isCommandPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen
+            onClose={() => setIsCommandPaletteOpen(false)}
+            onOpenAiAudit={() => setIsAiAuditOpen(true)}
+            onOpenBrief={() => setIsBriefOpen(true)}
           />
         </Suspense>
       )}
@@ -334,7 +308,9 @@ export const AppContent: React.FC = () => {
 
 export const App: React.FC = () => (
   <LanguageProvider>
-    <AppContent />
+    <PortfolioConfigProvider>
+      <AppContent />
+    </PortfolioConfigProvider>
   </LanguageProvider>
 );
 

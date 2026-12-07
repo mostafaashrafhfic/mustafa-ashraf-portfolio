@@ -1,0 +1,141 @@
+{
+  "id": "sawt-studio",
+  "slug": "sawt-studio",
+  "priority": 11,
+  "lenses": ["ai", "ml", "media"],
+  "title": "SawtStudio: Visual DAG Audio & 26-Engine ASR Cluster Studio",
+  "category": "Distributed Speech AI & Visual DAGs",
+  "track": "ai",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Zero-laptop-ML visual DAG transcription studio built with React 19, @xyflow/react, and Wavesurfer v8, routing 17 node types and 26+ ASR engines across Colab/Kaggle GPU clusters.",
+  "role": "Principal Audio Systems & Frontend Architect",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/sawt-studio/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/sawt-studio/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/sawt-studio/01-main.webp",
+      "/assets/03_projects/sawt-studio/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "React 19 & @xyflow/react 13", "category": "17-Node Visual DAG Canvas" },
+    { "name": "Wavesurfer.js v8", "category": "Waveform & Speaker Workbench" },
+    { "name": "Python FastAPI & Pydantic v2", "category": "DAG Coordinator & Contracts" },
+    { "name": "26+ ASR & 29 Acoustic Models", "category": "100+ Langs & Pan-Arab Speech" },
+    { "name": "Colab / Kaggle GPU Scheduler", "category": "5 Cluster Dispatch Modes" }
+  ],
+  "metrics": [
+    {
+      "label": "Visual DAG Architecture",
+      "value": "17 Node Types",
+      "context": "Denoise, VAD, diarization, ASR, 1,130-lang forced alignment, and exporters"
+    },
+    {
+      "label": "Universal Speech Matrix",
+      "value": "26+ ASR Models",
+      "context": "Parakeet, Whisper-v3, Qwen3-ASR, OmniASR (1,600+ langs), Jais & Quranic"
+    },
+    {
+      "label": "Local GPU/CPU Load",
+      "value": "0% Laptop ML",
+      "context": "5-mode multi-account Colab/Kaggle GPU cluster + 23 passing PyTests"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Transcribing noisy multi-speaker Arabic dialect and multilingual recordings accurately requires chaining vocal isolation, VAD, speaker diarization, specialized ASR models, and millisecond word aligners; running that pipeline locally overwhelms laptop VRAM and traps editors inside single-model CLI scripts.",
+    "solution": "Architected an n8n-style visual DAG audio studio running with zero local ML compute on the operator's laptop. Users wire 17 modular node types on a React 19 + `@xyflow/react` canvas, toggle 1-click Speed-vs-Precision execution profiles, dispatch heavy acoustic layers across a 1-to-10+ Google Colab and Kaggle GPU tunnel cluster using 5 scheduling strategies, and edit word-aligned transcripts inside a Wavesurfer v8 workbench with non-destructive Track-Changes revisions and BiDi-safe Karaoke ASS/SRT export.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "17-Node Visual DAG & 1-Click Precision Profiles",
+        "description": "Wires ingest, 6 remote acoustic layers (`L1` MossFormer2/RoFormer denoise through `L5` 1,130-language forced alignment), 6 AI critics, and 3 exporters."
+      },
+      {
+        "step": 2,
+        "title": "5-Mode Multi-Account Colab & Kaggle GPU Cluster",
+        "description": "Schedules remote GPU tunnels via `auto_load_balance`, `sharded_parallel`, `layer_pipeline`, `sequential_failover`, or `ensemble_multi_run`."
+      },
+      {
+        "step": 3,
+        "title": "Pan-Arab & 100+ Language Specialized Routing",
+        "description": "Routes MSA, Gulf/Saudi (`Jais-ASR`), Egyptian code-switching, Quranic (`Tarteel`), European (`Parakeet`), and Asian (`Qwen3-ASR`) audio."
+      },
+      {
+        "step": 4,
+        "title": "Wavesurfer v8 Track-Changes & BiDi Subtitle Export",
+        "description": "Supports hamza-normalized Arabic word search, non-destructive `EditOps` undo/redo revisions, and BiDi-tuned SRT/ASS/Webhook delivery."
+      }
+    ],
+    "challengesAndLearnings": "LLM text polishers routinely corrupt millisecond word timestamps when rewriting dialectal transcripts; designing timestamp-locked `EditOps` revisions in Pydantic v2 (`materialize_view`) preserved exact word boundaries while giving human editors one-click accept/reject diffing.",
+    "mySpecificContributions": [
+      "Designed the Pydantic v2 shared contract package (`17` DAG node schemas, `SawtTimelineDocument`, and non-destructive `EditOps` materializer).",
+      "Built the React 19 + `@xyflow/react` visual pipeline editor, Universal Model Browser filter chips, and Wavesurfer v8 Arabic-normalized search workbench.",
+      "Implemented the FastAPI DAG coordinator, 5-mode Colab/Kaggle GPU cluster scheduler, `sawt.py` unified CLI, and 23 automated PyTests."
+    ]
+  },
+  "ar": {
+    "title": "SawtStudio: استوديو المخططات العقدية لتحليل وتفريغ الصوت عبر عناقيد GPU",
+    "category": "أنظمة الصوت الموزعة والمخططات الرسومية DAG",
+    "status": "جاهز للإنتاج",
+    "tagline": "استوديو بصري بنظام العقد المترابطة مبني بـ React 19 و@xyflow/react وWavesurfer v8 يدير 17 نوع عقدة و26+ محرك ASR عبر عناقيد Colab وKaggle بصفر حمل على اللابتوب.",
+    "role": "المعماري الرئيسي لأنظمة الصوت والواجهة التفاعلية",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "معمارية مخطط العقد",
+        "value": "17 نوع عقدة",
+        "context": "عزل الضوضاء، فصل المتحدثين، التفريغ، المحاذاة الزمنية، والتصدير"
+      },
+      {
+        "label": "مصفوفة محركات التفريغ",
+        "value": "26+ محرك ASR",
+        "context": "دعم 100+ لغة وكل اللهجات العربية والقرآن الكريم وخلط اللغات"
+      },
+      {
+        "label": "استهلاك موارد اللابتوب",
+        "value": "0% Laptop ML",
+        "context": "جدولة عنقودية بـ 5 أوضاع عبر Colab وKaggle مع 23 اختبار PyTest ناجح"
+      }
+    ],
+    "caseStudy": {
+      "problem": "يتطلب تفريغ التسجيلات متعددة المتحدثين باللهجات العربية واللغات المختلطة دمج نماذج عزل الضوضاء وتقطيع الكلام وفصل المتحدثين والمحاذاة الزمنية الدقيقة، وهو ما يستنزف ذاكرة البطاقة الرسومية على اللابتوب ويقيد المحررين بسكريبتات نصية جامدة.",
+      "solution": "صممت استوديو صوتيا بصريا على غرار n8n يعمل دون تحميل أي نموذج ذكاء اصطناعي على جهاز المستخدم. يربط المستخدم 17 نوعا من العقد البرمجية على لوحة React 19 و`@xyflow/react`، ويبدل بضغطة واحدة بين أوضاع السرعة القصوى والدقة الفائقة، ليوزع الخادم المهام الثقيلة عبر عنقود أنفاق Google Colab وKaggle بخمس استراتيجيات جدولة، مع محرر موجة صوتية بـ Wavesurfer v8 يدعم تتبع التعديلات دون إتلاف التوقيت وتصدير ملفات SRT وASS الكاريوكي المضبوطة للغة العربية.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "مخطط العقد البصري (17 عقدة) وأوضاع الأولوية",
+          "description": "توصيل عقد الإدخال و6 طبقات صوتية سحابية (من عزل الصوت MossFormer2 حتى المحاذاة الزمنية لـ 1,130 لغة) مع 6 عقد مراجعة ذكية."
+        },
+        {
+          "step": 2,
+          "title": "جدولة عناقيد GPU السحابية بخمس استراتيجيات",
+          "description": "ربط أكثر من 10 أنفاق Colab وKaggle وتشغيلها بتوزيع الحمل التلقائي أو التوازي المجزأ أو التمرير الطبقي أو التحويل عند الفشل."
+        },
+        {
+          "step": 3,
+          "title": "توجيه متخصص للهجات العربية و100+ لغة",
+          "description": "اختيار المحرك الأنسب للفصحى والخليجية (Jais-ASR) والمصرية المختلطة بالإنجليزية والقرآن الكريم (Tarteel) واللغات الأوروبية والآسيوية."
+        },
+        {
+          "step": 4,
+          "title": "محرر Wavesurfer v8 وتتبع التعديلات الآمن زمنيا",
+          "description": "بحث لحظي بتطبيع الهمزات والتشكيل مع نظام مراجعات `EditOps` غير مدمر للتوقيت وتصدير ترجمات SRT وASS متوافقة مع Premiere وCapCut."
+        }
+      ],
+      "challengesAndLearnings": "تمرير النص المفرغ على نماذج اللغة لتصحيح الإملاء كان يفسد الطوابع الزمنية الدقيقة للكلمات؛ لذا صممت عمليات تعديل غير مدمرة `EditOps` بعقود Pydantic v2 تفصل طبقة التصحيح النصي عن الإطار الزمني الأصلي مع إمكانية قبول أو رفض كل تعديل.",
+      "mySpecificContributions": [
+        "تصميم حزمة العقود المشتركة بـ Pydantic v2 لـ 17 عقدة ومستند الخط الزمني ومحرك المراجعات غير المدمرة.",
+        "بناء واجهة المخطط العقدي بـ React 19 و`@xyflow/react` ومتصفح النماذج العالمي ومحرر الموجة الصوتية Wavesurfer v8.",
+        "تطوير منسق FastAPI وجدولة عناقيد Colab وKaggle وأداة السطر الموحدة `sawt.py` مع 23 اختبار PyTest."
+      ]
+    }
+  }
+}

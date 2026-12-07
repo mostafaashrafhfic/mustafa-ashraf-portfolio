@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useIntersectionReveal(options = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }) {
+/**
+ * Mobile & iOS Safari safe reveal hook:
+ * Uses threshold 0.01 (never 0.15, which fails mathematically on tall mobile sections
+ * when 15% of section height exceeds the visible iPhone Safari viewport height!).
+ */
+export function useIntersectionReveal(options = { threshold: 0.01, rootMargin: '100px 0px 0px 0px' }) {
   const ref = useRef<HTMLDivElement>(null);
   const [isRevealed, setIsRevealed] = useState(false);
 
@@ -8,24 +13,33 @@ export function useIntersectionReveal(options = { threshold: 0.15, rootMargin: '
     const current = ref.current;
     if (!current) return;
 
-    // Check prefers-reduced-motion to avoid unnecessary observer on strictly reduced devices
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches) {
+    if (mediaQuery.matches || typeof IntersectionObserver === 'undefined') {
       setIsRevealed(true);
       return;
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsRevealed(true);
-        observer.unobserve(current);
-      }
-    }, options);
+    // Immediate reveal if already near or inside viewport (e.g. expanded mobile accordion)
+    const rect = current.getBoundingClientRect();
+    if (rect.height > 0 && rect.top < window.innerHeight + 120) {
+      setIsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.intersectionRatio > 0) {
+          setIsRevealed(true);
+          observer.unobserve(current);
+        }
+      },
+      { threshold: options.threshold, rootMargin: options.rootMargin }
+    );
 
     observer.observe(current);
 
     return () => {
-      if (current) observer.unobserve(current);
+      observer.disconnect();
     };
   }, [options.threshold, options.rootMargin]);
 

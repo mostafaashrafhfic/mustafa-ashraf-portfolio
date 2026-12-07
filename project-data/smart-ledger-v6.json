@@ -1,0 +1,141 @@
+{
+  "id": "smart-ledger-v6",
+  "slug": "smart-ledger-v6",
+  "priority": 6,
+  "lenses": ["apps", "automation"],
+  "title": "Smart Installment Ledger v6: Offline-First EXE & APK",
+  "category": "Cross-Platform Financial Systems",
+  "track": "automation",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Offline-first React 19 installment ledger shipped as Windows Electron EXE and Android Capacitor 6 APK with on-device Arabic ID OCR and 153 passing tests.",
+  "role": "Full-Stack & Cross-Platform Architect",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/smart-ledger-v6/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/smart-ledger-v6/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/smart-ledger-v6/01-main.webp",
+      "/assets/03_projects/smart-ledger-v6/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "React 19 & TypeScript 7", "category": "Frontend Core" },
+    { "name": "Capacitor 6 & Electron", "category": "Android APK & Windows EXE" },
+    { "name": "IndexedDB & WebCrypto", "category": "Offline Vault" },
+    { "name": "Tesseract.js v7 (ARA+ENG)", "category": "On-Device ID OCR" },
+    { "name": "Firestore & Google Sheets", "category": "Multi-Shop Sync & Backup" }
+  ],
+  "metrics": [
+    {
+      "label": "Automated Test Gate",
+      "value": "153 Tests",
+      "context": "139 unit/money-fuzz/resilience tests + 14 Firestore emulator checks"
+    },
+    {
+      "label": "Native Targets",
+      "value": "EXE + APK",
+      "context": "Single React 19 codebase shipping to Windows desktop and Android SDK 34"
+    },
+    {
+      "label": "National ID OCR",
+      "value": "100% Offline",
+      "context": "Bundled Arabic/English Tesseract v7 models with zero server dependency"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Retail installment merchants operate across intermittent internet connections on shop PCs and field Android phones. Cloud-only accounting apps stall during outages, floating-point math introduces piaster/cent rounding drift across multi-month schedules, and uploading customer National ID images to third-party OCR APIs exposes sensitive PII.",
+    "solution": "Built Build r14 of an offline-first financial ledger running identically as a Windows Electron executable and a Capacitor 6 Android APK. All installment schedules, payments, and append-only audit events commit locally to IndexedDB with device-generated WebCrypto keys; bundled Arabic and English Tesseract.js v7 models scan National ID cards completely offline; and tenant-isolated Firestore security rules synchronize multi-device state whenever connectivity returns.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "On-Device Bilingual National ID OCR",
+        "description": "Scans Arabic and English ID fields locally using bundled Tesseract v7 (`ara` + `eng`) models tested against synthetic ID fixtures."
+      },
+      {
+        "step": 2,
+        "title": "Exact Integer Money Engine & IndexedDB Vault",
+        "description": "Computes installment splits, late statuses, and balances locally with property-based fuzz testing (`money-fuzz.test.ts`) to prevent rounding drift."
+      },
+      {
+        "step": 3,
+        "title": "Tenant-Isolated Firestore Sync & Audit Trail",
+        "description": "Reconciles offline mutations through strict Firestore rules that enforce per-shop isolation, immutable audit logs, and admin-only profit visibility."
+      },
+      {
+        "step": 4,
+        "title": "Dual Windows Electron & Android APK Packaging",
+        "description": "Packages one Vite 8 + React 19 build into a portable Windows x64 Electron app and a signed Android SDK 34 APK with Google Sheets backup."
+      }
+    ],
+    "challengesAndLearnings": "Concurrent offline edits from a shop cashier PC and a field collector phone can race during reconnection; modeling ledger mutations as an append-only journal backed by 14 Firestore emulator security tests prevented silent balance overwrites.",
+    "mySpecificContributions": [
+      "Engineered the offline-first ledger core, conflict-resilient v6 sync engine, and Google Sheets snapshot exporter.",
+      "Integrated offline Arabic/English National ID OCR and synthetic ID fixture generator (`generateSyntheticIds.ts`) for zero-PII testing.",
+      "Wrote 139 unit, money-fuzz, and resilience tests plus 14 Firebase Emulator security-rule tests."
+    ]
+  },
+  "ar": {
+    "title": "دفتر التقسيط الذكي v6: نظام محاسبي أوفلاين لويندوز وأندرويد (EXE & APK)",
+    "category": "الأنظمة المالية والتطبيقات العابرة للمنصات",
+    "status": "جاهز للإنتاج",
+    "tagline": "نظام إدارة تقسيط يعمل دون إنترنت مبني بـ React 19 ويعمل كملف EXE لويندوز وAPK لأندرويد مع قراءة بطاقات الرقم القومي محليا واجتياز 153 اختبارا.",
+    "role": "معماري تطبيقات متكاملة وعابرة للمنصات",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "منظومة الاختبارات",
+        "value": "153 اختبارا",
+        "context": "139 اختبار وحدة وفحص عشوائي للأموال و14 اختبار قواعد Firestore"
+      },
+      {
+        "label": "منصات التشغيل",
+        "value": "EXE + APK",
+        "context": "كود موحد بـ React 19 يعمل على سطح مكتب ويندوز وهواتف أندرويد SDK 34"
+      },
+      {
+        "label": "قراءة البطاقات OCR",
+        "value": "100% أوفلاين",
+        "context": "نماذج Tesseract v7 عربية وإنجليزية مدمجة داخل التطبيق دون خادم خارجي"
+      }
+    ],
+    "caseStudy": {
+      "problem": "تعمل متاجر التقسيط والتحصيل الميداني في بيئات ينقطع فيها الإنترنت باستمرار بين كمبيوتر المحل وهواتف المحصلين. الأنظمة السحابية تتوقف تماما عند انقطاع الشبكة، وحسابات الكسور العشرية العادية تسبب فروقا مالية تراكمية في الأقساط، كما أن رفع صور بطاقات العملاء لخدمات سحابية يكشف بياناتهم الشخصية.",
+      "solution": "طورت الإصدار r14 من دفتر التقسيط الذكي بنهج المحلي أولا ليعمل بنفس الكفاءة كنسخة ويندوز Electron وكتطبيق أندرويد أصلي عبر Capacitor 6. تحفظ العقود والمدفوعات في IndexedDB بمفاتيح تشفير WebCrypto مولدة على الجهاز نفسه، وتقرأ بطاقات الرقم القومي محليا دون إنترنت عبر نماذج Tesseract.js v7 المدمجة، ثم تتزامن التعديلات عبر قواعد Firestore معزولة لكل متجر مع نسخ احتياطي مباشر إلى Google Sheets.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "قراءة بطاقات الهوية محليا دون إنترنت",
+          "description": "استخراج البيانات العربية والإنجليزية من صورة البطاقة على الجهاز مباشرة عبر Tesseract v7 مع اختبارات على بطاقات اصطناعية فقط."
+        },
+        {
+          "step": 2,
+          "title": "محرك الحسابات المالية الدقيق وخزنة IndexedDB",
+          "description": "جدولة الأقساط والمدفوعات محليا مع اختبارات فحص عشوائي مكثف للأرقام المالية لمنع أي خطأ تقريب."
+        },
+        {
+          "step": 3,
+          "title": "مزامنة Firestore المعزولة وسجل التدقيق غير القابل للتعديل",
+          "description": "تطبيق قواعد أمان صارمة تعزل كل محل تجاريا وتمنع تعديل سجل العمليات التاريخي وتحصر رؤية صافي الربح في المدير فقط."
+        },
+        {
+          "step": 4,
+          "title": "البناء المزدوج لويندوز EXE وأندرويد APK",
+          "description": "تغليف واجهة Vite 8 وReact 19 في نسخة محمولة لويندوز 64-بت وحزمة APK لأندرويد مع ربط النسخ الاحتياطي بـ Google Sheets."
+        }
+      ],
+      "challengesAndLearnings": "تزامن تحصيل قسط من الهاتف الميداني مع تعديل من كمبيوتر المحل أثناء انقطاع الشبكة قد يسبب تضاربا عند عودة الاتصال؛ لذا صممت سجل عمليات إلحاقي فقط مع التحقق منه عبر 14 اختبارا داخل محاكي Firebase الرسمي.",
+      "mySpecificContributions": [
+        "بناء محرك الحسابات المحلي ونظام المزامنة المقاوم للتعارض الإصدار السادس ومصدر النسخ الاحتياطي إلى Google Sheets.",
+        "دمج محرك OCR العربي والإنجليزي بدون إنترنت وبناء مولد البطاقات الاصطناعية لاختبار الدقة دون أي بيانات حقيقية.",
+        "كتابة 139 اختبار وحدة ومرونة وأموال إضافة إلى 14 اختبار أمان لقواعد Firestore."
+      ]
+    }
+  }
+}

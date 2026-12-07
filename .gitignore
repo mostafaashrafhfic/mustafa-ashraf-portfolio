@@ -41,6 +41,10 @@ __pycache__/
 *.pyd
 .env
 .env.local
+.env.*.local
+.env.development
+.env.production
+.vercel/
 
 # ML Models & Datasets
 *.bin
@@ -52,5 +56,15 @@ __pycache__/
 *.pkl
 *.zip
 chroma_medical_db/
+
+# Local utility scripts & raw unoptimized duplicate screenshots
+*_bot.js
+check_chrome.js
+clean.js
+New Text Document*
+* - Copy.*
+assets/03_projects/**/screenshots/*.png
+public/assets/03_projects/**/screenshots/*.png
+
 
 

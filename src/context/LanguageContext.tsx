@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+// Bilingual EN/AR state provider synced directly with src/utils/urlLens.ts and PortfolioConfigContext.
+
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import {
+  PORTFOLIO_URL_LANG_EVENT,
+  buildLensUrl,
+  extractUrlLangFromLocation,
+} from '../utils/urlLens';
 
 export type Language = 'en' | 'ar';
 
@@ -9,397 +16,168 @@ export interface LanguageContextType {
   t: (section: string, key: string, fallback?: string) => string;
 }
 
+function syncUrlPrefixOnLanguageSwitch(nextLang: Language): void {
+  if (typeof window === 'undefined') return;
+  if (window.location.pathname.startsWith('/studio')) return;
+
+  const currentUrlLang = extractUrlLangFromLocation(window.location.pathname);
+  if (currentUrlLang !== null) {
+    const hash = window.location.hash || '';
+    const nextUrl = buildLensUrl(
+      `${window.location.pathname}${window.location.search}`,
+      nextLang
+    );
+    const fullNext = `${nextUrl}${hash}`;
+    const fullCurrent = `${window.location.pathname}${window.location.search}${hash}`;
+    if (fullNext !== fullCurrent) {
+      window.history.replaceState(null, '', fullNext);
+    }
+  }
+}
+
 export const translations: Record<Language, Record<string, Record<string, string>>> = {
   en: {
     nav: {
-      problems: 'Problems',
-      projects: 'Selected Work',
-      agentic: 'Live DAG',
-      services: 'Services',
-      process: 'Process',
-      proof: 'Proof',
-      radar: 'Tech Radar',
-      about: 'About',
+      work: 'Work',
+      architecture: 'Architecture',
+      capabilities: 'Capabilities',
+      engagements: 'Engagements',
       contact: 'Contact',
       resume: 'Resume',
       certificates: 'Certificates',
-      bookCall: 'Book Call',
-      crtOn: 'CRT ON',
-      crtOff: 'CRT',
+      bookCall: 'Start Project',
       startProject: 'Start a Project / Book Call',
     },
     hero: {
-      statusPrefix: 'SYSTEM:',
-      status: 'PRODUCTION READY',
-      location: 'Cairo / Remote-Ready',
-      availability: 'Available Q4',
+      statusPrefix: 'STATUS:',
+      status: 'PRODUCTION SYSTEMS',
+      location: 'Cairo / Global Remote',
+      availability: 'Open for Select Builds',
       name: 'Mustafa Ashraf',
       title: 'Production AI & ML Systems Engineer',
-      tagline: 'I build AI systems that survive production.',
-      subtitle: 'Clinical RAG with cited answers, agent workflows with guardrails, and ML APIs backed by tests and measurable performance.',
-      proof1Val: '3',
-      proof1Lbl: 'Production Systems',
-      proof2Val: '48/48',
-      proof2Lbl: 'Tests Passing',
-      proof3Val: '<4ms',
-      proof3Lbl: 'Inference',
-      ctaWork: 'VIEW SELECTED WORK',
-      ctaProject: 'START A PROJECT',
-      domain1Tag: '01 // DOMAIN',
-      domain1Title: 'Clinical RAG',
-      domain1Desc: 'NCCN Evidence',
-      domain2Tag: '02 // DOMAIN',
-      domain2Title: 'Agent Workflows',
-      domain2Desc: 'LangGraph Cycles',
-      domain3Tag: '03 // DOMAIN',
-      domain3Title: 'Model Evaluation',
-      domain3Desc: '19-Model Matrix',
-      domain4Tag: '04 // DOMAIN',
-      domain4Title: 'Microservices',
-      domain4Desc: 'FastAPI & Docker',
-    },
-    problems: {
-      tag: '02',
-      code: '// PRODUCTION PROBLEMS & FAILURE MODES',
-      title: 'Where AI Systems Fail in Production',
-      subtitle: 'Notebook prototypes collapse when faced with real-world latency constraints, hallucinations, and unverified outputs. Here is how I solve them.',
-      expandBtn: 'View All 4 Failure Modes (2 More) ↓',
-      collapseBtn: 'Show Fewer Failure Modes ↑',
-      approachLabel: 'Production Engineering Approach:',
+      tagline: 'Production AI Systems Engineered with Strict Performance Bounds.',
+      subtitle:
+        'Citation-grounded Clinical RAG, multi-process LLM and MCP gateways, geospatial intelligence pipelines, and quantized ML microservices backed by automated tests.',
+      ctaWork: 'Inspect Selected Systems',
+      ctaProject: 'Start a Project',
     },
     projects: {
-      tag: '03',
-      code: '// VERIFIABLE PRODUCTION WORK',
-      title: 'Engineered Systems with Verifiable Outcomes',
-      subtitle: 'Three real production-grade systems engineered with rigorous architectures, extensive tests, and measurable outcomes.',
-      interactiveArchitecture: 'Interactive Architecture Flow',
-      hideFlow: 'Hide Architecture Flow',
-      sourceCode: 'Source Code',
-      caseStudy: 'Engineering Case Study',
+      title: 'Selected Production Systems',
+      subtitle:
+        'Three curated production systems matched to your active technical lens, each shipped with verifiable source code, live UI captures, and empirical metrics.',
+      sourceCode: 'Repo',
+      caseStudy: 'Case Study',
+      arsenalTitle: 'Explore Complete Engineering Arsenal',
+      arsenalSub:
+        'Browse all 11 shipped systems across Clinical RAG, MCP Gateways, Geospatial ML, Desktop/Mobile Apps, and Media Automation.',
     },
-    agentic: {
-      tag: '04',
-      code: '// FLAGSHIP LIVE AGENTIC SYSTEM',
-      flagshipBadge: 'FLAGSHIP SHOWCASE // CHEF AI PRO 2.0',
-      title: 'Live Stateful Agent Architecture',
-      subtitle: 'Stateful agent loop coordinating multimodal vision OCR, LangGraph cyclic state routing, verified tool calls, and immediate abort signal controls.',
-      watchRun: 'WATCH SYSTEM RUN',
-      pauseRun: 'PAUSE EXECUTION',
-      repoBtn: 'Chef AI Repo',
-      dagTitle: 'Interactive DAG Execution Graph (Tap Node to Inspect)',
-      ciPassed: '48/48 CI Tests Passed',
-      telemetryTitle: 'Node Telemetry & State Schema',
-      runtimeLogLabel: 'Live Runtime Telemetry:',
-      circuitLabel: 'Circuit Breaker & Fallback:',
-      testHarnessLabel: 'Test Harness:',
-      testCoverage: '100% Async Coverage (48/48 Passing)',
-      feedbackLoop: 'Cyclical Feedback Loop: Guardrail ➔ Synthesizer',
+    architecture: {
+      title: 'Interactive Architecture & Telemetry Inspector',
+      subtitle:
+        'Inspect how requests move through retrieval gates, cyclical state routers, and quantized ONNX runtimes before reaching production users.',
     },
-    services: {
-      tag: '05',
-      code: '// COMMERCIAL ENGINEERING SERVICES',
-      title: 'Engineering Solutions & Delivery',
-      subtitle: 'End-to-end AI engineering for technical leaders — verified code, reliable tests, zero production crashes.',
-      inquireBtn: 'Inquire About An Engagement',
-      inquireSolution: 'Inquire About This Solution',
-      keyDeliverables: 'Key Deliverables:',
-      sprintTag: '// Predictable Sprint Milestones',
-      sprintTitle: 'The 30-Day Value Delivery Sprint',
-      sprintBadge: 'Working MVP Delivered by Day 10',
-      handoffTitle: 'What Clients Receive (Formal Handoff)',
-      handoffDesc: 'Every engagement concludes with formal deliverables designed for complete team ownership and zero vendor lock-in.',
-      manifestoTitle: 'Engineering Standards',
-      manifestoDesc: 'Uncompromising engineering discipline that protects your budget, operational sanity, and customer data.',
-      frameworkTag: '// Engagement Framework',
-      frameworkTitle: 'Commercial Engagement Models',
-      frameworkDesc: 'Flexible structures tailored to where your team currently stands in its AI adoption lifecycle.',
-      discussModel: 'Discuss This Model',
+    capabilities: {
+      title: 'Production Failure Modes & Verifiable Stack',
+      subtitle:
+        'Prototypes fail on hallucinations, latency spikes, runaway loops, and schema drift. Every tool in my stack maps directly to a shipped repository.',
     },
-    process: {
-      tag: '06',
-      code: '// HOW I WORK',
-      title: '5-Phase Production Engineering Process',
-      subtitle: "Rigorous, test-driven methodology ensuring AI systems don't collapse when deployed into real production traffic.",
-      expandPhases: 'View All 5 Engineering Phases (2 More) ↓',
-      collapsePhases: 'Show Fewer Phases ↑',
-    },
-    metrics: {
-      tag: '// Quantitative Proof',
-      title: 'Engineering Benchmarks & Verified Milestones',
-      subtitle: 'Quantitative validation from live systems, automated test suites, and benchmark matrices.',
-      card1Val: '48 / 48',
-      card1Lbl: 'CI Tests Passing',
-      card1Sub: 'LangGraph Async Integration Suites',
-      card2Val: '19',
-      card2Lbl: 'Architectures Evaluated',
-      card2Sub: 'Systematic NLP Benchmark Matrix',
-      card3Val: '<4ms',
-      card3Lbl: 'Inference Latency',
-      card3Sub: 'INT8 Quantized ONNX Runtime on CPU',
-      card4Val: '100%',
-      card4Lbl: 'Citation Grounding',
-      card4Sub: 'Clinical Oncology RAG Verification',
-    },
-    skills: {
-      tag: '07',
-      code: '// TECHNICAL STACK & ARCHITECTURE RADAR',
-      title: 'Production Stack & Technical Capabilities',
-      subtitle: 'Real frameworks and tools battle-tested in deployed systems, free from arbitrary percentage bars.',
-      badge: '● 0% Vanity Bars • 100% Verifiable Code',
-      domainTag: '// Domain Applications',
-      domainTitle: 'Industry-Specific Architecture Mapping',
-      domainSubtitle: 'Translating engineering into vertical business solutions',
-      expandSolutions: 'View All 4 Industry Solutions (2 More) ↓',
-      collapseSolutions: 'Show Fewer Solutions ↑',
-    },
-    about: {
-      tag: '08',
-      code: '// THE ENGINEERING NARRATIVE',
-      title: 'Engineering Mindset: Systems, Data Integrity & Proof of Work',
-      academicFoundation: 'Academic Foundation',
-      professionalLocation: 'Professional Location',
-      locationDesc: 'Cairo, Egypt • Available for On-site & Global Remote Collaborations',
-      trainerTitle: 'AI & ML Technical Trainer',
-      trainerSub: 'DEPI • NTI • CREATIVA',
-      trainerDesc: 'Conducting AI/ML engineering cohorts & hands-on workshops',
-      verifyCertsBtn: 'Official Credentials & Certificates',
-      githubPulse: 'GitHub Commit Pulse:',
-      commitsBadge: '100+ Commits / 90 Days',
-      fellowshipsTitle: 'Technical Fellowships & AI Trainer Roles',
-      verifyBtn: 'Verify Certificates',
-      manifestoP1: 'My focus is the transition from experimental notebooks to reproducible, scalable systems — designing the full lifecycle: high-throughput data extraction, hybrid vector retrieval, and low-latency inference pipelines.',
-      manifestoP2: "In OncoRAG Ultra, I engineered deterministic 4-factor risk scorers to prevent clinical hallucination. In Chef AI Pro 2.0, I built autonomous state machines with LangGraph backed by 48 passing tests. In Women's Clothing Sentiment, I rigorously evaluated 19 model architectures on 23,000+ reviews.",
-      dataFirstTitle: 'DATA-FIRST',
-      dataFirstSub: 'Clean Embeddings & Chunking',
-      empiricalTitle: 'EMPIRICAL',
-      empiricalSub: 'Calibrated Tests & Benchmarks',
-      proofMatrixTag: '// Verifiable Competence',
-      proofMatrixTitle: 'Depth-Over-Breadth Production Proof Matrix',
-      proofMatrixSub: 'Zero keyword stuffing • Verifiable repositories',
+    engagements: {
+      title: 'Engagements, 30-Day Delivery & Verified Credentials',
+      subtitle:
+        'Fixed-scope engineering sprints with working Day-10 MVPs, Dockerized handoff, and verified academic and national trainer fellowships.',
     },
     contact: {
-      tag: '09',
-      code: '// START AN ENGAGEMENT',
-      title: "Let's Build Something Production-Grade.",
-      subtitle: 'Have a clinical RAG challenge, an agent orchestration bottleneck, or need an AI architecture audit? Reach out directly.',
-      scheduleTitle: 'Email to Schedule 20-Min Call',
-      scheduleDesc: 'Direct discovery discussion — architecture review, constraints, and timeline feasibility.',
-      scheduleBtn: 'EMAIL TO SCHEDULE',
-      copyEmail: 'COPY EMAIL ADDRESS',
-      copied: 'COPIED TO CLIPBOARD',
-      nameLabel: 'Your Name *',
-      emailLabel: 'Work Email *',
-      serviceLabel: 'Service Area *',
-      budgetLabel: 'Project Timeline / Urgency',
-      messageLabel: 'System Requirements & Constraints *',
-      submitBtn: 'SEND INQUIRY // INITIATE PROPOSAL',
-      guaranteeTag: 'PRODUCTION ENGINEERING GUARANTEE',
-      guaranteeTitle: 'Built For Production, Guaranteed In Writing.',
-      guaranteeDesc: 'Every engagement includes 100% automated test coverage, complete Dockerization, zero cloud data leak architecture, and a 14-to-30 day post-delivery warranty window. If a pipeline fails my agreed specifications, I fix it at zero extra charge.',
-      pytestPassed: '100% PyTest Passing Rate',
+      title: 'Start a Production Engineering Engagement',
+      subtitle:
+        'Share your architecture bottleneck, dataset constraints, or target timeline. You receive a direct technical assessment within 24 hours.',
+      scheduleTitle: '20-Min Architecture Discovery Call',
+      scheduleDesc: 'Direct scope, stack, and feasibility review with zero sales fluff.',
+      copyEmail: 'Copy Email',
+      copied: 'Copied',
+      guaranteeTag: 'WRITTEN 30-DAY PRODUCTION WARRANTY',
+      guaranteeTitle: 'Dockerized, Tested, and Backed by a 30-Day Bugfix SLA.',
+      guaranteeDesc:
+        'Every engagement ships with automated PyTest suites, reproducible Docker containers, strict data-privacy isolation, and a 30-day post-handoff warranty window. If any pipeline drifts from agreed specs, I fix it at zero extra cost.',
+      pytestPassed: 'Automated CI Test Suite',
       dockerReady: 'Docker Containerized',
-      warrantySla: '30-Day Warranty SLA',
+      warrantySla: '30-Day Written SLA',
     },
     footer: {
-      systemReady: 'SYSTEM READY',
+      systemReady: 'VERIFIED BUILD',
       rights: '© 2026 Mustafa Ashraf',
-      notice: 'Production AI Engineering • 100% CI/CD Tested • Cairo (Global Remote)',
+      notice: 'Production AI & Systems Engineering • Automated CI Tests • Cairo & Global Remote',
     },
   },
   ar: {
     nav: {
-      problems: 'المشكلات',
-      projects: 'المشاريع المختارة',
-      agentic: 'مخطط الـ DAG',
-      services: 'الخدمات',
-      process: 'منهجية العمل',
-      proof: 'الإثباتات',
-      radar: 'الرادار التقني',
-      about: 'نبذة عني',
-      contact: 'تواصل معي',
+      work: 'الأعمال',
+      architecture: 'المعمارية',
+      capabilities: 'القدرات',
+      engagements: 'التعاقد والخبرة',
+      contact: 'تواصل',
       resume: 'السيرة الذاتية',
       certificates: 'الشهادات',
-      bookCall: 'حجز مكالمة',
-      crtOn: 'CRT ON',
-      crtOff: 'CRT',
-      startProject: 'بدء مشروع / حجز استشارة',
+      bookCall: 'ابدأ مشروعاً',
+      startProject: 'بدء مشروع / حجز جلسة تقنية',
     },
     hero: {
-      statusPrefix: 'النظام:',
-      status: 'جاهز للإنتاج (PRODUCTION READY)',
-      location: 'القاهرة / متاح للعمل عن بعد',
-      availability: 'متاح للتعاقد Q4',
+      statusPrefix: 'الحالة:',
+      status: 'أنظمة إنتاجية موثقة',
+      location: 'القاهرة / عمل عن بُعد عالمياً',
+      availability: 'متاح لمشاريع مختارة',
       name: 'مصطفى أشرف',
-      title: 'مهندس أنظمة الذكاء الاصطناعي وتعلّم الآلة (Production AI & ML)',
-      tagline: 'أبني أنظمة AI تصمد في بيئات الـ Production.',
-      subtitle: 'أنظمة Clinical RAG بإسناد دقيق للمصادر، وAgent Workflows بحواجز أمان، وواجهات ML APIs مدعومة باختبارات وأداء مُقاس.',
-      proof1Val: '3',
-      proof1Lbl: 'أنظمة Production',
-      proof2Val: '48/48',
-      proof2Lbl: 'اختبارات ناجحة',
-      proof3Val: '<4ms',
-      proof3Lbl: 'زمن الاستدلال',
-      ctaWork: 'استعراض المشاريع',
-      ctaProject: 'بدء مشروع',
-      domain1Tag: '01 // التخصص',
-      domain1Title: 'Clinical RAG',
-      domain1Desc: 'أدلة NCCN الطبية',
-      domain2Tag: '02 // التخصص',
-      domain2Title: 'Agent Workflows',
-      domain2Desc: 'دورات LangGraph',
-      domain3Tag: '03 // التخصص',
-      domain3Title: 'تقييم النماذج (Model Eval)',
-      domain3Desc: 'مصفوفة 19 نموذجاً',
-      domain4Tag: '04 // التخصص',
-      domain4Title: 'Microservices',
-      domain4Desc: 'بيئات FastAPI & Docker',
-    },
-    problems: {
-      tag: '02',
-      code: '// مشكلات بيئات الـ Production وأنماط الفشل',
-      title: 'أين تفشل أنظمة الـ AI في بيئات الـ Production',
-      subtitle: 'النماذج التجريبية في دفاتر الملاحظات تنهار أمام متطلبات زمن الاستجابة (Latency)، والهلوسة، والمخرجات غير الموثوقة. هكذا أقوم بحلها هندسياً.',
-      expandBtn: 'عرض جميع أنماط الفشل الـ 4 (2 إضافية) ↓',
-      collapseBtn: 'عرض أقل ↑',
-      approachLabel: 'النهج الهندسي في بيئات الـ Production:',
+      title: 'مهندس أنظمة الذكاء الاصطناعي وتعلّم الآلة',
+      tagline: 'هندسة أنظمة ذكاء اصطناعي إنتاجية بأداء وحسابات دقيقة.',
+      subtitle:
+        'أنظمة RAG سريرية موثقة بالمراجع، ووكلاء LangGraph وبوابات MCP متعددة العمليات، وتوائم رقمية مكانية، وخدمات استدلال مكممة مدعومة باختبارات آلية.',
+      ctaWork: 'استعراض الأنظمة المختارة',
+      ctaProject: 'ابدأ مشروعك',
     },
     projects: {
-      tag: '03',
-      code: '// مشاريع PRODUCTION موثقة وقابلة للتحقق',
-      title: 'أنظمة هندسية بنتائج قابلة للتحقق والقياس',
-      subtitle: 'ثلاثة أنظمة حقيقية بمعايير إنتاجية، تم بناؤها بمعماريات رصينة، واختبارات شاملة، ونتائج مقاسة.',
-      interactiveArchitecture: 'مخطط المعمارية التفاعلي',
-      hideFlow: 'إخفاء مخطط المعمارية',
-      sourceCode: 'الشيفرة المصدرية',
-      caseStudy: 'دراسة الحالة الهندسية',
+      title: 'أنظمة إنتاجية مختارة قابلة للتحقق',
+      subtitle:
+        'ثلاثة أنظمة منتقاة وفق العدسة التقنية النشطة، كل نظام مدعوم بشيفرة مصدرية واضحة، ولقطات حية للواجهة، وأرقام أداء مقاسة.',
+      sourceCode: 'الكود',
+      caseStudy: 'دراسة الحالة',
+      arsenalTitle: 'استكشف الترسانة الهندسية الكاملة',
+      arsenalSub:
+        'تصفح جميع الأنظمة الـ 11 المنفذة في مجالات الـ RAG، وبوابات الـ MCP، والبيانات المكانية، وتطبيقات سطح المكتب والموبايل، وأتمتة الميديا.',
     },
-    agentic: {
-      tag: '04',
-      code: '// نظام الوكلاء التفاعلي الرئيسي (AGENTIC SYSTEM)',
-      flagshipBadge: 'عرض المنظومة الرئيسية // CHEF AI PRO 2.0',
-      title: 'معمارية الوكلاء التفاعلية متعددة الحالات',
-      subtitle: 'حلقة وكيل تحتفظ بالحالة تنسق بين قراءة الصور (Multimodal Vision)، وتوجيه LangGraph الدوري، واستدعاء الأدوات الموثقة، مع التحكم بإشارات الإيقاف الفوري (Abort Signals).',
-      watchRun: 'مشاهدة تشغيل النظام',
-      pauseRun: 'إيقاف مؤقت',
-      repoBtn: 'مستودع Chef AI',
-      dagTitle: 'مخطط تنفيذ الـ DAG التفاعلي (اضغط لفحص النود)',
-      ciPassed: '48/48 اختبارات CI ناجحة',
-      telemetryTitle: 'بيانات التيليمتري المباشرة ومخطط الحالة للنود',
-      runtimeLogLabel: 'سجل التشغيل الحي (Runtime Log):',
-      circuitLabel: 'قاطع الدائرة وخطة التراجع (Fallback):',
-      testHarnessLabel: 'منظومة الاختبارات:',
-      testCoverage: 'تغطية 100% لاختبارات الـ Async (48/48 ناجحة)',
-      feedbackLoop: 'حلقة تغذية دورية: Guardrail ➔ Synthesizer',
+    architecture: {
+      title: 'فاحص المعمارية والتيليمتري التفاعلي',
+      subtitle:
+        'افحص مسار البيانات الفعلي عبر بوابات الاسترجاع الهجين، وموجهات الحالات الدورية، ومحركات الاستدلال المكممة قبل وصولها للمستخدم.',
     },
-    services: {
-      tag: '05',
-      code: '// خدمات هندسية تجارية',
-      title: 'الحلول الهندسية ونماذج التسليم',
-      subtitle: 'هندسة ذكاء اصطناعي متكاملة للقادة التقنيين — كود موثق، اختبارات موثوقة، وانعدام للأعطال في الإنتاج.',
-      inquireBtn: 'استفسر عن بدء مشروع',
-      inquireSolution: 'طلب هذا الحل الهندسي',
-      keyDeliverables: 'أهم المخرجات:',
-      sprintTag: '// مراحل السبرنت المنضبطة',
-      sprintTitle: 'سبرنت تسليم القيمة في 30 يوماً',
-      sprintBadge: 'تسليم نموذج أولي يعمل (MVP) بحلول اليوم 10',
-      handoffTitle: 'ما يستلمه العميل (تسليم رسمي متكامل)',
-      handoffDesc: 'يختتم كل مشروع بمخرجات موثقة مصممة لتمكين فريقك بالكامل دون أي ارتهان لمطور خارجي (Zero Vendor Lock-in).',
-      manifestoTitle: 'المعايير الهندسية الصارمة',
-      manifestoDesc: 'انضباط هندسي حازم يحمي ميزانيتك، واستقرار عملياتك، وخصوصية بيانات عملائك.',
-      frameworkTag: '// إطار التعاقد',
-      frameworkTitle: 'نماذج التعاقد التجاري',
-      frameworkDesc: 'هياكل مرنة مصممة خصيصاً لتناسب المرحلة الحالية لفريقك في رحلة تبني الـ AI.',
-      discussModel: 'مناقشة هذا النموذج',
+    capabilities: {
+      title: 'تشخيص أعطال الإنتاج والمكدس التقني الموثق',
+      subtitle:
+        'النماذج التجريبية تتعطل بسبب الهلوسة وبطء الاستجابة والحلقات غير المنضبطة. كل أداة هنا مرتبطة مباشرة بمستودع برمجي حقيقي.',
     },
-    process: {
-      tag: '06',
-      code: '// منهجية العمل الهندسية',
-      title: 'مسار هندسة الإنتاج المكون من 5 مراحل',
-      subtitle: 'منهجية دقيقة مدفوعة بالاختبارات تضمن استقرار أنظمة الـ AI وعدم انهيارها أمام حركة المستخدمين الحقيقية.',
-      expandPhases: 'عرض المراحل الخمس كاملة (مرحلتان إضافيتان) ↓',
-      collapsePhases: 'عرض أقل ↑',
-    },
-    metrics: {
-      tag: '// إثباتات وأرقام كمية',
-      title: 'معايير هندسية ومؤشرات إنجاز موثقة',
-      subtitle: 'تحقق كمي ومقاس من واقع الأنظمة الحية، وأجنحة الاختبار المؤتمتة، ومصفوفات المقارنة.',
-      card1Val: '48 / 48',
-      card1Lbl: 'اختبارات CI ناجحة',
-      card1Sub: 'اختبارات تكاملية لـ LangGraph Async',
-      card2Val: '19',
-      card2Lbl: 'معمارية خضعت للتقييم',
-      card2Sub: 'مصفوفة معيارية منهجية لنماذج الـ NLP',
-      card3Val: '<4ms',
-      card3Lbl: 'زمن استجابة الاستدلال',
-      card3Sub: 'تكميم INT8 مع ONNX Runtime على الـ CPU',
-      card4Val: '100%',
-      card4Lbl: 'إسناد موثق للمصادر',
-      card4Sub: 'تحقق دقيق من مراجع Clinical Oncology RAG',
-    },
-    skills: {
-      tag: '07',
-      code: '// المكدس التقني ورادار المعمارية البرمجية',
-      title: 'المكدس التقني والقدرات الهندسية للإنتاج',
-      subtitle: 'أطر عمل وأدوات حقيقية تم اختبارها في أنظمة فعلية، بعيداً عن أشرطة النسب المئوية الوهمية.',
-      badge: '● 0% مؤشرات وهمية • 100% شيفرات قابلة للتحقق',
-      domainTag: '// التطبيقات القطاعية',
-      domainTitle: 'تطبيق المعماريات البرمجية على القطاعات المختلفة',
-      domainSubtitle: 'تحويل الهندسة إلى حلول أعمال متخصصة',
-      expandSolutions: 'عرض جميع الحلول القطاعية الـ 4 (حلان إضافيان) ↓',
-      collapseSolutions: 'عرض أقل ↑',
-    },
-    about: {
-      tag: '08',
-      code: '// الرؤية والمسار الهندسي',
-      title: 'العقلية الهندسية: تكامل الأنظمة، موثوقية البيانات، وإثبات العمل',
-      academicFoundation: 'الأساس الأكاديمي',
-      professionalLocation: 'مقر العمل والتعاقد',
-      locationDesc: 'القاهرة، مصر • متاح للتعاون الحضوري والعمل عن بعد عالمياً',
-      trainerTitle: 'مُدرّب تقني في الذكاء الاصطناعي وتعلّم الآلة',
-      trainerSub: 'DEPI • NTI • CREATIVA',
-      trainerDesc: 'تقديم دفعات تدريبية وورش عمل عملية في هندسة الـ AI/ML',
-      verifyCertsBtn: 'الشهادات والاعتمادات الرسمية',
-      githubPulse: 'نبض المساهمات على GitHub:',
-      commitsBadge: 'أكثر من 100 Commit خلال 90 يوماً',
-      fellowshipsTitle: 'البرامج التدريبية وأدوار تدريب الـ AI',
-      verifyBtn: 'التحقق من الشهادات',
-      manifestoP1: 'ينصب تركيزي على الانتقال من دفاتر الملاحظات التجريبية (Jupyter Notebooks) إلى أنظمة قابلة للتوسع والإنتاج — هندسة دورة الحياة الكاملة: استخراج البيانات فائق السرعة، واسترجاع المتجهات الهجين، وخطوط الاستدلال منخفضة الـ Latency.',
-      manifestoP2: 'في منصة OncoRAG Ultra، قمت بهندسة حسابات قطعية لمقاييس المخاطر لمنع الهلوسة الطبية. وفي Chef AI Pro 2.0، بنيت آلات حالات مستقلة بـ LangGraph مدعومة بـ 48 اختباراً ناجحاً. وفي تحليل مشاعر الملابس، قيّمت بدقة 19 معمارية نموذج على 23,000+ مراجعة.',
-      dataFirstTitle: 'البيانات أولاً (DATA-FIRST)',
-      dataFirstSub: 'تضمينات نظيفة وتجزئة ذكية',
-      empiricalTitle: 'التحقق التجريبي (EMPIRICAL)',
-      empiricalSub: 'اختبارات ومعايير معايرة',
-      proofMatrixTag: '// الكفاءة القابلة للإثبات',
-      proofMatrixTitle: 'مصفوفة إثبات الكفاءة الإنتاجية (العمق مقابل الاتساع)',
-      proofMatrixSub: 'صفر كلمات رنانة • مستودعات برمجية قابلة للتحقق',
+    engagements: {
+      title: 'مسارات التعاقد، سبرنت الـ 30 يوماً، والاعتمادات الرسمية',
+      subtitle:
+        'سبرنتات هندسية بنطاق واضح ونموذج أولي يعمل خلال 10 أيام، وتسليم كامل بحاويات Docker، مع سجل تدريبي وأكاديمي معتمد.',
     },
     contact: {
-      tag: '09',
-      code: '// بدء مشروع أو استشارة',
-      title: 'لنقم ببناء نظام جاهز للإنتاج الحقيقي.',
-      subtitle: 'هل لديك تحدٍ في أنظمة الـ Clinical RAG، أو اختناق في مسارات الـ Agent Loops، أو تحتاج مراجعة معمارية؟ تواصل معي مباشرة.',
-      scheduleTitle: 'راسلني لحجز مكالمة 20 دقيقة',
-      scheduleDesc: 'جلسة استكشافية تقنية مباشرة — مراجعة المعمارية، المتطلبات، والجدول الزمني.',
-      scheduleBtn: 'مراسلة لحجز موعد',
-      copyEmail: 'نسخ البريد الإلكتروني',
-      copied: 'تم النسخ للحافظة',
-      nameLabel: 'الاسم *',
-      emailLabel: 'بريد العمل *',
-      serviceLabel: 'نوع المشروع أو الخدمة *',
-      budgetLabel: 'الجدول الزمني / الأولوية',
-      messageLabel: 'متطلبات النظام والقيود التقنية *',
-      submitBtn: 'إرسال الاستفسار // بدء المقترح',
-      guaranteeTag: 'ضمان هندسة الإنتاج الصارم',
-      guaranteeTitle: 'مبني لبيئات الإنتاج، ومضمون تعاقدياً.',
-      guaranteeDesc: 'يشمل كل تعاقد تغطية اختبارات مؤتمتة بنسبة 100%، وحاويات Docker كاملة، ومعمارية آمنة تمنع تسرب البيانات، مع ضمان وصيانة لمدة 14 إلى 30 يوماً بعد التسليم. إذا لم يطابق النظام المواصفات المتفق عليها، أقوم بإصلاحه دون أي تكلفة إضافية.',
-      pytestPassed: '100% نسبة نجاح اختبارات PyTest',
-      dockerReady: 'جاهز بالكامل في حاويات Docker',
-      warrantySla: 'ضمان وصيانة لمدة 30 يوماً',
+      title: 'ابدأ مشروعاً هندسياً جاهزاً للإنتاج',
+      subtitle:
+        'شارك تفاصيل الاختناق التقني أو طبيعة البيانات أو الجدول الزمني المستهدف، وستصلك مراجعة معمارية مباشرة خلال 24 ساعة.',
+      scheduleTitle: 'جلسة استكشافية تقنية (20 دقيقة)',
+      scheduleDesc: 'مراجعة مباشرة للمعمارية والجدوى والجدول الزمني بدون مقدمات تسويقية.',
+      copyEmail: 'نسخ البريد',
+      copied: 'تم النسخ',
+      guaranteeTag: 'ضمان هندسي مكتوب لمدة 30 يوماً',
+      guaranteeTitle: 'تغليف Docker واختبارات آلية وضمان صيانة لمدة 30 يوماً.',
+      guaranteeDesc:
+        'يُسلّم كل نظام مع اختبارات PyTest مؤتمتة، وحاويات Docker قابلة لإعادة التشغيل، وعزل يحمي خصوصية بياناتك، مع ضمان صيانة مجاني لمدة 30 يوماً بعد التسليم.',
+      pytestPassed: 'اختبارات CI مؤتمتة',
+      dockerReady: 'حاويات Docker جاهزة',
+      warrantySla: 'ضمان مكتوب 30 يوماً',
     },
     footer: {
-      systemReady: 'النظام جاهز',
+      systemReady: 'بناء موثق',
       rights: '© 2026 مصطفى أشرف',
-      notice: 'هندسة ذكاء اصطناعي للإنتاج • اختبارات CI/CD بنسبة 100% • القاهرة (متاح للعمل عن بعد عالمياً)',
+      notice: 'هندسة أنظمة الذكاء الاصطناعي للإنتاج • اختبارات CI مؤتمتة • القاهرة وعن بُعد عالمياً',
     },
   },
 };
@@ -408,6 +186,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
+    const urlLang = extractUrlLangFromLocation();
+    if (urlLang) {
+      try {
+        localStorage.setItem('portfolio_language', urlLang);
+      } catch {}
+      return urlLang;
+    }
     try {
       const saved = localStorage.getItem('portfolio_language') as Language;
       return saved === 'ar' ? 'ar' : 'en';
@@ -416,26 +201,74 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   });
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
+  const applyLanguage = useCallback((lang: Language, syncUrl: boolean) => {
+    setLanguageState((prev) => (prev === lang ? prev : lang));
     try {
       localStorage.setItem('portfolio_language', lang);
     } catch {}
-  };
+    if (syncUrl) {
+      syncUrlPrefixOnLanguageSwitch(lang);
+    }
+  }, []);
 
-  const toggleLanguage = () => {
-    const nextLang = language === 'en' ? 'ar' : 'en';
-    setLanguage(nextLang);
-  };
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      applyLanguage(lang, true);
+    },
+    [applyLanguage]
+  );
+
+  const toggleLanguage = useCallback(() => {
+    setLanguageState((prev) => {
+      const nextLang: Language = prev === 'en' ? 'ar' : 'en';
+      try {
+        localStorage.setItem('portfolio_language', nextLang);
+      } catch {}
+      syncUrlPrefixOnLanguageSwitch(nextLang);
+      return nextLang;
+    });
+  }, []);
+
+  useEffect(() => {
+    const handleUrlLangEvent = (event: Event) => {
+      const detail = (event as CustomEvent<{ lang?: string } | string>).detail;
+      const incoming = typeof detail === 'string' ? detail : detail?.lang;
+      if (incoming === 'ar' || incoming === 'en') {
+        applyLanguage(incoming, false);
+      }
+    };
+
+    const handlePopState = () => {
+      const urlLang = extractUrlLangFromLocation();
+      if (urlLang) {
+        applyLanguage(urlLang, false);
+      }
+    };
+
+    window.addEventListener(PORTFOLIO_URL_LANG_EVENT, handleUrlLangEvent);
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener(PORTFOLIO_URL_LANG_EVENT, handleUrlLangEvent);
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [applyLanguage]);
 
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
   }, [language]);
 
-  const t = (section: string, key: string, fallback?: string): string => {
-    return translations[language]?.[section]?.[key] ?? fallback ?? translations.en?.[section]?.[key] ?? key;
-  };
+  const t = useCallback(
+    (section: string, key: string, fallback?: string): string => {
+      return (
+        translations[language]?.[section]?.[key] ??
+        fallback ??
+        translations.en?.[section]?.[key] ??
+        key
+      );
+    },
+    [language]
+  );
 
   return (
     <LanguageContext.Provider value={{ language, toggleLanguage, setLanguage, t }}>

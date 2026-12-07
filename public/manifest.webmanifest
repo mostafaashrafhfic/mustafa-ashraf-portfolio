@@ -1,0 +1,37 @@
+{
+  "name": "Mustafa Ashraf | Production AI & ML Systems Engineer",
+  "short_name": "MUSTAFA.AI",
+  "description": "Production AI & ML Systems Engineer specializing in Clinical RAG, Stateful LangGraph Agents, and Sub-5ms ML Microservices.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "en",
+  "dir": "auto",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%2309090b' stroke='%2322d3ee' stroke-width='8'/><path d='M52 134V58h19l25 40 25-40h19v76h-18V90l-26 38-26-38v44z' fill='%2322d3ee'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%2309090b'/><path d='M56 130V62h18l22 36 22-36h18v68h-16V92l-24 34-24-34v38z' fill='%2322d3ee'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%2309090b' stroke='%2322d3ee' stroke-width='20'/><path d='M138 358V154h50l68 106 68-106h50v204h-48V240l-70 100-70-100v118z' fill='%2322d3ee'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' fill='%2309090b'/><path d='M148 348V164h46l62 98 62-98h46v184h-44V244l-64 92-64-92v104z' fill='%2322d3ee'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,69 +1,142 @@
 {
   "id": "oncorag",
   "slug": "oncorag",
-  "title": "OncoRAG Ultra: Unified Oncology Clinical Platform",
-  "category": "RAG Systems & Healthcare AI",
+  "priority": 1,
+  "lenses": ["flagship", "ai", "rag", "ml"],
+  "title": "OncoRAG Ultra: Clinical Oncology Hybrid RAG",
+  "category": "Clinical RAG & Healthcare AI",
   "track": "ai",
   "featured": true,
   "status": "Production-Ready",
-  "tagline": "Enterprise clinical decision support RAG system integrating ChromaDB vector retrieval, multimodal pathology vision, and deterministic AJCC staging.",
-  "role": "Lead Architect & ML Engineer",
-  "timeline": "Completed",
+  "tagline": "Clinical hybrid RAG pairing ChromaDB NCCN guideline indexing with Gemini Vision pathology OCR and deterministic 4-factor AJCC cancer staging across 10 tumor classes.",
+  "role": "Lead AI Systems Architect",
+  "timeline": "2026",
   "links": {
     "github": "https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG",
     "liveDemo": null,
     "paperOrArticle": null
   },
   "media": {
-    "thumbnail": "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.webp",
-    "architectureDiagram": "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.webp",
+    "thumbnail": "/assets/03_projects/oncorag/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/oncorag/02-detail.webp",
     "screenshots": [
-      "/assets/03_projects/oncorag/screenshots/01-clinical-dashboard.webp",
-      "/assets/03_projects/oncorag/screenshots/02-nccn-guidelines-retrieval.webp",
-      "/assets/03_projects/oncorag/screenshots/03-oncology-case-synthesis.webp",
-      "/assets/03_projects/oncorag/screenshots/04-doctor-patient-reports.webp",
-      "/assets/03_projects/oncorag/screenshots/05-guideline-json-editor.webp",
-      "/assets/03_projects/oncorag/screenshots/06-backend-parser-code.webp"
+      "/assets/03_projects/oncorag/01-main.webp",
+      "/assets/03_projects/oncorag/02-detail.webp"
     ],
     "demoVideo": null
   },
   "techStack": [
     { "name": "Python 3.10+", "category": "Language" },
-    { "name": "FastAPI", "category": "Backend" },
-    { "name": "ChromaDB", "category": "Vector DB" },
-    { "name": "Google Gemini", "category": "Multimodal Vision & LLM" },
-    { "name": "LangChain", "category": "RAG Framework" },
+    { "name": "FastAPI", "category": "Backend API" },
+    { "name": "ChromaDB", "category": "Vector Index" },
+    { "name": "Google Gemini Vision", "category": "Pathology & Lab OCR" },
+    { "name": "AJCC TNM Engine", "category": "Deterministic Scoring" },
     { "name": "Docker", "category": "Deployment" }
   ],
   "metrics": [
-    { "label": "Oncology Classes", "value": "10 Types", "context": "Comprehensive test suite covering all 10 major cancers" },
-    { "label": "Clinical Staging", "value": "AJCC 4-Factor", "context": "Deterministic calibrated staging & risk scoring" },
-    { "label": "Safety Guardrails", "value": "100% Medical Strict", "context": "Filters out-of-domain clinical queries" }
+    {
+      "label": "Verified Cancer Suites",
+      "value": "10 Classes",
+      "context": "Automated clinical unittest suite across 10 major oncology types"
+    },
+    {
+      "label": "Risk Calibration",
+      "value": "AJCC 4-Factor",
+      "context": "Deterministic math over tumor size, lymph nodes, grade, and biomarkers"
+    },
+    {
+      "label": "Citation Grounding",
+      "value": "100% NCCN",
+      "context": "Direct PDF page-jump citations with strict domain guardrails"
+    }
   ],
   "caseStudy": {
-    "problem": "Clinical oncologists deal with thousands of complex, unstructured NCCN guidelines and diagnostic reports, making rapid evidence-based synthesis and patient risk calculation difficult during patient rounds.",
-    "solution": "Architected an end-to-end precision clinical decision support system combining ChromaDB vector retrieval of NCCN guidelines, multimodal vision OCR for histology and CT scans, deterministic AJCC risk staging, and dual doctor/patient report generation.",
+    "problem": "Oncologists consulting during Tumor Board rounds must cross-reference hundreds of pages of NCCN clinical PDFs against unstructured histology reports and blood labs. Free-form LLM chat fails here because arithmetic staging errors or uncited drug suggestions put patients at risk.",
+    "solution": "Built an oncology decision-support workspace that separates retrieval from clinical math. Official NCCN PDFs are chunked with table-layout preservation into ChromaDB, Gemini Vision extracts structured biomarkers from histology and lab scans, and a deterministic Python calculator computes 4-factor AJCC risk scores before synthesizing dual reports for both the Tumor Board and the patient's family.",
     "pipelineSteps": [
       {
         "step": 1,
-        "title": "Clinical Ingestion & Vector Indexing",
-        "description": "Pre-indexing official NCCN guidelines into ChromaDB vector store with clinical layout-aware chunking."
+        "title": "Table-Aware NCCN Vector Indexing",
+        "description": "Parses official NCCN oncology PDFs into ChromaDB while preserving clinical staging tables and exact page anchors."
       },
       {
         "step": 2,
-        "title": "Multimodal Pathology & Lab OCR",
-        "description": "Direct optical extraction and visual staging of histology scans and blood biomarkers via Google Gemini Vision."
+        "title": "Multimodal Histology & Lab Extraction",
+        "description": "Extracts structured tumor biomarkers, TNM indicators, and blood panel values from uploaded pathology scans via Gemini Vision."
       },
       {
         "step": 3,
-        "title": "Deterministic AJCC Risk Scoring",
-        "description": "Four-factor mathematical calibration evaluating tumor size, lymph node spread, and pathology grade."
+        "title": "Deterministic 4-Factor AJCC Scorer",
+        "description": "Runs pure Python mathematical staging over biomarkers, tumor dimensions, nodal spread, and histologic grade with zero LLM guesswork."
       },
       {
         "step": 4,
-        "title": "Dual-Audience Synthesis",
-        "description": "Generates simultaneously an in-depth Tumor Board report and a compassionate patient-friendly summary with guideline citations."
+        "title": "Dual Tumor-Board & Patient Reporting",
+        "description": "Produces a guideline-cited clinical briefing linked to interactive PDF pages alongside a plain-language family summary."
       }
+    ],
+    "challengesAndLearnings": "Delegating TNM staging arithmetic to an LLM produced inconsistent edge-case classifications; moving AJCC staging into a deterministic Python calculator eliminated arithmetic drift completely.",
+    "mySpecificContributions": [
+      "Designed the hybrid ChromaDB retrieval and page-anchored PDF citation engine.",
+      "Implemented the deterministic 4-factor AJCC TNM risk calculator and clinical domain guardrails.",
+      "Wrote the automated multi-cancer verification suite (`test_all_cancers.py`) covering 10 oncology classes."
     ]
+  },
+  "ar": {
+    "title": "OncoRAG Ultra: منصة RAG الهجينة لدعم قرارات طب الأورام",
+    "category": "أنظمة RAG والذكاء الاصطناعي الطبي",
+    "status": "جاهز للإنتاج",
+    "tagline": "نظام RAG سريري هجين يدمج فهرسة أدلة NCCN في ChromaDB مع قراءة تقارير الأنسجة بصريا وحساب مراحل الأورام بمعادلات AJCC عبر 10 تخصصات.",
+    "role": "المعماري الرئيسي لأنظمة الذكاء الاصطناعي",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "تغطية الأورام المختبرة",
+        "value": "10 أنواع",
+        "context": "حزمة اختبارات آلية تغطي 10 تصنيفات رئيسية للأورام السريرية"
+      },
+      {
+        "label": "معايرة المرحلة",
+        "value": "AJCC 4-Factor",
+        "context": "حساب رياضي حتمي لحجم الورم والغدد الليمفاوية والدرجة النسيجية"
+      },
+      {
+        "label": "توثيق المراجع",
+        "value": "100% NCCN",
+        "context": "ربط مباشر بصفحات أدلة NCCN الرسمية مع حواجز أمان صارمة"
+      }
+    ],
+    "caseStudy": {
+      "problem": "يحتاج أطباء الأورام أثناء لجان Tumor Board إلى مطابقة مئات الصفحات من أدلة NCCN مع تقارير الأنسجة والتحاليل المخبرية في دقائق محدودة. الاعتماد على نماذج المحادثة التقليدية غير مقبول طبيا لأن أي خطأ حسابي في تحديد المرحلة أو اقتراح بروتوكول غير موثق يعرض المريض للخطر.",
+      "solution": "بنيت منصة دعم قرار سريري تفصل تماما بين الاسترجاع النصي والحساب الطبي؛ حيث تفهرس أدلة NCCN داخل ChromaDB مع الحفاظ على الجداول السريرية، وتستخرج المؤشرات الحيوية من صور تقارير الأنسجة عبر Gemini Vision، ثم يحسب محرك بايثون حتمي مرحلة الورم وفق معايير AJCC الرباعية قبل إصدار تقريرين متوازيين للجنة الطبية ولأسرة المريض.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "فهرسة أدلة NCCN مع حفظ الجداول",
+          "description": "تقطيع وفهرسة ملفات PDF السريرية داخل ChromaDB مع ربط كل فقرة برقم الصفحة الأصلي."
+        },
+        {
+          "step": 2,
+          "title": "الاستخراج البصري لتقارير الأنسجة والمختبر",
+          "description": "تحليل صور تقارير العينات والتحاليل لاستخلاص المؤشرات الحيوية وقيم TNM بدقة عبر Gemini Vision."
+        },
+        {
+          "step": 3,
+          "title": "محرك حساب AJCC الرباعي الحتمي",
+          "description": "معايرة رياضية بلغة Python لحجم الورم وانتشار الغدد والدرجة النسيجية دون أي تخمين من النموذج اللغوي."
+        },
+        {
+          "step": 4,
+          "title": "توليد تقارير مزدوجة موثقة بالمصادر",
+          "description": "إنتاج تقرير علمي مفصل للطبيب مربوط بعارض PDF التفاعلي مع ملخص مبسط وواضح للمريض."
+        }
+      ],
+      "challengesAndLearnings": "ترك حسابات تصنيف TNM للنموذج اللغوي أدى إلى تباين في الحالات الحدية؛ لذلك عزلت الحساب بالكامل داخل وحدة بايثون رياضية حتمية مع حصر دور النموذج اللغوي في الصياغة الموثقة بالمراجع.",
+      "mySpecificContributions": [
+        "تصميم وبناء محرك الاسترجاع الهجين في ChromaDB وربطه بعارض صفحات PDF المباشر.",
+        "برمجة الحاسبة الحتمية لمراحل الأورام وفق AJCC وحواجز رفض الاستفسارات خارج النطاق الطبي.",
+        "بناء حزمة الاختبارات السريرية الآلية لتغطية 10 أنواع رئيسية من الأورام."
+      ]
+    }
   }
 }

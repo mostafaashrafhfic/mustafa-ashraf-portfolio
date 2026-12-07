@@ -2,58 +2,280 @@
 <html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2309090b' stroke='%2322d3ee' stroke-width='3'/><path d='M18 44V20h6l8 13 8-13h6v24h-6V30l-8 12-8-12v14z' fill='%2322d3ee'/></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content="Mustafa Ashraf (مصطفى أشرف)" />
     <link rel="canonical" href="https://mustafa-ashraf.com/" />
+    <link rel="alternate" hreflang="en" href="https://mustafa-ashraf.com/" />
+    <link rel="alternate" hreflang="ar" href="https://mustafa-ashraf.com/ar" />
+    <link rel="alternate" hreflang="x-default" href="https://mustafa-ashraf.com/" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context & Engineering Catalog" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:url" content="https://mustafa-ashraf.com/" />
-    <title>Mustafa Ashraf | Production AI & ML Systems Engineer</title>
-    <meta name="description" content="Production AI & Machine Learning Engineer specializing in Clinical RAG Systems, Multi-Agent LangGraph Architectures, and High-Throughput ML Pipelines." />
-    <meta name="keywords" content="Mustafa Ashraf, AI Engineer, Machine Learning, RAG, LangChain, LangGraph, Deep Learning, Oncology AI, FastAPI, Production AI" />
     <meta name="theme-color" content="#09090b" />
 
-    <!-- OpenGraph Social Sharing (Absolute URLs) -->
-    <meta property="og:site_name" content="Mustafa Ashraf | AI Portfolio" />
-    <meta property="og:title" content="Mustafa Ashraf | Production AI & ML Systems Engineer" />
-    <meta property="og:description" content="Clinical RAG Systems, Multi-Agent LangGraph Workflows, and Production-Ready ML Microservices." />
+    <title>Mustafa Ashraf | Production AI, ML & Agentic Systems Engineer</title>
+    <meta
+      name="description"
+      content="Mustafa Ashraf (مصطفى أشرف): Production AI & ML Systems Engineer building citation-grounded Clinical RAG, multi-process LLM gateways, FastMCP OS automation, Uber H3 geospatial digital twins, and 2.1ms NLP microservices."
+    />
+    <meta
+      name="keywords"
+      content="Mustafa Ashraf, مصطفى أشرف, Production AI Engineer, Machine Learning Engineer, Clinical RAG, LangGraph Agents, Model Context Protocol, FastMCP, Geospatial Digital Twin, Uber H3, FastAPI, Offline-First Apps, Cairo AI Engineer"
+    />
+
+    <!-- OpenGraph Social Sharing -->
+    <meta property="og:url" content="https://mustafa-ashraf.com/" />
+    <meta property="og:site_name" content="Mustafa Ashraf | Production AI Systems" />
+    <meta property="og:title" content="Mustafa Ashraf | Production AI, ML & Agentic Systems Engineer" />
+    <meta
+      property="og:description"
+      content="11 verified production AI, MCP, geospatial ML, and local-first software systems backed by 370+ automated tests, 2.1ms NLP inference, and bilingual EN/AR engineering briefs."
+    />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
     <meta property="og:image" content="https://mustafa-ashraf.com/assets/02_profile/profile-main.jpg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mustafa Ashraf | Production AI & ML Systems Engineer" />
-    <meta name="twitter:description" content="Clinical RAG Systems, Multi-Agent LangGraph Workflows, and Production-Ready ML Microservices." />
+    <meta name="twitter:title" content="Mustafa Ashraf | Production AI, ML & Agentic Systems Engineer" />
+    <meta
+      name="twitter:description"
+      content="11 verified production AI, MCP, geospatial ML, and local-first software systems backed by 370+ automated tests and bilingual EN/AR architecture case studies."
+    />
     <meta name="twitter:image" content="https://mustafa-ashraf.com/assets/02_profile/profile-main.jpg" />
 
-    <!-- Schema.org JSON-LD Structured Data -->
+    <!-- Typography Preconnect & IBM Plex Sans Arabic / Inter / JetBrains Mono Preload -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD Structured Data (@graph: Person + WebSite + 11 Production Systems ItemList) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mustafa Ashraf",
-      "jobTitle": "AI & Machine Learning Engineer",
-      "description": "Production AI & Machine Learning Systems Engineer specializing in Clinical RAG, LangGraph multi-agent systems, and model benchmarking.",
-      "url": "https://mustafa-ashraf.com",
-      "knowsAbout": [
-        "Artificial Intelligence",
-        "Retrieval-Augmented Generation",
-        "LangGraph",
-        "Multi-Agent Systems",
-        "Deep Learning",
-        "FastAPI",
-        "Docker",
-        "Vector Databases"
-      ],
-      "sameAs": [
-        "https://github.com/mostafaashrafhfic",
-        "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://mustafa-ashraf.com/#person",
+          "name": "Mustafa Ashraf",
+          "alternateName": "مصطفى أشرف",
+          "jobTitle": "Production AI & ML Systems Engineer",
+          "description": "Production AI, Machine Learning, and Systems Engineer designing citation-grounded Clinical RAG platforms, multi-process LLM gateways, FastMCP automation servers, Uber H3 geospatial twins, and low-latency ML microservices.",
+          "url": "https://mustafa-ashraf.com/",
+          "email": "mailto:mostafaashrafhfic@gmail.com",
+          "telephone": "+201010635632",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Cairo",
+            "addressCountry": "EG"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Al-Azhar University"
+          },
+          "knowsLanguage": ["en", "ar"],
+          "knowsAbout": [
+            "Production Artificial Intelligence",
+            "Retrieval-Augmented Generation (RAG)",
+            "Clinical Oncology Decision Support",
+            "Model Context Protocol (MCP) Servers",
+            "LangGraph Stateful Multi-Agent Systems",
+            "Geospatial Machine Learning & Uber H3 Digital Twins",
+            "Sub-5ms NLP & ONNX Microservices",
+            "Offline-First Cross-Platform Software (Electron & Capacitor)",
+            "Chrome Manifest V3 Privacy Engineering",
+            "Distributed Speech & Audio DAG Pipelines"
+          ],
+          "sameAs": [
+            "https://github.com/mostafaashrafhfic",
+            "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mustafa-ashraf.com/#website",
+          "url": "https://mustafa-ashraf.com/",
+          "name": "Mustafa Ashraf | Production AI & ML Systems Portfolio",
+          "inLanguage": ["en", "ar"],
+          "publisher": { "@id": "https://mustafa-ashraf.com/#person" },
+          "hasPart": [
+            { "@type": "WebPage", "name": "AI Systems & LLM Gateways Lens", "url": "https://mustafa-ashraf.com/ai" },
+            { "@type": "WebPage", "name": "Clinical & Hybrid RAG Lens", "url": "https://mustafa-ashraf.com/rag" },
+            { "@type": "WebPage", "name": "Autonomous Agents & MCP Servers Lens", "url": "https://mustafa-ashraf.com/agents" },
+            { "@type": "WebPage", "name": "OS & Browser Automation Lens", "url": "https://mustafa-ashraf.com/automation" },
+            { "@type": "WebPage", "name": "Machine Learning & Geospatial Data Lens", "url": "https://mustafa-ashraf.com/ml" },
+            { "@type": "WebPage", "name": "Local-First Desktop, Mobile & Web Apps Lens", "url": "https://mustafa-ashraf.com/apps" },
+            { "@type": "WebPage", "name": "Distributed Audio & Media Engines Lens", "url": "https://mustafa-ashraf.com/media" }
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://mustafa-ashraf.com/#projects-list",
+          "name": "Verified Production AI, ML & Systems Engineering Portfolio",
+          "numberOfItems": 11,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "OncoRAG Ultra: Clinical Oncology Hybrid RAG",
+                "description": "Clinical hybrid RAG pairing ChromaDB NCCN guideline indexing with Gemini Vision pathology OCR and deterministic 4-factor AJCC cancer staging across 10 tumor classes.",
+                "codeRepository": "https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG",
+                "programmingLanguage": "Python",
+                "runtimePlatform": "FastAPI / ChromaDB / Docker",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "AIStudio2API v3: Multi-Process LLM Gateway & RTL Studio",
+                "description": "Multi-process local gateway unifying a Go :2048 proxy, Node.js Arabic RTL Studio :3456, and a 13-tool stdio MCP server across 52 models with automatic 429 failover.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": ["Go", "JavaScript"],
+                "runtimePlatform": "Go / Node.js 22 / Model Context Protocol",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "UrbanMind AI: Cairo Geospatial Intelligence Decision Twin",
+                "description": "Cairo geospatial decision twin modeling 10,478,084 residents across 3,488 Uber H3 hexagons with 19 physical satellite layers and counterfactual ML simulation.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": "Python",
+                "runtimePlatform": "Uber H3 / GeoTIFF / Parquet / CatBoost",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Desktop Pilot: Consent-First OS & Remote Automation MCP",
+                "description": "Dual-mode Windows FastMCP server delivering 9 automation tools, sub-250ms Arabic/English WinRT OCR, a TLS 1.3 portable Consent HUD, and an F12 hardware kill-switch.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": "Python",
+                "runtimePlatform": "Windows 10/11 / FastMCP / TLS 1.3 WSS",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Chef AI Pro 2.0: Stateful LangGraph Multi-Agent Platform",
+                "description": "Cyclical LangGraph culinary and nutrition agent combining Gemini Vision fridge OCR, parallel USDA + Tavily grounding, Fernet security, and 48/48 passing PyTests.",
+                "codeRepository": "https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-",
+                "programmingLanguage": "Python",
+                "runtimePlatform": "LangGraph / FastAPI / Docker",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "Smart Installment Ledger v6: Offline-First EXE & APK",
+                "description": "Offline-first React 19 installment ledger shipped as Windows Electron EXE and Android Capacitor 6 APK with on-device Arabic ID OCR and 153 passing tests.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": "TypeScript",
+                "runtimePlatform": "React 19 / Electron / Capacitor 6 Android",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "CareerPilot AI: Resume Gap Engine & Interview Simulator",
+                "description": "Full-stack FastAPI and SPA career platform matching PyMuPDF resume extractions against live job APIs, diagnosing skill gaps, and running scored technical interview simulations.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": ["Python", "JavaScript"],
+                "runtimePlatform": "FastAPI / SQLAlchemy / Alembic",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "FillBridge: Privacy-First Bilingual AI Form Auto-Fill (MV3)",
+                "description": "Zero-leakage Chrome Manifest V3 autofill extension with local-first Arabic/English matching, offscreen WASM OCR, an AES-GCM 256-bit vault, and 106 passing Vitest tests.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": "TypeScript",
+                "runtimePlatform": "Chrome Manifest V3 / WXT / Preact Signals",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "MoMation 3D AI Office & Zero-Browser Social API Engine",
+                "description": "Three.js 3D virtual agent office paired with a 22-tool autonomous animation production MCP pipeline and an 8-tool zero-browser official Social API publisher.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": ["TypeScript", "Python"],
+                "runtimePlatform": "Three.js / Model Context Protocol / FFmpeg",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "19-Model NLP Benchmark & 2.1ms Inference Microservice",
+                "description": "Leakage-purged NLP benchmark evaluating 19 classical, boosted, and RoBERTa architectures across 23,486 e-commerce reviews with 95.36% accuracy at 2.1ms latency.",
+                "codeRepository": "https://github.com/mostafaashrafhfic/womens-clothing-sentiment",
+                "programmingLanguage": "Python",
+                "runtimePlatform": "Scikit-Learn / LightGBM / PyTorch / FastAPI / Docker",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "item": {
+                "@type": "SoftwareSourceCode",
+                "name": "SawtStudio: Visual DAG Audio & 26-Engine ASR Cluster Studio",
+                "description": "Zero-laptop-ML visual DAG transcription studio built with React 19, @xyflow/react, and Wavesurfer v8, routing 17 node types and 26+ ASR engines across Colab/Kaggle GPU clusters.",
+                "codeRepository": "https://github.com/mostafaashrafhfic",
+                "programmingLanguage": ["TypeScript", "Python"],
+                "runtimePlatform": "React 19 / FastAPI / Colab & Kaggle GPU Cluster",
+                "author": { "@id": "https://mustafa-ashraf.com/#person" }
+              }
+            }
+          ]
+        }
       ]
     }
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
   <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-300">
     <div id="root"></div>

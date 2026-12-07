@@ -1,0 +1,141 @@
+{
+  "id": "aistudio-gateway",
+  "slug": "aistudio-gateway",
+  "priority": 2,
+  "lenses": ["flagship", "ai", "agents", "infra"],
+  "title": "AIStudio2API v3: Multi-Process LLM Gateway & RTL Studio",
+  "category": "LLM Infrastructure & MCP Servers",
+  "track": "automation",
+  "featured": true,
+  "status": "Production-Ready",
+  "tagline": "Multi-process local gateway unifying a Go :2048 proxy, Node.js Arabic RTL Studio :3456, and a 13-tool stdio MCP server across 52 models with zero cloud API billing.",
+  "role": "Systems & Protocol Architect",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/aistudio-gateway/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/aistudio-gateway/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/aistudio-gateway/01-main.webp",
+      "/assets/03_projects/aistudio-gateway/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Go & SpiderMonkey", "category": "Core Gateway (:2048)" },
+    { "name": "Node.js 22 ESM", "category": "Studio & MCP Runtime" },
+    { "name": "Model Context Protocol", "category": "13-Tool Stdio Server" },
+    { "name": "OpenAI / Anthropic / Gemini Wire", "category": "API Compatibility" },
+    { "name": "Warm Obsidian RTL SPA", "category": "Control Plane (:3456)" }
+  ],
+  "metrics": [
+    {
+      "label": "Catalog & Controls",
+      "value": "52 Models",
+      "context": "Declarative v3 schema mapping 58 wire-level tuning parameters"
+    },
+    {
+      "label": "Agent Tool Surface",
+      "value": "13 MCP Tools",
+      "context": "Chat, 4K image, 70-voice TTS, video, music, token math, and batching"
+    },
+    {
+      "label": "Parallel Throughput",
+      "value": "4x-7x Speedup",
+      "context": "Multi-account Free/Pro/Ultra pool with automatic 429 failover"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Multi-agent pipelines that mix reasoning, TTS voiceovers, 4K image generation, and transcription hit steep per-token API bills and single-account rate limits, while raw browser sessions lack OpenAI-compatible endpoints, token preflight accounting, or parallel fault isolation.",
+    "solution": "Engineered a three-tier local infrastructure hub. A compiled Go + SpiderMonkey core on port 2048 exposes OpenAI, Gemini v1beta, and Anthropic endpoints backed by a pooled Free/Pro/Ultra session scheduler; a Node.js Warm Obsidian Arabic RTL Studio on port 3456 handles live quota math, raw PCM16-to-WAV RIFF wrapping, and loop-guarded self-diagnosis; and a 13-tool stdio MCP server lets coding agents dispatch up to 24 concurrent jobs.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Pooled Session & WAA Engine (:2048)",
+        "description": "Imports authenticated browser sessions and round-robins traffic across Free, Pro, and Ultra tiers with automatic 429/5xx rotation."
+      },
+      {
+        "step": 2,
+        "title": "Declarative 58-Parameter Wire Schema",
+        "description": "Maps snake_case agent inputs onto upstream generation knobs across 52 text, image, TTS, video, music, and research models."
+      },
+      {
+        "step": 3,
+        "title": "Parallel Batch & PCM16 Audio Framing",
+        "description": "Executes up to 24 heterogeneous jobs via Promise.allSettled while locking TTS vocal timbre at 0.25 temperature and wrapping 44-byte WAV headers."
+      },
+      {
+        "step": 4,
+        "title": "RTL Control Studio & Loop-Guarded Self-Repair",
+        "description": "Serves a Warm Obsidian Arabic RTL cockpit (:3456) with RFC3339 token telemetry, delta model discovery, and secret-redacted local diagnostics."
+      }
+    ],
+    "challengesAndLearnings": "Chromium blocks port 2049 with ERR_UNSAFE_PORT and raw `:generateContent` audio streams return headerless `audio/l16` PCM16 bytes; shifting preview traffic to port 2050 and synthesizing 44-byte RIFF/WAVE headers in memory made audio playback instant across every player.",
+    "mySpecificContributions": [
+      "Architected the Node.js Arabic RTL Control Studio (:3456), `engineClient.mjs`, and loop-guarded `selfUpdater.mjs`.",
+      "Built the 13-tool `aistudio-2api` stdio MCP server including `aistudio_batch_parallel` and live `:countTokens` preflight coaching.",
+      "Authored the v3 declarative `model_options_schema.json` (52 models, 58 parameters) and multi-account quota capacity estimator."
+    ]
+  },
+  "ar": {
+    "title": "AIStudio2API v3: بوابة النماذج متعددة العمليات واستوديو التحكم العربي",
+    "category": "بنية النماذج اللغوية وخوادم MCP",
+    "status": "جاهز للإنتاج",
+    "tagline": "بوابة محلية موزعة تجمع محرك Go على المنفذ 2048 واستوديو تحكم عربي RTL على المنفذ 3456 وخادم MCP من 13 أداة عبر 52 نموذجا بتكلفة سحابية صفرية.",
+    "role": "معماري الأنظمة وبروتوكولات الربط",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "دليل النماذج والضبط",
+        "value": "52 نموذجا",
+        "context": "مخطط v3 تصريحي يربط 58 معاملا دقيقا لضبط التوليد والاستدلال"
+      },
+      {
+        "label": "أدوات الوكلاء",
+        "value": "13 أداة MCP",
+        "context": "محادثة، صور 4K، تحويل نص لصوت بـ 70 صوتا، فيديو، وحساب التوكنز"
+      },
+      {
+        "label": "تسريع التنفيذ المتوازي",
+        "value": "4x-7x أسرع",
+        "context": "توزيع الحمل عبر مجمع حسابات Free وPro وUltra مع تجاوز أخطاء 429 تلقائيا"
+      }
+    ],
+    "caseStudy": {
+      "problem": "تستهلك مسارات الوكلاء التي تدمج الاستنتاج البرمجي مع توليد الصوت والصور وتفريغ المقاطع ميزانيات API مرتفعة وتصطدم سريعا بحدود الطلبات للحساب الواحد، بينما تفتقر جلسات المتصفح الخام إلى واجهات متوافقة مع OpenAI أو حساب مسبق للتوكنز أو عزل للأعطال عند التشغيل المتوازي.",
+      "solution": "صممت بنية محلية من ثلاث طبقات؛ محرك أساسي بلغة Go وSpiderMonkey على المنفذ 2048 يوفر واجهات OpenAI وGemini وAnthropic فوق مجمع حسابات متعدد الفئات، واستوديو تحكم عربي كامل RTL على المنفذ 3456 يدير حساب الحصص اللحظي وتغليف الصوت الخام PCM16 بصيغة WAV والتشخيص الذاتي، إضافة إلى خادم MCP قياسي من 13 أداة ينفذ حتى 24 مهمة متوازية في نفس الدفعة.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "مجمع الجلسات وتدوير الحصص (:2048)",
+          "description": "استيراد الجلسات الموثقة وتوزيع الطلبات بنظام Round-Robin عبر فئات Free وPro وUltra مع التحويل الفوري عند بلوغ سقف المعدل."
+        },
+        {
+          "step": 2,
+          "title": "المخطط التصريحي لـ 58 معامل ضبط",
+          "description": "تحويل مدخلات الوكلاء القياسية تلقائيا إلى معاملات البروتوكول لـ 52 نموذجا نصيا وبصريا وصوتيا."
+        },
+        {
+          "step": 3,
+          "title": "التنفيذ المتوازي وتغليف ترويسات WAV",
+          "description": "تشغيل دفعات متوازية بعزل كامل للأخطاء مع تثبيت نبرة الصوت عند حرارة 0.25 وبناء ترويسة RIFF/WAVE بحجم 44 بايت في الذاكرة."
+        },
+        {
+          "step": 4,
+          "title": "استوديو RTL والتشخيص الذاتي المحمي",
+          "description": "لوحة قيادة عربية بتصميم Warm Obsidian تعرض استهلاك التوكنز وتكتشف النماذج الجديدة تلقائيا مع حجب الأسرار من السجلات."
+        }
+      ],
+      "challengesAndLearnings": "يحظر متصفح Chromium المنفذ 2049 بخطأ ERR_UNSAFE_PORT كما تعيد بعض نقاط التوليد الصوتية بيانات PCM16 خام دون ترويسة؛ عالجت ذلك بنقل منفذ المعاينة إلى 2050 وبناء مغلف WAV ثنائي مباشر داخل خادم Node.js.",
+      "mySpecificContributions": [
+        "بناء خادم الاستوديو العربي RTL على المنفذ 3456 ووحدات الاتصال والتحديث والتشخيص الذاتي.",
+        "تطوير خادم `aistudio-2api` ببروتوكول MCP الشامل لـ 13 أداة مع محرك الدفعات المتوازية وحساب التوكنز المسبق.",
+        "كتابة مخططات الضبط والحصص التصريحية الإصدار 3.0.0 لـ 52 نموذجا وحاسبة السعة المجمعة."
+      ]
+    }
+  }
+}

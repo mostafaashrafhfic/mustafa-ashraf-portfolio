@@ -1,0 +1,141 @@
+{
+  "id": "careerpilot-ai",
+  "slug": "careerpilot-ai",
+  "priority": 7,
+  "lenses": ["ai", "apps"],
+  "title": "CareerPilot AI: Resume Gap Engine & Interview Simulator",
+  "category": "Full-Stack AI Platforms",
+  "track": "ai",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Full-stack FastAPI and SPA career platform matching PyMuPDF resume extractions against live job APIs, diagnosing skill gaps, and running scored technical interview simulations.",
+  "role": "AI/ML & Backend Integration Lead",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/careerpilot-ai/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/careerpilot-ai/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/careerpilot-ai/01-main.webp",
+      "/assets/03_projects/careerpilot-ai/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python 3.11 & FastAPI", "category": "Async REST Backend" },
+    { "name": "SQLAlchemy & Alembic", "category": "Relational Persistence" },
+    { "name": "PyMuPDF & python-docx", "category": "Resume Extraction" },
+    { "name": "Sentence Transformers & Sklearn", "category": "Semantic Job Matching" },
+    { "name": "Modern ES6+ / React SPA", "category": "Frontend UI" }
+  ],
+  "metrics": [
+    {
+      "label": "Core Workflows",
+      "value": "3 Pillars",
+      "context": "Course aggregator, CV job-match gap scorer, and AI interview simulator"
+    },
+    {
+      "label": "Job & Course Feeds",
+      "value": "8+ Sources",
+      "context": "Adzuna, Greenhouse, Lever, Coursera, Udemy, edX, MIT OCW, and YouTube"
+    },
+    {
+      "label": "Backend Verification",
+      "value": "10 PyTests",
+      "context": "JWT OAuth2 auth, Alembic schema migrations, and Pydantic v2 contracts"
+    }
+  ],
+  "caseStudy": {
+    "problem": "University students and early-career engineers bounce across disconnected job boards, MOOC catalogs, and generic chat prompts without knowing which specific technical skills block their resume from passing target engineering job descriptions.",
+    "solution": "Built a unified career platform backed by FastAPI, Pydantic v2, SQLAlchemy, and Alembic migrations. Users upload PDF or DOCX resumes parsed via PyMuPDF, receive transparent semantic match scores and missing-skill diagnostics against live Adzuna, Greenhouse, and Lever listings, get direct course recommendations from Coursera, edX, and MIT OCW to close each gap, and practice configurable technical and HR interviews with scored answer rubrics.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Structured PDF & DOCX Resume Parsing",
+        "description": "Extracts experience, project stacks, and education blocks from uploaded CVs using PyMuPDF and python-docx."
+      },
+      {
+        "step": 2,
+        "title": "Multi-API Job Aggregation & Semantic Scoring",
+        "description": "Pulls live openings from Adzuna, Greenhouse, and Lever, computing vector similarity and explicit missing-skill lists."
+      },
+      {
+        "step": 3,
+        "title": "Targeted Multi-Platform Course Bridging",
+        "description": "Maps detected skill gaps directly to filtered learning modules across Coursera, Udemy, edX, MIT OCW, and YouTube."
+      },
+      {
+        "step": 4,
+        "title": "Configurable Technical & HR Mock Interviews",
+        "description": "Runs interactive role- and difficulty-tuned interview sessions with follow-up probing and structured performance scorecards."
+      }
+    ],
+    "challengesAndLearnings": "Raw cosine similarity between a full CV and a noisy job post diluted critical hard-skill requirements; extracting normalized technical skill tokens prior to semantic scoring made gap recommendations specific and actionable.",
+    "mySpecificContributions": [
+      "Engineered the PyMuPDF/DOCX resume parser, semantic job-matching scorer, and skill-gap-to-course recommender.",
+      "Built the stateful AI interview simulator service with per-answer rubric scoring and final feedback reports.",
+      "Configured Pydantic v2 schemas, JWT OAuth2 security, Alembic database migrations, and PyTest backend checks."
+    ]
+  },
+  "ar": {
+    "title": "CareerPilot AI: منصة تحليل الفجوة المهارية ومحاكاة المقابلات التقنية",
+    "category": "منصات التطوير المهني المتكاملة بالذكاء الاصطناعي",
+    "status": "جاهز للإنتاج",
+    "tagline": "منصة متكاملة بـ FastAPI تحلل السير الذاتية عبر PyMuPDF وتطابقها مع واجهات الوظائف الحية لتشخيص الفجوة المهارية ومحاكاة المقابلات التقنية.",
+    "role": "قائد تكامل الذكاء الاصطناعي وتطوير الخلفية",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "مسارات المنصة",
+        "value": "3 محركات",
+        "context": "استكشاف الكورسات، مطابقة السيرة الذاتية بالوظائف، ومحاكي المقابلات"
+      },
+      {
+        "label": "مصادر الوظائف والتعلم",
+        "value": "8+ منصات",
+        "context": "تكامل مع Adzuna وGreenhouse وLever وCoursera وedX وMIT OCW"
+      },
+      {
+        "label": "تحقق الخلفية",
+        "value": "10 اختبارات",
+        "context": "مصادقة JWT وترحيل قواعد البيانات Alembic وعقود Pydantic v2"
+      }
+    ],
+    "caseStudy": {
+      "problem": "يتشتت الطلاب والخريجون بين مواقع التوظيف ومنصات الكورسات المتفرقة دون أداة تشخص بدقة ما ينقص سيرتهم الذاتية من مهارات تقنية للتأهل لوظيفة محددة، أو تدربهم عمليا على أسئلة المقابلات قبل التقديم الفعلي.",
+      "solution": "بنيت منصة تطوير مهني متكاملة بواجهة سريعة وخلفية FastAPI مع قواعد بيانات مدارة عبر SQLAlchemy وAlembic. يحلل النظام ملفات السيرة الذاتية PDF وDOCX عبر PyMuPDF، ويحسب نسبة التطابق الدلالي مع الوظائف المجمعة من Adzuna وGreenhouse وLever، ثم يحدد المهارات الناقصة ويرشح الكورسات المناسبة لسدها، مع محاكي مقابلات تقنية وسلوكية يصدر بطاقة تقييم تفصيلية لكل إجابة.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "تحليل السير الذاتية المهيكلة (PDF وDOCX)",
+          "description": "استخلاص المهارات والمشاريع والخبرات من ملفات المرشح بدقة باستخدام PyMuPDF وpython-docx."
+        },
+        {
+          "step": 2,
+          "title": "تجميع الوظائف وحساب الفجوة المهارية",
+          "description": "سحب الفرص الحية من Adzuna وGreenhouse وLever ومقارنتها دلاليا بالسيرة الذاتية لكشف المتطلبات غير المغطاة."
+        },
+        {
+          "step": 3,
+          "title": "الربط المباشر بمسارات التعلم",
+          "description": "ترشيح كورسات محددة من Coursera وedX وMIT OCW وUdemy مرتبطة مباشرة بكل مهارة ناقصة."
+        },
+        {
+          "step": 4,
+          "title": "محاكي المقابلات التقنية والموارد البشرية",
+          "description": "إجراء جلسات مقابلة تفاعلية قابلة لضبط التخصص والصعوبة مع أسئلة متابعة وتقييم رقمي لنقاط القوة والضعف."
+        }
+      ],
+      "challengesAndLearnings": "المقارنة النصية الكاملة بين السيرة الذاتية وإعلان الوظيفة الطويل كانت تخفي غياب مهارات أساسية؛ لذا فصلت استخراج المفاهيم التقنية المعيارية قبل حساب التشابه الدلالي لجعل تشخيص الفجوة دقيقا وقابلا للتنفيذ.",
+      "mySpecificContributions": [
+        "تطوير محرك قراءة السير الذاتية وحساب نسب التطابق الوظيفي وترشيح الكورسات لسد الفجوات.",
+        "بناء خدمة محاكاة المقابلات التفاعلية ونظام التقييم اللحظي للإجابات.",
+        "إعداد عقود Pydantic v2 ومصادقة JWT وترحيلات Alembic واختبارات PyTest الخلفية."
+      ]
+    }
+  }
+}

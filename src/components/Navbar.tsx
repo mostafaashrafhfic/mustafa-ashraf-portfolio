@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+// Streamlined top navigation bar for the 6 crisp engineering sections.
+
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Terminal,
@@ -6,454 +8,411 @@ import {
   X,
   FileText,
   Calendar,
-  Sparkles,
   Github,
   Linkedin,
   Award,
+  Search,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import { usePortfolioConfig } from '../context/PortfolioConfigContext';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 import { sendTelegramActionAlert } from '../utils/submissionService';
 
 interface NavbarProps {
   onOpenAiAudit?: () => void;
+  onOpenCommandPalette?: () => void;
+  onOpenArsenal?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAiAudit }) => {
+const NAV_SECTION_IDS = [
+  'hero',
+  'work',
+  'architecture',
+  'capabilities',
+  'engagements',
+  'contact',
+] as const;
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const { language, toggleLanguage, t } = useLanguage();
+  const isAr = language === 'ar';
+  const { config } = usePortfolioConfig();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-  const [terminalMode, setTerminalMode] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('hero');
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
+
+  useModalFocusTrap(mobileMenuOpen, drawerPanelRef, () => setMobileMenuOpen(false));
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Scroll detection for navbar background
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Scroll-Spy with IntersectionObserver
+  // Lightweight IntersectionObserver on the 6 persistent section wrappers
   useEffect(() => {
-    const sections = ['hero', 'problems', 'projects', 'agentic', 'services', 'process', 'proof', 'radar', 'about', 'contact'];
-    const observers: IntersectionObserver[] = [];
+    if (typeof IntersectionObserver === 'undefined') return;
 
-    sections.forEach((id) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-22% 0px -64% 0px' }
+    );
+
+    NAV_SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                setActiveSection(id);
-              }
-            });
-          },
-          { rootMargin: '-20% 0px -70% 0px' }
-        );
-        observer.observe(el);
-        observers.push(observer);
-      }
+      if (el) observer.observe(el);
     });
 
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-    };
+    return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
-
-  // Close on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
-
-  const handleNavClick = (href: string) => {
+  const navigateToSection = (href: string) => {
     setMobileMenuOpen(false);
     document.body.style.overflow = '';
     const id = href.replace('#', '');
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${window.location.search}${href}`
+    );
+
     const element = document.getElementById(id);
     if (element) {
-      setTimeout(() => {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    }
-  };
-
-  // Terminal Mode Easter Egg Toggle
-  const toggleTerminalMode = () => {
-    const nextState = !terminalMode;
-    setTerminalMode(nextState);
-    if (nextState) {
-      document.documentElement.classList.add('theme-crt-terminal');
-    } else {
-      document.documentElement.classList.remove('theme-crt-terminal');
+      const y = element.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
   };
 
   const navLinks = [
-    { name: t('nav', 'problems', 'Problems'), href: '#problems', id: 'problems' },
-    { name: t('nav', 'projects', 'Selected Work'), href: '#projects', id: 'projects' },
-    { name: t('nav', 'agentic', 'Live DAG'), href: '#agentic', id: 'agentic' },
-    { name: t('nav', 'services', 'Services'), href: '#services', id: 'services' },
-    { name: t('nav', 'process', 'Process'), href: '#process', id: 'process' },
-    { name: t('nav', 'proof', 'Proof'), href: '#proof', id: 'proof' },
-    { name: t('nav', 'radar', 'Tech Radar'), href: '#radar', id: 'radar' },
-    { name: t('nav', 'about', 'About'), href: '#about', id: 'about' },
-    { name: t('nav', 'contact', 'Contact'), href: '#contact', id: 'contact' },
+    { name: t('nav', 'work', isAr ? 'الأعمال' : 'Work'), href: '#work', id: 'work' },
+    {
+      name: t('nav', 'architecture', isAr ? 'المعمارية' : 'Architecture'),
+      href: '#architecture',
+      id: 'architecture',
+    },
+    {
+      name: t('nav', 'capabilities', isAr ? 'القدرات' : 'Capabilities'),
+      href: '#capabilities',
+      id: 'capabilities',
+    },
+    {
+      name: t('nav', 'engagements', isAr ? 'التعاقد والخبرة' : 'Engagements'),
+      href: '#engagements',
+      id: 'engagements',
+    },
+    { name: t('nav', 'contact', isAr ? 'تواصل' : 'Contact'), href: '#contact', id: 'contact' },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 pt-[env(safe-area-inset-top)] ${
         scrolled
-          ? 'bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 shadow-lg shadow-black/40 py-2.5'
-          : 'bg-transparent py-3.5 sm:py-5'
+          ? 'bg-zinc-950/92 backdrop-blur-md border-b border-zinc-800/85 shadow-lg shadow-black/40 py-2'
+          : 'bg-zinc-950/75 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none border-b border-zinc-900/60 lg:border-b-0 py-2.5 sm:py-3.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3">
           {/* Logo / Monogram */}
           <a
             href="#hero"
-            className="flex items-center gap-2.5 group cursor-pointer"
-            aria-label="Mustafa Ashraf Home"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center gap-2.5 group cursor-pointer shrink-0 min-h-[44px]"
+            aria-label={isAr ? 'مصطفى أشرف - الصفحة الرئيسية' : 'Mustafa Ashraf Home'}
           >
-            <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400/80 group-hover:shadow-[0_0_15px_rgba(6,182,212,0.35)] transition-all">
+            <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400 group-hover:border-cyan-400/70 transition-colors">
               <Terminal className="w-4 h-4" />
             </div>
-            <div className="flex flex-col">
-              <span className="font-mono text-sm font-bold text-zinc-100 tracking-wider group-hover:text-cyan-400 transition-colors">
+            <div className="flex flex-col text-start">
+              <span
+                dir="ltr"
+                className="ltr-isolate font-mono text-xs sm:text-sm font-bold text-zinc-100 tracking-wider group-hover:text-cyan-300 transition-colors leading-tight"
+              >
                 MUSTAFA.AI
               </span>
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest -mt-1">
-                SYSTEMS ENG
+              <span className="text-[10px] font-mono text-zinc-400 leading-tight">
+                {isAr ? 'هندسة أنظمة AI' : 'SYSTEMS ENG'}
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links with Scroll-Spy Active Indicator */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-zinc-900/70 p-1 xl:p-1.5 rounded-full border border-zinc-800/80 backdrop-blur-md shadow-inner shadow-black/40">
+          {/* Desktop Navigation Links — 5 Crisp Section Anchors */}
+          <nav
+            aria-label={isAr ? 'التنقل الرئيسي' : 'Primary Navigation'}
+            className="hidden lg:flex items-center gap-1 bg-zinc-900/85 p-1 rounded-full border border-zinc-800/90 backdrop-blur-md"
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
-                  className={`relative px-2.5 xl:px-3 py-1 rounded-full text-[11px] xl:text-xs transition-all duration-200 ${
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToSection(link.href);
+                  }}
+                  className={`relative whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs transition-all duration-150 ${
                     isActive
-                      ? 'text-cyan-300 font-semibold bg-cyan-950/60 border border-cyan-800/60 shadow-sm shadow-cyan-950/50'
-                      : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+                      ? 'text-cyan-300 font-semibold bg-cyan-950/75 border border-cyan-800/70'
+                      : 'text-zinc-300 hover:text-white hover:bg-zinc-800/60 border border-transparent'
                   }`}
                 >
                   <span>{link.name}</span>
-                  {isActive && (
-                    <span className="absolute -bottom-1 left-2.5 right-2.5 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full" />
-                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Action Bar */}
-          <div className="hidden lg:flex items-center gap-2">
-            {/* Terminal Mode Toggle Button */}
-            <button
-              onClick={toggleTerminalMode}
-              title="Toggle CRT Terminal Mode (Hacker Easter Egg)"
-              aria-label="Toggle CRT Terminal Mode"
-              className={`px-2.5 py-1.5 rounded-lg border transition-all text-xs font-mono flex items-center gap-1.5 ${
-                terminalMode
-                  ? 'bg-emerald-950/80 border-emerald-500 text-emerald-400 shadow-md shadow-emerald-950/50'
-                  : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-              }`}
-            >
-              <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="text-[10px]">{terminalMode ? t('nav', 'crtOn', 'CRT ON') : t('nav', 'crtOff', 'CRT')}</span>
-            </button>
+          {/* Desktop Right Action Bar: Ctrl+K, EN/AR, Resume, Primary CTA */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                title={isAr ? 'لوحة الأوامر والبحث السريع (Ctrl+K)' : 'Quick Command Palette (Ctrl+K)'}
+                aria-label={isAr ? 'فتح لوحة الأوامر السريعة' : 'Open Command Palette'}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-zinc-800 bg-zinc-900/90 hover:bg-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white text-xs font-mono transition-colors whitespace-nowrap"
+              >
+                <Search className="w-3.5 h-3.5 text-cyan-400" />
+                <kbd
+                  dir="ltr"
+                  className="ltr-isolate text-[10px] text-zinc-400 bg-zinc-950 px-1.5 py-0.5 rounded border border-zinc-800"
+                >
+                  Ctrl K
+                </kbd>
+              </button>
+            )}
 
-            {/* Language Toggle: Exactly 2 characters (AR / EN) */}
             <button
+              type="button"
               onClick={toggleLanguage}
               title={language === 'en' ? 'التحويل للعربية' : 'Switch to English'}
-              aria-label="Toggle Language"
-              className="px-2.5 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-800 hover:border-cyan-500/50 text-cyan-400 hover:text-cyan-300 font-mono text-xs font-bold transition-all select-none"
+              aria-label={language === 'en' ? 'Switch language to Arabic' : 'Switch language to English'}
+              className="min-h-[38px] min-w-[42px] px-2.5 py-1.5 rounded-xl border border-zinc-800 bg-zinc-900/90 hover:bg-zinc-800 hover:border-cyan-500/50 text-cyan-400 hover:text-cyan-300 font-mono text-xs font-bold transition-colors select-none whitespace-nowrap"
             >
-              {language === 'en' ? 'AR' : 'EN'}
+              {language === 'en' ? 'عربي' : 'EN'}
             </button>
 
-            {/* GitHub Direct Link Button */}
             <a
-              href={PERSONAL_INFO.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 hover:border-zinc-500 rounded-lg transition-colors"
-              title="Inspect Mustafa's GitHub Repositories"
-              aria-label="Mustafa Ashraf on GitHub"
-            >
-              <Github className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="hidden xl:inline">GitHub</span>
-            </a>
-
-            {/* Resume Button */}
-            <a
-              href={PERSONAL_INFO.resumeUrl}
+              href={config.contact.resumeUrl || PERSONAL_INFO.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
               download="Mustafa-Ashraf-Resume.pdf"
               onClick={() =>
                 sendTelegramActionAlert(
-                  'تحميل / فتح السيرة الذاتية (CV / Resume)',
-                  PERSONAL_INFO.resumeUrl
+                  'Resume Download',
+                  config.contact.resumeUrl || PERSONAL_INFO.resumeUrl
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors"
-              aria-label="Download Resume"
+              className="inline-flex min-h-[38px] items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 rounded-xl transition-colors whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5 text-cyan-400" />
               <span>{t('nav', 'resume', 'Resume')}</span>
             </a>
 
-            {/* Certificates Button (Wide Screens) */}
-            <a
-              href={PERSONAL_INFO.certificatesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                sendTelegramActionAlert(
-                  'فتح الشهادات على Google Drive (Navbar)',
-                  PERSONAL_INFO.certificatesUrl
-                )
-              }
-              className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/80 rounded-lg transition-colors"
-              aria-label="View Certificates on Google Drive"
-            >
-              <Award className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{t('nav', 'certificates', 'Certificates')}</span>
-            </a>
-
-            {/* Direct Discovery Call CTA */}
             <a
               href="#contact"
-              onClick={() =>
-                sendTelegramActionAlert(
-                  'الضغط على Book Call في الـ Navbar',
-                  '09 Contact'
-                )
-              }
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 border border-cyan-300 rounded-lg shadow-sm shadow-cyan-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToSection('#contact');
+              }}
+              className="cta-sheen min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 rounded-xl transition-all hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>{t('nav', 'bookCall', 'Book Call')}</span>
+              <span>{t('nav', 'bookCall', 'Start Project')}</span>
             </a>
           </div>
 
-          {/* Mobile Menu Actions (44x44px minimum tap targets) */}
-          <div className="flex items-center gap-2 lg:hidden">
-            {/* Mobile Language Toggle: Exactly 2 characters (AR / EN) */}
+          {/* Mobile & Tablet Header Actions (>= 44x44px tap targets) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                aria-label={isAr ? 'البحث السريع ولوحة الأوامر' : 'Quick Search & Commands'}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-cyan-400 bg-zinc-900/90 border border-zinc-800 active:scale-95 transition-transform"
+              >
+                <Search className="w-4 h-4" />
+              </button>
+            )}
+
             <button
+              type="button"
               onClick={toggleLanguage}
-              aria-label="Toggle Language"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center font-mono text-xs font-bold text-cyan-400 bg-zinc-900/90 border border-zinc-800 rounded-xl active:scale-95 transition-all select-none"
+              aria-label={language === 'en' ? 'التحويل للعربية' : 'Switch to English'}
+              className="min-h-[44px] min-w-[44px] px-2.5 flex items-center justify-center font-mono text-xs font-bold text-cyan-400 bg-zinc-900/90 border border-zinc-800 rounded-xl active:scale-95 transition-transform select-none"
             >
-              {language === 'en' ? 'AR' : 'EN'}
+              {language === 'en' ? 'عربي' : 'EN'}
             </button>
 
             <button
-              onClick={toggleTerminalMode}
-              aria-label="Toggle CRT Terminal Mode"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-zinc-200 bg-zinc-900/90 border border-zinc-800 rounded-xl"
-            >
-              <Terminal className="w-4 h-4 text-cyan-400" />
-            </button>
-            <button
+              type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-300 hover:text-white rounded-xl bg-zinc-900/90 border border-zinc-800 active:scale-95 transition-all"
-              aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-200 hover:text-white rounded-xl bg-zinc-900/90 border border-zinc-800 active:scale-95 transition-transform"
+              aria-label={
+                mobileMenuOpen
+                  ? isAr
+                    ? 'إغلاق القائمة'
+                    : 'Close Menu'
+                  : isAr
+                  ? 'فتح القائمة'
+                  : 'Open Menu'
+              }
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-cyan-400" />
-              ) : (
-                <Menu className="w-5 h-5 text-zinc-200" />
-              )}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-cyan-400" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Fullscreen Slide-over Mobile Drawer (Rendered via Portal to break out of containing blocks) */}
-      {mounted && mobileMenuOpen && createPortal(
-        <div
-          className="fixed inset-0 z-[9999] lg:hidden flex justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile Navigation"
-        >
-          {/* Backdrop Blur */}
+      {/* Fullscreen Slide-over Drawer (Portal) */}
+      {mounted &&
+        mobileMenuOpen &&
+        createPortal(
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300"
-            onClick={() => setMobileMenuOpen(false)}
-            aria-hidden="true"
-          />
+            className="fixed inset-0 z-[9999] lg:hidden flex justify-end"
+            role="dialog"
+            aria-modal="true"
+            aria-label={isAr ? 'قائمة التنقل' : 'Navigation Menu'}
+          >
+            <div
+              className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity duration-200"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
 
-          {/* Drawer Container */}
-          <div className="relative z-10 w-[85%] max-w-[320px] h-full bg-zinc-950 border-l border-zinc-800/90 p-5 sm:p-6 flex flex-col justify-between shadow-2xl shadow-black overflow-y-auto">
-            <div>
-              {/* Drawer Header with 44px close target */}
-              <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400">
-                    <Terminal className="w-4 h-4" />
-                  </div>
-                  <span className="font-semibold text-zinc-100 text-sm">MUSTAFA.AI</span>
-                </div>
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700"
-                  aria-label="Close Navigation Menu"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Navigation Links with 44px tap targets */}
-              <nav className="mt-4 space-y-1">
-                {navLinks.map((link) => {
-                  const isActive = activeSection === link.id;
-                  return (
-                    <a
-                      key={link.name}
-                      href={link.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleNavClick(link.href);
-                      }}
-                      className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
-                        isActive
-                          ? 'bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 font-semibold'
-                          : 'text-zinc-300 hover:text-white hover:bg-zinc-900/80'
-                      }`}
+            <div
+              ref={drawerPanelRef}
+              className="relative z-10 w-[86%] max-w-[340px] h-full bg-zinc-950 border-s border-zinc-800/90 px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col justify-between shadow-2xl shadow-black overflow-y-auto overscroll-contain"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-4 border-b border-zinc-800">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-cyan-400">
+                      <Terminal className="w-4 h-4" />
+                    </div>
+                    <span
+                      dir="ltr"
+                      className="ltr-isolate font-mono font-bold text-zinc-100 text-sm"
                     >
-                      {link.name}
-                    </a>
-                  );
-                })}
-              </nav>
-            </div>
+                      MUSTAFA.AI
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800"
+                    aria-label={isAr ? 'إغلاق القائمة' : 'Close Navigation Menu'}
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
 
-            {/* Drawer Footer Actions */}
-            <div className="pt-4 border-t border-zinc-800 space-y-2.5">
-              {onOpenAiAudit && (
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenAiAudit();
+                <nav className="mt-4 space-y-1.5">
+                  {navLinks.map((link) => {
+                    const isActive = activeSection === link.id;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateToSection(link.href);
+                        }}
+                        className={`min-h-[46px] flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                          isActive
+                            ? 'bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 font-semibold'
+                            : 'text-zinc-300 hover:text-white hover:bg-zinc-900/80 border border-transparent'
+                        }`}
+                      >
+                        {link.name}
+                      </a>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              <div className="pt-4 mt-4 border-t border-zinc-800 space-y-2.5">
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToSection('#contact');
                   }}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 hover:bg-cyan-900/60 transition-colors"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-colors"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>AI Readiness Audit</span>
-                </button>
-              )}
-
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  sendTelegramActionAlert(
-                    'الضغط على Start a Project في قائمة الموبايل',
-                    'Mobile Drawer #contact'
-                  );
-                  handleNavClick('#contact');
-                }}
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-md shadow-cyan-500/20"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>{t('nav', 'startProject', 'Start a Project / Book Call')}</span>
-              </a>
-
-              <a
-                href={PERSONAL_INFO.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Mustafa-Ashraf-Resume.pdf"
-                onClick={() =>
-                  sendTelegramActionAlert(
-                    'تحميل / فتح السيرة الذاتية (قائمة الموبايل)',
-                    PERSONAL_INFO.resumeUrl
-                  )
-                }
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all"
-              >
-                <FileText className="w-4 h-4 text-cyan-400" />
-                <span>{t('nav', 'resume', 'Resume')} (PDF)</span>
-              </a>
-
-              <a
-                href={PERSONAL_INFO.certificatesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  sendTelegramActionAlert(
-                    'فتح الشهادات على Google Drive (قائمة الموبايل)',
-                    PERSONAL_INFO.certificatesUrl
-                  )
-                }
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-cyan-300 bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 transition-all"
-              >
-                <Award className="w-4 h-4 text-cyan-400" />
-                <span>{t('nav', 'certificates', 'Certificates')} (Drive)</span>
-              </a>
-
-              <div className="flex items-center justify-center gap-3 pt-2">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 rounded-xl transition-colors"
-                  aria-label="Mustafa Ashraf on GitHub"
-                >
-                  <Github className="w-4 h-4" />
+                  <Calendar className="w-4 h-4" />
+                  <span>{t('nav', 'startProject', 'Start a Project / Book Call')}</span>
                 </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 rounded-xl transition-colors"
-                  aria-label="Mustafa Ashraf on LinkedIn"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={config.contact.resumeUrl || PERSONAL_INFO.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="Mustafa-Ashraf-Resume.pdf"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl font-medium text-xs text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <span>{t('nav', 'resume', 'Resume')}</span>
+                  </a>
+
+                  <a
+                    href={config.contact.certificatesUrl || PERSONAL_INFO.certificatesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl font-medium text-xs text-cyan-300 bg-cyan-950/40 hover:bg-cyan-950/70 border border-cyan-800/60 transition-colors"
+                  >
+                    <Award className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                    <span>{t('nav', 'certificates', 'Certificates')}</span>
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-center gap-3 pt-1">
+                  <a
+                    href={config.contact.github || PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 rounded-xl transition-colors"
+                    aria-label="Mustafa Ashraf on GitHub"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={config.contact.linkedin || PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 rounded-xl transition-colors"
+                    aria-label="Mustafa Ashraf on LinkedIn"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </div>,
-        document.body
-      )}
+          </div>,
+          document.body
+        )}
     </header>
   );
 };

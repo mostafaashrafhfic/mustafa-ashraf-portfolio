@@ -1,0 +1,97 @@
+# Mustafa Ashraf (مصطفى أشرف) - Production AI, ML & Agentic Systems Engineer
+
+> Production AI, Machine Learning, and Systems Engineer based in Cairo, Egypt (available for global remote and on-site engagements). Designs citation-grounded Clinical RAG platforms, multi-process LLM gateways, Model Context Protocol (MCP) automation servers, hexagonal geospatial digital twins, offline-first cross-platform applications, and sub-5ms NLP microservices backed by 370+ automated tests.
+
+## Core Identity & Direct Contact
+- **Name:** Mustafa Ashraf (مصطفى أشرف)
+- **Title:** Production AI & ML Systems Engineer | AI & ML Technical Trainer (DEPI, NTI, CREATIVA)
+- **Primary Website:** https://mustafa-ashraf.com/
+- **Arabic RTL Experience:** https://mustafa-ashraf.com/ar
+- **Email:** mostafaashrafhfic@gmail.com
+- **WhatsApp / Phone:** +20 101 063 5632 (https://wa.me/201010635632)
+- **GitHub:** https://github.com/mostafaashrafhfic
+- **LinkedIn:** https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/
+- **Resume (PDF):** https://mustafa-ashraf.com/assets/05_resume/Mustafa-Ashraf-Resume.pdf
+- **Verified Certificates:** https://drive.google.com/drive/folders/1sJCDIt3O7ut0yxjdyNBiukWV9XvVXLpF?usp=sharing
+
+## Domain-Curated Portfolio Lenses (Rule-of-3 Views)
+- **Flagship Trio (`/`):** https://mustafa-ashraf.com/ (`oncorag`, `aistudio-gateway`, `urbanmind-ai`)
+- **AI Systems & LLM Gateways (`/ai`):** https://mustafa-ashraf.com/ai (`oncorag`, `aistudio-gateway`, `chef-ai-pro`)
+- **Hybrid RAG & Grounded Search (`/rag`):** https://mustafa-ashraf.com/rag (`oncorag`, `urbanmind-ai`, `careerpilot-ai`)
+- **Autonomous Agents & MCP Servers (`/agents`):** https://mustafa-ashraf.com/agents (`aistudio-gateway`, `desktop-pilot`, `chef-ai-pro`)
+- **OS, Browser & Workflow Automation (`/automation`):** https://mustafa-ashraf.com/automation (`desktop-pilot`, `fillbridge`, `momation-studio`)
+- **Machine Learning & Geospatial Data (`/ml`):** https://mustafa-ashraf.com/ml (`urbanmind-ai`, `sentiment-onnx`, `oncorag`)
+- **Cross-Platform Desktop, Mobile & Web Apps (`/apps`):** https://mustafa-ashraf.com/apps (`smart-ledger-v6`, `careerpilot-ai`, `fillbridge`)
+- **Distributed Audio & Media Pipelines (`/media`):** https://mustafa-ashraf.com/media (`momation-studio`, `aistudio-gateway`, `desktop-pilot`)
+- **Arabic RTL Counterparts:** Prefix any route with `/ar` (for example `https://mustafa-ashraf.com/ar/agents` or `https://mustafa-ashraf.com/ar/apps`).
+
+## Quantitative Engineering Benchmarks
+- **11 Verifiable Production Systems** across clinical healthcare, LLM infrastructure, geospatial ML, OS security automation, fintech, browser privacy, and distributed speech processing.
+- **370+ Automated Tests Passing** across Python PyTest, TypeScript Vitest, Node.js test runners, and Firebase Firestore Emulator suites (including `153` in Smart Ledger v6, `106` in FillBridge MV3, `48/48` in Chef AI Pro, `42+` in MoMation Studio, `31` in Desktop Pilot, and `23` in SawtStudio).
+- **2.1ms CPU Inference Latency** at **95.36% pure-text accuracy** on a leakage-purged 19-model NLP benchmark across 23,486 e-commerce reviews (`4.2ms` on LightGBM; `89.48%` balanced accuracy on 125M RoBERTa).
+- **< 250ms Bilingual WinRT OCR** (`ar` + `en`) with `< 15ms` RAM crop zooming, `0..1000` PerMonitorV2 DPI coordinate mapping, and `F12` hardware kill-switch safety.
+- **10,478,084 Residents Conserved** across **3,488 Uber H3 Resolution-8 Hexagons** (`250+` features per cell across `19` physical satellite and infrastructure layers; `99.38%` road graph connectivity over `24,122 km`).
+- **52 Live Multimodal Models & 50+ Native MCP Tools** authored across `aistudio-2api` (`13` tools), `desktop-pilot` (`9` tools), `momation-studio` (`22` tools), and `social-api-publisher` (`8` tools).
+
+## Complete Engineering Arsenal (11 Production Systems)
+
+### 1. OncoRAG Ultra: Clinical Oncology Hybrid RAG (`oncorag`)
+- **Repository:** https://github.com/mostafaashrafhfic/OncoRAG-ULTRA-RAG
+- **Stack:** Python 3.10+, FastAPI, ChromaDB, Google Gemini Vision, Deterministic AJCC TNM Engine, Docker
+- **Summary:** Table-aware ChromaDB indexing of official NCCN oncology guidelines paired with Gemini Vision histology/lab extraction, deterministic 4-factor AJCC risk scoring across 10 verified cancer classes, and dual Tumor-Board / patient-family reporting.
+
+### 2. AIStudio2API v3: Multi-Process LLM Gateway & RTL Studio (`aistudio-gateway`)
+- **Stack:** Go & SpiderMonkey (`:2048`), Node.js 22 ESM (`:3456`), 13-Tool Stdio MCP Server, Warm Obsidian Arabic RTL SPA
+- **Summary:** Local zero-billing gateway exposing OpenAI, Anthropic, and Gemini wire APIs across 52 models and 58 declarative tuning parameters, backed by multi-account Free/Pro/Ultra round-robin failover, 4x-7x parallel batch execution, PCM16-to-WAV RIFF framing, and loop-guarded local diagnostics.
+
+### 3. UrbanMind AI: Cairo Geospatial Intelligence Decision Twin (`urbanmind-ai`)
+- **Stack:** Python, Parquet, Uber H3 (Resolution 8), GeoTIFF (Landsat 8/9, Sentinel-2/5P, Copernicus GLO-30), CatBoost, LightGBM, HDBSCAN, MCLP
+- **Summary:** Mass-conserved urban feature store (`3,488 rows x 250+ columns`) covering Cairo Governorate (`2,887.82 km²`, `10,478,084` residents) across 19 certified physical and transit layers (`99.38%` road topology connectivity across `24,122 km`), driving facility siting and counterfactual policy simulation.
+
+### 4. Desktop Pilot: Consent-First OS & Remote Automation MCP (`desktop-pilot`)
+- **Stack:** Python, FastMCP (9 Tools), Win32 UIA, WinRT OCR, TLS 1.3 WSS (`:45890`), PyTest (`31` tests)
+- **Summary:** Dual-mode Windows automation server combining zero-install AnyDesk/RustDesk inner video canvas lock (Mode A, with letterbox stripping and UTF-16LE clipboard Arabic bridge) and a portable TLS 1.3 Consent HUD executable (Mode B, rotating 6-digit PIN, live permission toggles, and `F12` hardware kill-switch).
+
+### 5. Chef AI Pro 2.0: Stateful LangGraph Multi-Agent Platform (`chef-ai-pro`)
+- **Repository:** https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-
+- **Stack:** Python 3.11+, LangGraph, LangChain, Gemini Flash Vision, FastAPI, SQLAlchemy 2.0, Alembic, Tavily, USDA FoodData, Docker
+- **Summary:** Cyclical LangGraph agent combining fridge photo OCR, parallel USDA nutrition and Tavily web grounding, bounded 3-retry allergen guardrails, JWT + Fernet security, instant AbortController stop, and `48/48` passing async PyTests.
+
+### 6. Smart Installment Ledger v6: Offline-First EXE & APK (`smart-ledger-v6`)
+- **Stack:** React 19, TypeScript 7, Vite 8, Capacitor 6 (Android SDK 34 APK), Electron (Windows x64 EXE), IndexedDB, WebCrypto, Tesseract.js v7 (`ara`+`eng`), Firestore
+- **Summary:** Offline-first installment accounting app with bundled Arabic/English National ID OCR, fuzz-tested integer money math, device-local WebCrypto keys, tenant-isolated append-only Firestore sync, Google Sheets backup, and `153` automated tests (`139` unit/fuzz/resilience + `14` Firestore emulator checks).
+
+### 7. CareerPilot AI: Resume Gap Engine & Interview Simulator (`careerpilot-ai`)
+- **Stack:** Python 3.11, FastAPI, Pydantic v2, SQLAlchemy, Alembic, PyMuPDF, Sentence Transformers, Scikit-Learn, Modern SPA
+- **Summary:** Full-stack career engine parsing PDF/DOCX resumes via PyMuPDF, computing semantic match scores and missing-skill diagnostics against Adzuna/Greenhouse/Lever openings, mapping gaps to Coursera/edX/MIT OCW courses, and running scored technical and HR mock interviews.
+
+### 8. FillBridge: Privacy-First Bilingual AI Form Auto-Fill (`fillbridge`)
+- **Stack:** TypeScript 5.6, WXT (Chrome Manifest V3), Preact 10.25 & Signals, Offscreen Tesseract.js v5 WASM, IndexedDB + OPFS, WebCrypto AES-GCM 256-bit, Vitest (`106` tests)
+- **Summary:** Zero-leakage Chrome MV3 side-panel extension with on-demand host permissions, CLAHE/Sauvola offscreen document OCR, WeakRef shadow-DOM/iframe scanning, local-first Arabic/English concept matching, and a strict zero-guessing Government Mode verified by `106` passing Vitest tests across `23` suites.
+
+### 9. MoMation 3D AI Office & Zero-Browser Social API Engine (`momation-studio`)
+- **Stack:** Three.js, React 18 (`@modelcontextprotocol/ext-apps`), Python MCP Servers (`30` tools), FFmpeg, Whisper, YouTube Data v3, Meta Graph v21, TikTok API v2
+- **Summary:** Interactive 3D virtual agent office paired with a 22-tool autonomous animation pipeline (character-sheet locks, Whisper word-level EDL alignment, FFmpeg 9:16 vertical extraction, `42+` regression checks) and an 8-tool zero-browser official API publisher.
+
+### 10. 19-Model NLP Benchmark & 2.1ms Inference Microservice (`sentiment-onnx`)
+- **Repository:** https://github.com/mostafaashrafhfic/womens-clothing-sentiment
+- **Stack:** Python 3.10+, FastAPI, Scikit-Learn, LightGBM 4.3, PyTorch 2.1, RoBERTa (125M), SciPy 15k Sparse TF-IDF, Docker
+- **Summary:** Target-leakage-purged empirical benchmark across 23,486 reviews (`19,818` binary and `22,641` 3-class suites) comparing 19 classical, Platt-calibrated SVM ensemble, LightGBM, and RoBERTa architectures, served via a thread-safe Dockerized FastAPI microservice in `2.1ms`.
+
+### 11. SawtStudio: Visual DAG Audio & 26-Engine ASR Cluster Studio (`sawt-studio`)
+- **Stack:** React 19, `@xyflow/react` 13, Wavesurfer.js v8, Tailwind CSS v4, FastAPI, Pydantic v2, Multi-Account Colab/Kaggle GPU Scheduler (`23` PyTests)
+- **Summary:** n8n-style visual DAG transcription studio (`17` modular node types, `0%` laptop GPU/CPU load) routing `26+` ASR engines and `29` acoustic/alignment models across `100+` languages and all Arabic dialects over a 5-mode remote GPU cluster, with timestamp-locked Track-Changes editing and BiDi Karaoke ASS/SRT export.
+
+## Fellowships, Teaching & Academic Background
+- **DEPI (Digital Egypt Pioneers Initiative - MCIT):** AI & Machine Learning Technical Trainer
+- **NTI (National Telecommunications Institute):** AI & Machine Learning Technical Trainer
+- **CREATIVA Innovation Hub:** Applied AI & Microservices Technical Trainer
+- **ITI (Information Technology Institute):** Certified Graduate - AI Agents Development using Python
+- **Huawei Certified:** HCIA-AI V4.0
+- **Al-Azhar University:** B.Sc. in Telecommunications & Electronics Engineering (Expected 2028)
+
+## Commercial Engineering Engagements (30-Day Production Warranty)
+1. **Citation-Grounded Enterprise & Clinical RAG Systems** (2-4 Week Fixed-Milestone Sprint)
+2. **Stateful LangGraph Agents & Custom FastMCP Infrastructure** (3-5 Week Fixed-Milestone Sprint)
+3. **Custom ML Benchmarking, Geospatial Pipelines & Sub-5ms Microservices** (2-4 Week Sprint)
+4. **Offline-First Cross-Platform Apps & Privacy-Hardened Browser Extensions** (2-4 Week Sprint)

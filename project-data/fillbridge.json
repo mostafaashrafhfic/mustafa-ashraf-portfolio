@@ -1,0 +1,141 @@
+{
+  "id": "fillbridge",
+  "slug": "fillbridge",
+  "priority": 8,
+  "lenses": ["automation", "apps"],
+  "title": "FillBridge: Privacy-First Bilingual AI Form Auto-Fill (MV3)",
+  "category": "Browser Extensions & Privacy Engineering",
+  "track": "automation",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Zero-leakage Chrome Manifest V3 autofill extension with local-first Arabic/English matching, offscreen WASM OCR, an AES-GCM 256-bit vault, and 106 passing Vitest tests.",
+  "role": "Lead Extension & Security Architect",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/fillbridge/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/fillbridge/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/fillbridge/01-main.webp",
+      "/assets/03_projects/fillbridge/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "TypeScript 5.6 & WXT", "category": "Chrome Manifest V3" },
+    { "name": "Preact 10.25 & Signals", "category": "Bilingual Side Panel UI" },
+    { "name": "Tesseract.js v5 WASM", "category": "Offscreen CLAHE/Sauvola OCR" },
+    { "name": "IndexedDB, OPFS & WebCrypto", "category": "AES-GCM 256-Bit Vault" },
+    { "name": "Vitest 2.1", "category": "106 Passing Unit Tests" }
+  ],
+  "metrics": [
+    {
+      "label": "Automated Test Suite",
+      "value": "106 Tests",
+      "context": "106 passing Vitest specs across 23 unit and integration suites"
+    },
+    {
+      "label": "Credential & PII Vault",
+      "value": "AES-GCM 256",
+      "context": "WebCrypto PBKDF2 local encryption across IndexedDB and OPFS"
+    },
+    {
+      "label": "Government Mode",
+      "value": "0% Guessing",
+      "context": "Hard-gated deterministic fact grounding with mandatory review before submit"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Filling repetitive Arabic and English government, scholarship, and enterprise portals forces users to re-type sensitive personal records across nested iframes and React/Angular inputs, while cloud autofill extensions demand broad `<all_urls>` host permissions and risk hallucinating unverified personal facts.",
+    "solution": "Engineered a local-first Chrome Manifest V3 side-panel extension with on-demand per-site permissions. Users ingest PDFs, DOCX files, ZIP archives, and ID scans locally via an offscreen WASM OCR pipeline (Grayscale, CLAHE, Sauvola adaptive binarization). Known facts match locally in zero network hops; complex fields pass through a deterministic GroundingValidator that blocks unverified claims in Government Mode before dispatching framework-compatible DOM writes.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Local Document & Offscreen WASM OCR Ingestion",
+        "description": "Extracts profile facts from PDF, DOCX, TXT, ZIP, and images inside a Chrome Offscreen Document with CLAHE and Sauvola binarization."
+      },
+      {
+        "step": 2,
+        "title": "Multi-Signal Shadow DOM & iFrame Scanner",
+        "description": "Maps live form controls across top frames, accessible iframes, and open shadow roots using WeakRef element session fingerprints."
+      },
+      {
+        "step": 3,
+        "title": "Local-First Bilingual Matcher & Grounding Gate",
+        "description": "Resolves canonical Arabic and English concepts locally first, then validates optional AI completions against `PersonProfile` facts."
+      },
+      {
+        "step": 4,
+        "title": "Government-Mode Review & Framework DOM Writer",
+        "description": "Presents per-field accept/edit controls in an RTL/LTR Preact Signals side panel and writes values through native React/Vue setter descriptors."
+      }
+    ],
+    "challengesAndLearnings": "Setting `input.value` directly on controlled React and Angular portals gets wiped on the next virtual-DOM tick; invoking the prototype `HTMLInputElement` value setter and dispatching bubbling `input`/`change` events after `WeakRef` fingerprint checks made writes stick reliably.",
+    "mySpecificContributions": [
+      "Architected the 8-subsystem Chrome MV3 extension (`WXT`, `Preact Signals`, `IndexedDB`, `OPFS`, and AES-GCM 256-bit WebCrypto storage).",
+      "Implemented pure-JS image preprocessing (CLAHE + Sauvola binarization) for offscreen Arabic/English WASM OCR and zip-bomb/path-traversal guards.",
+      "Wrote 106 Vitest tests across 23 suites verifying Arabic string normalization, Government Mode hard-gating, and DOM writer safety."
+    ]
+  },
+  "ar": {
+    "title": "FillBridge: إضافة المتصفح الذكية لتعبئة النماذج محليا بحماية الخصوصية (MV3)",
+    "category": "إضافات المتصفح وهندسة الخصوصية المحلية",
+    "status": "جاهز للإنتاج",
+    "tagline": "إضافة Chrome Manifest V3 ثنائية اللغة لتعبئة النماذج محليا مع OCR عبر WASM وتشفير AES-GCM 256-bit ووضع حكومي يمنع التخمين واجتازت 106 اختبارات Vitest.",
+    "role": "المعماري الرئيسي للإضافة وأمن البيانات",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "اختبارات الجودة",
+        "value": "106 اختبارات",
+        "context": "نجاح 106 اختبارات Vitest موزعة على 23 حزمة فحص"
+      },
+      {
+        "label": "تشفير الخزنة المحلية",
+        "value": "AES-GCM 256",
+        "context": "تشفير محلي عبر WebCrypto PBKDF2 فوق IndexedDB ونظام ملفات OPFS"
+      },
+      {
+        "label": "الوضع الحكومي الصارم",
+        "value": "0% تخمين",
+        "context": "تحقق حتمي من مطابقة البيانات للملف الشخصي مع مراجعة إلزامية قبل الإرسال"
+      }
+    ],
+    "caseStudy": {
+      "problem": "تتطلب البوابات الحكومية واستمارات المنح والتوظيف إعادة إدخال عشرات الحقول العربية والإنجليزية داخل صفحات معقدة وإطارات متداخلة، بينما تطلب إضافات التعبئة السحابية صلاحيات مفتوحة لكل المواقع وقد تختلق بيانات شخصية غير صحيحة.",
+      "solution": "بنيت إضافة Chrome متوافقة مع Manifest V3 تعمل من اللوحة الجانبية بصلاحيات تطلب عند الحاجة فقط لكل موقع. تستورد الإضافة ملفات PDF وDOCX وZIP وصور المستندات محليا مع معالجة بصرية CLAHE وSauvola داخل وثيقة Offscreen WASM OCR، وتطابق الحقول العربية والإنجليزية محليا أولا دون اتصال بالشبكة، مع مدقق حتمي يمنع أي إجابة مخمنة في الوضع الحكومي قبل الكتابة الآمنة في DOM.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "استخلاص المستندات وOCR المحلي عبر WASM",
+          "description": "قراءة ملفات PDF وDOCX وZIP والصور داخل Chrome Offscreen Document مع تحسين التباين CLAHE وSauvola للنصوص العربية والإنجليزية."
+        },
+        {
+          "step": 2,
+          "title": "ماسح الحقول عبر iFrames وShadow DOM",
+          "description": "اكتشاف عناصر الإدخال وبناء بصمات حية عبر WeakRef تمنع الكتابة في عنصر خاطئ عند تغير الصفحة ديناميكيا."
+        },
+        {
+          "step": 3,
+          "title": "المطابقة الدلالية المحلية ومدقق الحقائق",
+          "description": "تطبيع النصوص العربية ومطابقة المفاهيم محليا أولا، ثم فحص أي مخرجات اختيارية للنماذج اللغوية عبر GroundingValidator."
+        },
+        {
+          "step": 4,
+          "title": "مراجعة الوضع الحكومي والكتابة المتوافقة مع React",
+          "description": "عرض كل حقل للمراجعة والتعديل في لوحة Preact Signals ثنائية الاتجاه والكتابة عبر واصفات الإدخال الأصلية لضمان قبولها في أطر الويب الحديثة."
+        }
+      ],
+      "challengesAndLearnings": "تغيير قيمة الحقل مباشرة في نماذج React وAngular كان يمسح عند أول تحديث للحالة؛ لذا اعتمدت استدعاء واصف القيمة الأصلي في النموذج الأولي لـ HTMLInputElement مع إطلاق أحداث الإدخال والتغيير بعد التحقق من بصمة العنصر.",
+      "mySpecificContributions": [
+        "تصميم المعمارية المقسمة إلى 8 وحدات معزولة فوق WXT وPreact Signals وتخزين OPFS المشفر بـ AES-GCM 256-bit.",
+        "برمجة خوارزميات معالجة الصور CLAHE وSauvola بلغة TypeScript الصافية لتحسين قراءة المستندات وحراس الحماية من ملفات ZIP الضارة.",
+        "كتابة 106 اختبارات آلية في Vitest تغطي تطبيع اللغة العربية وبوابات الوضع الحكومي وأمان الكتابة في الصفحة."
+      ]
+    }
+  }
+}

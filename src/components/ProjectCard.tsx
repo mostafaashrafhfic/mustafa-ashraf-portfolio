@@ -1,232 +1,257 @@
-import React, { useState } from 'react';
+// High-craft Project Card with unobstructed 16:10 @2x WebP browser-framed screenshot showcase, bidi-isolated metrics, and spotlight/arsenal modes.
+
+import React from 'react';
+import {
+  Github,
+  ArrowUpRight,
+  CheckCircle2,
+  Layers,
+  Play,
+  ExternalLink,
+  ZoomIn,
+} from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { ChevronDown, Github, ArrowUpRight, CheckCircle2, Layers, Play, Sparkles } from 'lucide-react';
 import { ProjectData } from '../types/project';
 
 interface ProjectCardProps {
   project: ProjectData;
   onOpenCaseStudy: (project: ProjectData) => void;
   onOpenSimulator?: (project: ProjectData) => void;
+  variant?: 'spotlight' | 'arsenal';
+  index?: number;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   onOpenCaseStudy,
   onOpenSimulator,
+  variant = 'spotlight',
+  index = 0,
 }) => {
   const { language } = useLanguage();
-  // Determine scope bar signals per project
-  const getScopeMeta = () => {
-    if (project.id === 'oncorag') {
-      return { scale: 'ENTERPRISE RAG', tests: 'NCCN GUIDELINES', pipeline: '4-STAGE HYBRID', isFlagship: true };
-    }
-    if (project.id === 'chef-ai-pro' || project.id === 'chef_ai') {
-      return { scale: 'MULTI-AGENT', tests: '48/48 TESTS (100%)', pipeline: 'LANGGRAPH CYCLICAL', isFlagship: false };
-    }
-    return { scale: 'ML BENCHMARK', tests: '19 ARCHITECTURES', pipeline: '23K+ DATASET', isFlagship: false };
+  const isAr = language === 'ar';
+  const isSpotlight = variant === 'spotlight';
+
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
   };
 
-  const scope = getScopeMeta();
-  const [isExpanded, setIsExpanded] = useState(false);
+  const hasValidGithub =
+    Boolean(project.links?.github) &&
+    project.links.github !== '#' &&
+    project.links.github.startsWith('http');
 
+  const hasValidDemo =
+    Boolean(project.links?.liveDemo) &&
+    project.links.liveDemo !== '#' &&
+    project.links.liveDemo!.startsWith('http');
+
+  const pipelinePreview =
+    project.caseStudy?.pipelineSteps && project.caseStudy.pipelineSteps.length > 0
+      ? project.caseStudy.pipelineSteps
+          .slice(0, 3)
+          .map((s) => s.title)
+          .join(isAr ? ' ← ' : ' → ')
+      : null;
 
   return (
-    <div
-      className={`glass-panel rounded-2xl flex flex-col justify-between border transition-all duration-300 relative overflow-hidden group shadow-xl active:scale-[0.985] ${
-        scope.isFlagship
-          ? 'border-cyan-500/40 ring-1 ring-cyan-500/20 lg:hover:border-cyan-400/60'
-          : 'border-zinc-800/90 border-t-zinc-700/50 lg:hover:border-cyan-500/40'
+    <article
+      onMouseMove={handleCardMouseMove}
+      className={`card-spotlight glass-card rounded-2xl flex flex-col justify-between relative overflow-hidden group ${
+        isSpotlight && index === 0 ? 'border-cyan-500/35' : 'border-zinc-800/90'
       }`}
     >
-      {/* Top System Scope Bar */}
-      <div className="flex items-center justify-between text-[10px] font-mono px-4 py-2 bg-zinc-950/85 border-b border-zinc-800/80 text-zinc-400">
-        <div className="flex items-center gap-2">
-          {scope.isFlagship && (
-            <span className="text-[9px] font-mono font-bold text-cyan-300 bg-cyan-950/90 border border-cyan-800/80 px-1.5 py-0.2 rounded uppercase">
-              FLAGSHIP
-            </span>
-          )}
-          <span>SCALE: <strong className="text-zinc-200">{scope.scale}</strong></span>
-        </div>
-        <span className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <strong className="text-emerald-400 font-semibold">{scope.tests}</strong>
-        </span>
-      </div>
-
-      <div className="p-5 sm:p-6 flex-1 flex flex-col">
-        {/* 1. IMAGE: Prominent Thumbnail Layer */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col text-start relative z-10">
+        {/* 1. Browser-Framed 16:10 @2x WebP Screenshot Showcase (Zero Obstructing Badges Over Image) */}
         {project.media?.thumbnail && (
-          <div
+          <button
+            type="button"
             onClick={() => onOpenCaseStudy(project)}
-            className="cursor-pointer relative aspect-[16/10] w-full rounded-xl overflow-hidden mb-5 border border-zinc-800/90 bg-zinc-900 group/img shadow-md"
+            aria-label={`${isAr ? 'فتح دراسة الحالة واللقطات لمشروع' : 'Open case study and screenshots for'} ${project.title}`}
+            className="cursor-pointer w-full rounded-xl overflow-hidden mb-4 border border-zinc-800 bg-zinc-950 group/img text-start block shadow-md hover:border-cyan-500/45 transition-colors"
           >
-            <img
-              src={project.media.thumbnail}
-              alt={project.title}
-              className="w-full h-full object-cover object-top filter contrast-[1.03] lg:group-hover/img:scale-[1.03] transition-transform duration-[400ms]"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/95 via-zinc-950/20 to-transparent opacity-60 group-hover/img:opacity-30 transition-opacity" />
-
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-zinc-950/85 backdrop-blur-md border border-zinc-800/90 text-[10px] font-mono text-cyan-300 flex items-center gap-1.5 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span>{scope.pipeline}</span>
+            {/* Clean Window Chrome Header */}
+            <div className="px-3 py-1.5 bg-zinc-900/95 border-b border-zinc-800/90 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover/img:bg-red-400/80 transition-colors shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover/img:bg-amber-400/80 transition-colors shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-zinc-700 group-hover/img:bg-emerald-400/80 transition-colors shrink-0" />
+                <span
+                  dir="ltr"
+                  className="ltr-isolate text-[10px] font-mono text-zinc-400 truncate ms-1.5"
+                >
+                  {project.slug}
+                </span>
+              </div>
+              <span className="text-[10px] font-mono text-cyan-400/90 inline-flex items-center gap-1 shrink-0">
+                <ZoomIn className="w-3 h-3" />
+                <span className="hidden sm:inline">
+                  {isAr ? 'معاينة' : 'Inspect'}
+                </span>
+              </span>
             </div>
 
-            <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-zinc-950/85 backdrop-blur-md border border-zinc-800/90 text-[10px] font-mono text-emerald-400 flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3" />
-              <span>{project.status}</span>
+            {/* Pure 16:10 @2x WebP Viewport */}
+            <div className="relative aspect-[16/10] w-full bg-zinc-950 overflow-hidden">
+              <img
+                src={project.media.thumbnail}
+                alt={project.title}
+                width={720}
+                height={450}
+                loading={isSpotlight && index < 3 ? 'eager' : 'lazy'}
+                decoding="async"
+                className="w-full h-full object-cover object-top transition-transform duration-300 lg:group-hover/img:scale-[1.02]"
+              />
             </div>
-
-            <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-zinc-900/95 backdrop-blur-md border border-zinc-700/80 text-[11px] font-mono text-cyan-300 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center gap-1 shadow-lg">
-              <span>View Case Study</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </div>
-          </div>
+          </button>
         )}
 
-        {/* 2. PROJECT NAME */}
-        <div className="mb-2">
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[11px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2 py-0.5 rounded">
-              {project.category}
-            </span>
-          </div>
-          <h3
-            onClick={() => onOpenCaseStudy(project)}
-            className="text-lg sm:text-xl font-bold text-zinc-100 group-hover:text-cyan-300 transition-colors cursor-pointer leading-snug"
-          >
-            {project.title}
-          </h3>
+        {/* 2. Category & Status Metadata Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span className="text-[11px] font-mono text-cyan-300 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-0.5 rounded-md truncate max-w-[70%]">
+            {project.category}
+          </span>
+          <span className="text-[10px] font-mono text-emerald-400 inline-flex items-center gap-1 shrink-0">
+            <CheckCircle2 className="w-3 h-3 shrink-0" />
+            <span>{project.status}</span>
+          </span>
         </div>
 
-        {/* 3. VALUE / IMPACT */}
-        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4 font-sans line-clamp-2">
+        {/* 3. Project Title */}
+        <h3 className="mb-2">
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(project)}
+            className="text-start text-base sm:text-lg font-bold text-zinc-100 group-hover:text-cyan-300 transition-colors leading-snug"
+          >
+            {project.title}
+          </button>
+        </h3>
+
+        {/* 4. Engineering Tagline */}
+        <p
+          className={`text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans mb-4 ${
+            isSpotlight ? 'line-clamp-3' : 'line-clamp-2'
+          }`}
+        >
           {project.tagline}
         </p>
 
-        {/* Empirical Benchmarks Strip - responsive 1-col on mobile, 3-col on desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-zinc-950/80 border border-zinc-800/80 mb-4">
-          {project.metrics.map((metric, idx) => (
-            <div key={idx} className="flex flex-col text-left min-w-0">
-              <span className="text-[10px] sm:text-[9px] font-mono text-zinc-400 uppercase tracking-wider">{metric.label}</span>
-              <span className="text-xs sm:text-sm font-bold font-mono text-cyan-300 break-words">{metric.value}</span>
-              <span className="text-[10px] sm:text-[9px] text-zinc-400 font-sans leading-tight mt-0.5">{metric.context}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* 4. TECHNOLOGY */}
-        <div className="mt-auto pt-1 mb-4">
-          <div className="flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, 4).map((tech, idx) => (
-              <span
-                key={idx}
-                className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300"
-              >
-                {tech.name}
-              </span>
+        {/* 5. Verified Metrics Strip (3 Metrics for Spotlight, Top 2 for Compact Arsenal) */}
+        {project.metrics && project.metrics.length > 0 && (
+          <div
+            className={`tabular-nums grid ${
+              isSpotlight ? 'grid-cols-3' : 'grid-cols-2'
+            } gap-2 p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/90 mb-3.5`}
+          >
+            {project.metrics.slice(0, isSpotlight ? 3 : 2).map((metric, idx) => (
+              <div key={idx} className="flex flex-col text-start min-w-0">
+                <span className="text-[10px] font-mono text-zinc-400 truncate mb-0.5">
+                  {metric.label}
+                </span>
+                <span
+                  dir="ltr"
+                  className="ltr-isolate text-xs sm:text-sm font-bold font-mono text-cyan-300 truncate"
+                >
+                  {metric.value}
+                </span>
+                {isSpotlight && (
+                  <span className="text-[10px] text-zinc-500 font-sans leading-tight mt-0.5 line-clamp-1">
+                    {metric.context}
+                  </span>
+                )}
+              </div>
             ))}
-            {project.techStack.length > 4 && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900/60 border border-zinc-800/60 text-zinc-400">
-                +{project.techStack.length - 4}
-              </span>
-            )}
           </div>
+        )}
+
+        {/* 6. Concise Architecture Flow Summary (Spotlight Only) */}
+        {isSpotlight && pipelinePreview && (
+          <div className="mb-3.5 px-3 py-2 rounded-lg bg-zinc-900/60 border border-zinc-800/80 text-[11px] text-zinc-400 font-sans leading-snug">
+            <span className="font-mono text-cyan-400 font-semibold me-1.5">
+              {isAr ? 'المسار:' : 'FLOW:'}
+            </span>
+            <span className="text-zinc-300">{pipelinePreview}</span>
+          </div>
+        )}
+
+        {/* 7. Core Tech Stack Pills */}
+        <div className="mt-auto pt-1 flex flex-wrap gap-1.5">
+          {project.techStack.slice(0, isSpotlight ? 5 : 4).map((tech, idx) => (
+            <span
+              key={idx}
+              dir="ltr"
+              className="ltr-isolate text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-300"
+            >
+              {tech.name}
+            </span>
+          ))}
+          {project.techStack.length > (isSpotlight ? 5 : 4) && (
+            <span
+              dir="ltr"
+              className="ltr-isolate text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900/60 border border-zinc-800/60 text-zinc-400"
+            >
+              +{project.techStack.length - (isSpotlight ? 5 : 4)}
+            </span>
+          )}
         </div>
       </div>
 
-      {/* 5. VIEW PROJECT / ACTIONS (Standardized >= 44px Touch Targets) */}
-      <div className="flex flex-col border-t border-zinc-800/80 bg-zinc-950/80">
-        <div className="p-4 flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2">
+      {/* 8. Action Footer (>= 44px Touch Targets) */}
+      <div className="px-4 sm:px-5 py-3.5 border-t border-zinc-800/80 bg-zinc-950/80 flex items-center justify-between gap-2 relative z-10">
+        <div className="flex items-center gap-2">
+          {hasValidGithub && (
             <a
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-600 transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400"
-              title="Inspect GitHub Repository"
-              aria-label={`Inspect GitHub Repository for ${project.title}`}
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono text-zinc-200 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-colors"
+              title={isAr ? 'فحص المستودع على GitHub' : 'Inspect GitHub Repository'}
+              aria-label={`${isAr ? 'مستودع GitHub لمشروع' : 'GitHub Repository for'} ${project.title}`}
             >
-              <Github className="w-4 h-4 text-cyan-400" />
-              <span>Repo</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
+              <Github className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <span>{isAr ? 'الكود' : 'Repo'}</span>
+              <ArrowUpRight className="w-3 h-3 text-zinc-400 rtl:-scale-x-100 shrink-0" />
             </a>
+          )}
 
-            {onOpenSimulator && (
+          {hasValidDemo ? (
+            <a
+              href={project.links.liveDemo!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono text-emerald-300 hover:text-emerald-200 bg-emerald-950/45 hover:bg-emerald-900/60 border border-emerald-800/60 transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <span>{isAr ? 'عرض حي' : 'Live'}</span>
+            </a>
+          ) : (
+            isSpotlight &&
+            onOpenSimulator && (
               <button
                 type="button"
                 onClick={() => onOpenSimulator(project)}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono text-emerald-300 hover:text-emerald-200 bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/60 transition-colors focus-visible:ring-2 focus-visible:ring-emerald-400"
-                title="Test Live Pipeline Simulation"
-                aria-label={`Test Live Pipeline Simulation for ${project.title}`}
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono text-emerald-300 hover:text-emerald-200 bg-emerald-950/45 hover:bg-emerald-900/60 border border-emerald-800/60 transition-colors"
+                title={isAr ? 'تشغيل تتبع تفاعلي للمسار' : 'Run Interactive Pipeline Trace'}
               >
-                <Play className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Sim</span>
+                <Play className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>{isAr ? 'محاكاة' : 'Trace'}</span>
               </button>
-            )}
-          </div>
+            )
+          )}
+        </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenCaseStudy(project)}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-all shadow-sm shadow-cyan-500/20 active:scale-95 focus-visible:ring-2 focus-visible:ring-cyan-300"
-            aria-label={`View Case Study for ${project.title}`}
-          >
-            <Layers className="w-4 h-4 text-zinc-950" />
-            <span>Case Study</span>
-          </button>
-        </div>
-        
-        {/* Mobile Expansion Toggle (>= 44px) */}
-        <div className="px-4 pb-4">
-          <button
-            type="button"
-            onClick={() => setIsExpanded(!isExpanded)}
-            aria-expanded={isExpanded}
-            className="w-full min-h-[44px] flex items-center justify-between p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/90 active:scale-[0.985] transition-all focus-visible:ring-2 focus-visible:ring-cyan-400 text-left"
-          >
-            <span className="text-[12px] font-mono text-cyan-400/90 font-medium">
-              {language === 'ar' ? 'استكشف كيف يعمل هذا المشروع' : 'Explore how this project works'}
-            </span>
-            <div className="p-1.5 rounded-full bg-zinc-950 border border-zinc-800">
-              <ChevronDown className={`w-3.5 h-3.5 text-cyan-400 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
-            </div>
-          </button>
-        </div>
-        
-        {/* Expanded Inline Details */}
-        {isExpanded && (
-          <div className="px-4 pb-4 border-t border-zinc-800/60 pt-4 animate-fadeIn space-y-4">
-            {project.caseStudy?.problem && (
-              <div>
-                <strong className="block text-xs font-mono text-amber-400 mb-1 uppercase">{language === 'ar' ? 'المشكلة' : 'The Problem'}</strong>
-                <p className="text-xs text-zinc-300 font-sans leading-relaxed">{project.caseStudy?.problem}</p>
-              </div>
-            )}
-            {project.caseStudy?.solution && (
-              <div>
-                <strong className="block text-xs font-mono text-emerald-400 mb-1 uppercase">{language === 'ar' ? 'الحل' : 'The Solution'}</strong>
-                <p className="text-xs text-zinc-300 font-sans leading-relaxed">{project.caseStudy?.solution}</p>
-              </div>
-            )}
-            
-            {project.techStack && (
-              <div>
-                <strong className="block text-xs font-mono text-cyan-400 mb-2 uppercase">{language === 'ar' ? 'البنية التقنية' : 'Architecture & Tech'}</strong>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech, idx) => (
-                    <span key={idx} className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-zinc-900 border border-zinc-800 text-zinc-400">
-                      {tech.name}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => onOpenCaseStudy(project)}
+          className="min-h-[44px] whitespace-nowrap flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-colors active:scale-95"
+        >
+          <Layers className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
+          <span>{isAr ? 'دراسة الحالة' : 'Case Study'}</span>
+        </button>
       </div>
-    </div>
+    </article>
   );
 };

@@ -1,6 +1,11 @@
+// Authentic verified profile, stack & credential constants for Mustafa Ashraf's portfolio.
+
 export interface SkillCategory {
   title: string;
   subtitle: string;
+  repoProofEn?: string;
+  repoProofAr?: string;
+  repoSlug?: string;
   skills: { name: string; tag?: string }[];
 }
 
@@ -9,7 +14,8 @@ export const PERSONAL_INFO = {
   arabicName: "مصطفى أشرف",
   title: "Production AI & ML Systems Engineer",
   tagline: "I build AI systems that survive production.",
-  subtitle: "Clinical RAG with cited answers, agent workflows with guardrails, and ML APIs backed by tests and measurable performance.",
+  subtitle:
+    "Citation-grounded Clinical RAG, stateful LangGraph & MCP agent runtimes, geospatial ML twins, and quantized microservices backed by automated tests.",
   location: "Cairo, Egypt",
   email: "mostafaashrafhfic@gmail.com",
   phone: "+20 101 063 5632",
@@ -18,136 +24,171 @@ export const PERSONAL_INFO = {
   github: "https://github.com/mostafaashrafhfic",
   linkedin: "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/",
   resumeUrl: "/assets/05_resume/Mustafa-Ashraf-Resume.pdf",
-  certificatesUrl: "https://drive.google.com/drive/folders/1sJCDIt3O7ut0yxjdyNBiukWV9XvVXLpF?usp=sharing",
-  bio: "Systems engineer, AI developer, and technical trainer (DEPI, NTI, CREATIVA) focused on building end-to-end Machine Learning pipelines, clinical RAG architectures with strict guardrails, and stateful agent orchestration. Committed to verifiable proof of work, honest benchmarks, and resilient microservices that survive production.",
-  humanTouch: "Based in Cairo, engineering AI systems that don't break when real users touch them — usually over a glass of strong mint tea.",
+  certificatesUrl:
+    "https://drive.google.com/drive/folders/1sJCDIt3O7ut0yxjdyNBiukWV9XvVXLpF?usp=sharing",
+  bio: "Systems engineer and technical AI trainer (DEPI, NTI, CREATIVA) building verifiable ML pipelines, clinical RAG services with deterministic staging math, and multi-process LLM/MCP gateways.",
+  humanTouch:
+    "Based in Cairo, shipping AI pipelines that hold up under real user traffic, usually with a glass of mint tea on the desk.",
   education: {
-    degree: "B.Sc. in Telecommunications & Electronics Engineering",
-    institution: "Al-Azhar University, Egypt",
+    degree: "B.Sc. in Communications & Electronics Engineering",
+    institution: "Al-Azhar University, Faculty of Engineering",
     graduation: "Expected 2028",
-    focus: "Applied AI, Machine Learning, Signal Processing, and Systems Integration"
+    focus: "Applied AI, Signal Processing, Machine Learning, and Distributed Systems",
   },
   trainerRoles: [
-    { organization: "DEPI", role: "AI & Machine Learning Trainer", fullName: "Digital Egypt Pioneers Initiative" },
-    { organization: "NTI", role: "AI & Machine Learning Trainer", fullName: "National Telecommunications Institute" },
-    { organization: "CREATIVA", role: "AI & Machine Learning Trainer", fullName: "CREATIVA Innovation Hub" }
+    {
+      organization: "DEPI",
+      role: "AI & Machine Learning Trainer",
+      fullName: "Digital Egypt Pioneers Initiative (MCIT)",
+    },
+    {
+      organization: "NTI",
+      role: "AI & Machine Learning Trainer",
+      fullName: "National Telecommunications Institute",
+    },
+    {
+      organization: "CREATIVA",
+      role: "Applied AI & Microservices Trainer",
+      fullName: "CREATIVA Innovation Hubs",
+    },
   ],
   hackathons: [
     {
       name: "DEPI — Digital Egypt Pioneers Initiative",
-      issuer: "Ministry of Communications and Information Technology (MCIT)",
+      issuer: "Ministry of Communications & Information Technology (MCIT)",
       role: "AI & Machine Learning Trainer",
-      description: "Delivered AI/ML training sessions to cohorts of software engineers and developers as part of Egypt's national digital transformation initiative."
+      description:
+        "Training cohorts of software engineers in practical deep learning, vector retrieval, and production deployment.",
     },
     {
       name: "NTI — National Telecommunications Institute",
       issuer: "National Telecommunications Institute (NTI)",
       role: "AI & Machine Learning Trainer",
-      description: "Conducted structured AI & ML workshops for engineers and professionals, covering practical deep learning, NLP, and production deployment."
+      description:
+        "Leading hands-on workshops covering NLP architectures, transformer fine-tuning, and containerized APIs.",
+    },
+    {
+      name: "ITI — Information Technology Institute",
+      issuer: "Information Technology Institute (ITI)",
+      role: "Certified Graduate — AI Agents Track",
+      description:
+        "Intensive applied fellowship focused on stateful Python agent graphs, tool execution, and CI testing.",
     },
     {
       name: "CREATIVA Innovation Hub",
-      issuer: "CREATIVA Innovation Hubs",
-      role: "AI Trainer & Applied AI Program",
-      description: "Delivered AI training and advanced sessions in containerized microservice architectures, enterprise cloud deployments, and applied AI systems."
+      issuer: "CREATIVA Egypt",
+      role: "Applied AI Technical Trainer",
+      description:
+        "Delivering technical tracks on Dockerized AI microservices and cloud deployment patterns.",
     },
     {
-      name: "ITI — AI Agents Development using Python",
-      issuer: "Information Technology Institute (ITI)",
-      role: "Certified Graduate",
-      description: "Intensive applied program focused on autonomous agentic workflows, function calling, state orchestration, and production deployments."
+      name: "Huawei ICT Academy — HCIA-AI",
+      issuer: "Huawei Technologies",
+      role: "HCIA-AI Certified",
+      description:
+        "Certified in deep learning math foundations, neural network architectures, and AI compute engines.",
     },
-    {
-      name: "Orange AI Hackathon",
-      issuer: "Orange Egypt & Partners",
-      role: "Hackathon Finalist",
-      description: "Applied artificial intelligence challenge developing intelligent predictive models for real-world enterprise constraints."
-    }
-  ]
+  ],
 };
 
 export const TECHNICAL_PILLARS = [
   {
     id: "rag",
     number: "01",
-    title: "RAG & Information Retrieval",
-    description: "Enterprise dense retrieval, hybrid vector search (ChromaDB / Qdrant), cross-encoder reranking, and citation-grounded generation.",
-    metrics: "Sub-second Latency • Multi-Source Citations",
-    iconName: "Database"
+    title: "Hybrid RAG & Clinical Grounding",
+    description:
+      "BM25 + dense vector search (ChromaDB / Qdrant), Reciprocal Rank Fusion (RRF), layout-aware PDF parsing, and strict citation verification.",
+    metrics: "100% Traceable Citations • 0% Cloud Egress",
+    iconName: "Database",
   },
   {
     id: "agents",
     number: "02",
-    title: "Agentic Systems & Automation",
-    description: "Stateful agent graphs using LangGraph, Google Gemini multimodal tool-calling, runtime safety fallbacks, and real-time abort control.",
-    metrics: "48/48 Passed Tests • Dynamic Tool Use",
-    iconName: "Bot"
+    title: "Stateful Agents & MCP Gateways",
+    description:
+      "LangGraph cyclical state machines, FastMCP servers, multi-process Go/Node LLM gateways, consent HUDs, and AbortController circuit breakers.",
+    metrics: "48/48 CI Tests • <250ms Local OCR",
+    iconName: "Bot",
   },
   {
     id: "ml-benchmarks",
     number: "03",
-    title: "Machine Learning & Benchmarking",
-    description: "Systematic model evaluation across classical ML, gradient-boosted trees (LightGBM), and transformers (DeBERTa / RoBERTa).",
-    metrics: "19 Evaluated Architectures • Calibrated Probabilities",
-    iconName: "Cpu"
+    title: "Empirical ML & Geospatial Twins",
+    description:
+      "19-model side-by-side NLP evaluation, INT8 ONNX quantization, H3 spatial hexagonal indexing, GeoTIFF rasters, and Parquet pipelines.",
+    metrics: "<4ms CPU Inference • 19 Evaluated Models",
+    iconName: "Cpu",
   },
   {
     id: "systems",
     number: "04",
-    title: "Production AI Microservices",
-    description: "FastAPI async endpoints, Docker containerization, thread-safe model caching, telemetry logging, and enterprise security.",
-    metrics: "~4ms Inference Time • High Throughput",
-    iconName: "Server"
-  }
+    title: "Full-Stack & Offline-First Delivery",
+    description:
+      "Async FastAPI microservices, Docker Compose, Windows Electron EXE + Android APK offline-first sync with WebCrypto, and WXT Chrome MV3 extensions.",
+    metrics: "Dockerized APIs • Multi-Platform Shipped",
+    iconName: "Server",
+  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Core AI & Frameworks",
-    subtitle: "Orchestration & Architectures",
+    title: "RAG & Multimodal AI",
+    subtitle: "Retrieval & Grounding",
+    repoProofEn: "OncoRAG Ultra • CareerPilot AI",
+    repoProofAr: "OncoRAG Ultra • CareerPilot AI",
+    repoSlug: "oncorag",
     skills: [
-      { name: "LangChain", tag: "RAG" },
-      { name: "LangGraph", tag: "Agents" },
-      { name: "Google Gemini", tag: "Multimodal" },
-      { name: "ChromaDB", tag: "Vector DB" },
-      { name: "FAISS / Qdrant", tag: "Embeddings" },
-      { name: "Hugging Face", tag: "Transformers" }
-    ]
+      { name: "LangChain & RRF", tag: "Hybrid RAG" },
+      { name: "ChromaDB / Qdrant", tag: "Vector Store" },
+      { name: "Gemini Multimodal", tag: "Vision & TTS" },
+      { name: "PyMuPDF Layout OCR", tag: "Ingestion" },
+      { name: "BM25 + Cross-Encoder", tag: "Reranking" },
+      { name: "Whisper Alignment", tag: "Audio/ASR" },
+    ],
   },
   {
-    title: "Machine Learning & Data",
-    subtitle: "Modeling & Evaluation",
+    title: "Agents, MCP & Gateways",
+    subtitle: "Orchestration & Runtimes",
+    repoProofEn: "AIStudio2API v3 • Desktop Pilot • Chef AI",
+    repoProofAr: "AIStudio2API v3 • Desktop Pilot • Chef AI",
+    repoSlug: "aistudio-gateway",
     skills: [
-      { name: "Python", tag: "3.10 / 3.11+" },
-      { name: "Scikit-Learn", tag: "Classical ML" },
-      { name: "LightGBM", tag: "Boosted Trees" },
-      { name: "PyTorch", tag: "Deep Learning" },
-      { name: "Pandas & NumPy", tag: "Data Processing" },
-      { name: "NLTK", tag: "NLP" }
-    ]
+      { name: "LangGraph", tag: "State Graphs" },
+      { name: "FastMCP / MCP Tools", tag: "13+ Tools" },
+      { name: "Go + Node.js Gateways", tag: "Multi-Process" },
+      { name: "Windows UIA & OCR", tag: "<250ms HUD" },
+      { name: "Pydantic v2 Contracts", tag: "Guardrails" },
+      { name: "WXT Chrome MV3", tag: "Browser Ext" },
+    ],
   },
   {
-    title: "Backend & Systems",
-    subtitle: "APIs & Data Layers",
+    title: "ML, Geospatial & Inference",
+    subtitle: "Evaluation & Quantization",
+    repoProofEn: "UrbanMind AI • 19-Model ONNX",
+    repoProofAr: "UrbanMind AI • مصفوفة ONNX",
+    repoSlug: "urbanmind-ai",
     skills: [
-      { name: "FastAPI", tag: "Async ASGI" },
-      { name: "SQLAlchemy 2.0", tag: "ORM" },
-      { name: "Redis", tag: "Caching" },
-      { name: "REST APIs", tag: "Endpoints" },
-      { name: "SQL / SQLite / PG", tag: "Databases" },
-      { name: "JWT & PBKDF2", tag: "Security" }
-    ]
+      { name: "ONNX Runtime (INT8)", tag: "<4ms CPU" },
+      { name: "PyTorch & Transformers", tag: "DeBERTa-v3" },
+      { name: "LightGBM & Linear SVM", tag: "Calibrated" },
+      { name: "Uber H3 & GeoTIFF", tag: "Geospatial" },
+      { name: "Apache Parquet / Pandas", tag: "Data Pipelines" },
+      { name: "Scikit-Learn", tag: "19-Model Eval" },
+    ],
   },
   {
-    title: "DevOps & Engineering Tools",
-    subtitle: "Infrastructure & Quality",
+    title: "Systems, Apps & QA",
+    subtitle: "Production Packaging",
+    repoProofEn: "Smart Ledger v6 • MoMation Studio",
+    repoProofAr: "دفتر التقسيط الذكي v6 • MoMation",
+    repoSlug: "smart-ledger-v6",
     skills: [
-      { name: "Docker & Compose", tag: "Containers" },
-      { name: "Git & GitHub", tag: "Version Control" },
-      { name: "Linux / Bash", tag: "Environment" },
-      { name: "Unit & Integration Testing", tag: "QA" },
-      { name: "VS Code", tag: "Tooling" },
-      { name: "Rate Limiting", tag: "Resilience" }
-    ]
-  }
+      { name: "Python & FastAPI", tag: "Async ASGI" },
+      { name: "TypeScript & React 18", tag: "RTL / LTR SPA" },
+      { name: "Electron EXE & Android APK", tag: "Offline-First" },
+      { name: "SQLAlchemy / Alembic", tag: "Migrations" },
+      { name: "WebCrypto & TLS 1.3", tag: "Security" },
+      { name: "Docker & PyTest CI", tag: "48/48 Tests" },
+    ],
+  },
 ];

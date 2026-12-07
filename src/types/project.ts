@@ -1,3 +1,5 @@
+// Unified bilingual TypeScript schema for portfolio projects (project-data/<slug>.json).
+
 export interface TechItem {
   name: string;
   category: string;
@@ -23,6 +25,17 @@ export interface CaseStudy {
   mySpecificContributions?: string[];
 }
 
+export interface ProjectArabicTranslation {
+  title: string;
+  category: string;
+  status: string;
+  tagline: string;
+  role: string;
+  timeline: string;
+  metrics: MetricItem[];
+  caseStudy: CaseStudy;
+}
+
 export interface ProjectData {
   id: string;
   slug: string;
@@ -34,6 +47,8 @@ export interface ProjectData {
   tagline: string;
   role: string;
   timeline: string;
+  priority?: number;
+  lenses?: string[];
   links: {
     github: string;
     liveDemo: string | null;
@@ -42,10 +57,13 @@ export interface ProjectData {
   media: {
     thumbnail: string;
     architectureDiagram?: string;
+    heroArchitecture?: string;
     screenshots?: string[];
     demoVideo?: string | null;
+    demoVideoPoster?: string | null;
   };
   techStack: TechItem[];
   metrics: MetricItem[];
   caseStudy: CaseStudy;
+  ar?: ProjectArabicTranslation;
 }

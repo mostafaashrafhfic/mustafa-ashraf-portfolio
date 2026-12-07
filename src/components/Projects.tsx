@@ -1,37 +1,101 @@
-import React, { useState } from 'react';
-import { Sparkles, FolderGit2, Filter, Layers, Database, Cpu } from 'lucide-react';
-import { getProjects } from '../data/projects';
+// Section 2 — Rule-of-3 Spotlight Trio + Expandable Complete Engineering Arsenal Drawer (11+ Production Systems).
+
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  ChevronDown,
+  Compass,
+  FolderGit2,
+  Layers,
+  RotateCcw,
+  Search,
+  ArrowUpRight,
+} from 'lucide-react';
+import { getProjects, getProjectsForLens } from '../data/projects';
 import { ProjectCard } from './ProjectCard';
 import { ProjectModal } from './ProjectModal';
 import { InteractiveSimulator } from './InteractiveSimulator';
-import { OncoRagFlow } from './OncoRagFlow';
-import { NlpBenchmarkMatrix } from './NlpBenchmarkMatrix';
 import { ProjectData } from '../types/project';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
+import { usePortfolioConfig } from '../context/PortfolioConfigContext';
 import { useIntersectionReveal } from '../hooks/useIntersectionReveal';
+
+type ArsenalDomainFilter =
+  | 'all'
+  | 'ai-rag'
+  | 'agents'
+  | 'automation'
+  | 'ml'
+  | 'apps'
+  | 'media';
+
+const LEGACY_HASH_SLUGS: Record<string, string> = {
+  chef_ai: 'chef-ai-pro',
+  'womens-clothing-sentiment': 'sentiment-onnx',
+  womens_clothing_sentiment: 'sentiment-onnx',
+};
 
 export const Projects: React.FC = () => {
   const { language, t } = useLanguage();
+  const isAr = language === 'ar';
+  const { config, activeLens, navigateToLens } = usePortfolioConfig();
   const { ref, isRevealed } = useIntersectionReveal();
-  const allProjects = getProjects();
-  const [selectedTrack, setSelectedTrack] = useState<'all' | 'ai' | 'automation'>('all');
-  const [selectedTech, setSelectedTech] = useState<string>('All Tech');
-  const [activeModalProject, setActiveModalProject] = useState<ProjectData | null>(null);
-  const [simulatorProject, setSimulatorProject] = useState<ProjectData | null>(null);
-  const [activeShowcase, setActiveShowcase] = useState<'oncorag' | 'benchmark' | 'none'>(() => {
-    return typeof window !== 'undefined' && window.innerWidth >= 1024 ? 'oncorag' : 'none';
-  });
 
-  // Deep-link hash listener: auto-open modal if landing on or navigating to #project-<id>
-  React.useEffect(() => {
+  const allProjects = useMemo(() => getProjects(language, config), [language, config]);
+
+  // Exact 3 Spotlight Projects resolved dynamically from activeLens.slugs
+  const spotlightTrio = useMemo(
+    () =>
+      getProjectsForLens(
+        activeLens.slugs && activeLens.slugs.length > 0 ? activeLens.slugs : activeLens.id,
+        language,
+        config,
+        3
+      ),
+    [activeLens.id, activeLens.slugs, language, config]
+  );
+
+  const [isArsenalOpen, setIsArsenalOpen] = useState(false);
+  const [arsenalDomain, setArsenalDomain] = useState<ArsenalDomainFilter>('all');
+  const [arsenalQuery, setArsenalQuery] = useState('');
+  const [activeModalSlug, setActiveModalSlug] = useState<string | null>(null);
+  const [simulatorSlug, setSimulatorSlug] = useState<string | null>(null);
+
+  const activeModalProject = useMemo(
+    () =>
+      activeModalSlug
+        ? allProjects.find((p) => p.slug === activeModalSlug || p.id === activeModalSlug) || null
+        : null,
+    [activeModalSlug, allProjects]
+  );
+
+  const simulatorProject = useMemo(
+    () =>
+      simulatorSlug
+        ? allProjects.find((p) => p.slug === simulatorSlug || p.id === simulatorSlug) || null
+        : null,
+    [simulatorSlug, allProjects]
+  );
+
+  // Deep-link hash listener (#project-<slug> & #arsenal)
+  useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
-      if (hash && hash.startsWith('#project-')) {
-        const targetId = hash.replace('#project-', '').trim();
-        const found = allProjects.find((p) => p.id === targetId);
+      if (!hash) return;
+      if (hash === '#arsenal') {
+        setIsArsenalOpen(true);
+        return;
+      }
+      if (hash.startsWith('#project-')) {
+        const rawTarget = hash.replace('#project-', '').trim().toLowerCase();
+        const normalizedTarget = LEGACY_HASH_SLUGS[rawTarget] || rawTarget;
+        const found = allProjects.find(
+          (p) =>
+            p.slug.toLowerCase() === normalizedTarget ||
+            p.id.toLowerCase() === normalizedTarget
+        );
         if (found) {
-          setActiveModalProject(found);
+          setActiveModalSlug(found.slug);
         }
       }
     };
@@ -41,256 +105,318 @@ export const Projects: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHash);
   }, [allProjects]);
 
-  // Dynamically derive tech facets with positive project counts only
-  const availableFacets = React.useMemo(() => {
-    const counts = new Map<string, number>();
-    allProjects.forEach((p) => {
-      p.techStack.forEach((t) => {
-        const name = t.name.split(' ')[0]; // Normalized main name (e.g. Python, FastAPI, ChromaDB)
-        counts.set(t.name, (counts.get(t.name) || 0) + 1);
-        if (name !== t.name) {
-          counts.set(name, (counts.get(name) || 0) + 1);
-        }
-      });
-    });
+  const domainPills: Array<{
+    id: ArsenalDomainFilter;
+    labelEn: string;
+    labelAr: string;
+    match: (p: ProjectData) => boolean;
+  }> = useMemo(
+    () => [
+      {
+        id: 'all',
+        labelEn: 'All',
+        labelAr: 'الكل',
+        match: () => true,
+      },
+      {
+        id: 'ai-rag',
+        labelEn: 'AI & RAG',
+        labelAr: 'AI وRAG',
+        match: (p) =>
+          Boolean(p.lenses?.some((l) => l === 'ai' || l === 'rag')) ||
+          p.category.toLowerCase().includes('rag'),
+      },
+      {
+        id: 'agents',
+        labelEn: 'Agents & MCP',
+        labelAr: 'الوكلاء وMCP',
+        match: (p) =>
+          Boolean(p.lenses?.some((l) => l === 'agents' || l === 'infra')) ||
+          p.category.toLowerCase().includes('agent') ||
+          p.category.toLowerCase().includes('mcp'),
+      },
+      {
+        id: 'automation',
+        labelEn: 'Automation',
+        labelAr: 'الأتمتة',
+        match: (p) =>
+          Boolean(p.lenses?.some((l) => l === 'automation')) || p.track === 'automation',
+      },
+      {
+        id: 'ml',
+        labelEn: 'ML & Data',
+        labelAr: 'تعلّم الآلة والبيانات',
+        match: (p) => Boolean(p.lenses?.some((l) => l === 'ml' || l === 'data')),
+      },
+      {
+        id: 'apps',
+        labelEn: 'Apps',
+        labelAr: 'التطبيقات',
+        match: (p) => Boolean(p.lenses?.some((l) => l === 'apps')),
+      },
+      {
+        id: 'media',
+        labelEn: 'Media',
+        labelAr: 'الميديا',
+        match: (p) => Boolean(p.lenses?.some((l) => l === 'media')),
+      },
+    ],
+    []
+  );
 
-    const candidateTechs = ['FastAPI', 'LangGraph', 'ChromaDB', 'PyTorch', 'Docker', 'Google Gemini'];
-    const valid = candidateTechs.filter((tech) => {
-      return allProjects.some((p) =>
-        p.techStack.some((t) =>
-          t.name.toLowerCase().includes(tech.toLowerCase()) ||
-          t.category.toLowerCase().includes(tech.toLowerCase())
-        )
+  const filteredArsenal = useMemo(() => {
+    const activePill = domainPills.find((d) => d.id === arsenalDomain) || domainPills[0];
+    const q = arsenalQuery.trim().toLowerCase();
+    return allProjects.filter((p) => {
+      if (!activePill.match(p)) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.slug.toLowerCase().includes(q) ||
+        p.techStack.some((tech) => tech.name.toLowerCase().includes(q))
       );
     });
+  }, [allProjects, arsenalDomain, arsenalQuery, domainPills]);
 
-    return ['All Tech', ...valid];
-  }, [allProjects]);
-
-  const filteredProjects = allProjects.filter((p) => {
-    // Track filter
-    if (selectedTrack !== 'all' && p.track !== selectedTrack) return false;
-
-    // Tech facet filter
-    if (selectedTech !== 'All Tech') {
-      const hasTech = p.techStack.some((t) =>
-        t.name.toLowerCase().includes(selectedTech.toLowerCase()) ||
-        t.category.toLowerCase().includes(selectedTech.toLowerCase())
-      );
-      if (!hasTech) return false;
-    }
-
-    return true;
-  });
-
-  const handleResetFilters = () => {
-    setSelectedTrack('all');
-    setSelectedTech('All Tech');
-  };
+  const totalCount = allProjects.length;
 
   return (
-    <section id="projects" className="py-14 sm:py-20 md:py-24 bg-zinc-950 border-t border-zinc-900 relative" ref={ref}>
-      <div className={`journey-connector ${isRevealed ? 'is-revealed' : ''}`} />
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-root ${isRevealed ? 'is-revealed' : ''}`}>
-        {/* Section Header */}
-        <div className="hidden md:flex items-center gap-3 mb-4 reveal-child">
-          <span className="text-xs font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded">
-            {t('projects', 'tag', '03')}
-          </span>
-          <span className="text-zinc-500 font-mono text-sm">{t('projects', 'code', '// SELECTED WORK & CASE STUDIES')}</span>
-        </div>
+    <section
+      id="projects-legacy-wrapper"
+      className="py-16 sm:py-22 bg-zinc-950 border-t border-zinc-900 relative"
+      ref={ref}
+    >
+      {/* Legacy anchor alias so #projects links land smoothly */}
+      <div id="projects" className="absolute -top-20" aria-hidden="true" />
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal-child">
+      <div
+        className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-root ${
+          isRevealed ? 'is-revealed' : ''
+        }`}
+      >
+        {/* Section Header + Active Lens Status */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10 reveal-child text-start">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-zinc-100 tracking-tight">
-              {language === 'ar' ? 'مستودعات وأنظمة AI حقيقية للإنتاج' : 'Production AI Repositories & Systems'}
+            <h2 className="heading-section font-bold text-zinc-100">
+              {t('projects', 'title', isAr ? 'أنظمة إنتاجية مختارة قابلة للتحقق' : 'Selected Production Systems')}
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed font-sans">
-              {language === 'ar'
-                ? 'تطبيقات برمجية قابلة للتحقق ومستقلة، مدعومة باختبارات مؤتمتة ومقاييس أداء دقيقة ومجهزة في حاويات Microservices.'
-                : 'Decoupled, verifiable implementations with automated tests, empirical metrics, and production microservice packaging.'}
+              {t('projects', 'subtitle')}
             </p>
           </div>
 
-          {/* Primary Track Filter Pills (>=44px touch targets) */}
-          <div className="flex flex-wrap items-center gap-2 bg-zinc-900/80 p-1.5 rounded-2xl border border-zinc-800 self-start md:self-auto max-w-full">
-            <button
-              type="button"
-              onClick={() => setSelectedTrack('all')}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                selectedTrack === 'all'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
+          {/* Active Lens Context Pill */}
+          <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900/90 border border-zinc-800 text-xs font-mono self-start lg:self-auto">
+            <Compass className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+            <span className="text-zinc-400">{isAr ? 'العدسة النشطة:' : 'Active Lens:'}</span>
+            <strong className="text-cyan-300 font-semibold">
+              {isAr ? activeLens.labelAr : activeLens.labelEn}
+            </strong>
+            <span
+              dir="ltr"
+              className="ltr-isolate text-[11px] text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded border border-zinc-800"
             >
-              {language === 'ar' ? `كافة الأنظمة (${allProjects.length})` : `All Systems (${allProjects.length})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedTrack('ai')}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                selectedTrack === 'ai'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              {language === 'ar' ? `RAG & ML (${allProjects.filter((p) => p.track === 'ai').length})` : `RAG & ML (${allProjects.filter((p) => p.track === 'ai').length})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedTrack('automation')}
-              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-mono font-medium transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                selectedTrack === 'automation'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              {language === 'ar' ? `Agentic (${allProjects.filter((p) => p.track === 'automation').length})` : `Agentic (${allProjects.filter((p) => p.track === 'automation').length})`}
-            </button>
-          </div>
-        </div>
-
-        {/* Secondary Tech Stack Tag Filtering (Derived, >=44px) */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 pb-4 border-b border-zinc-800/80 reveal-child">
-          <span className="text-xs font-mono text-zinc-500 flex items-center gap-1.5 mr-2">
-            <Filter className="w-4 h-4 text-cyan-400" />
-            <span>Filter Tech:</span>
-          </span>
-          {availableFacets.map((facet) => {
-            const count =
-              facet === 'All Tech'
-                ? allProjects.length
-                : allProjects.filter((p) =>
-                    p.techStack.some((t) =>
-                      t.name.toLowerCase().includes(facet.toLowerCase()) ||
-                      t.category.toLowerCase().includes(facet.toLowerCase())
-                    )
-                  ).length;
-
-            return (
+              3 / {totalCount}
+            </span>
+            {(activeLens.id !== 'flagship' || activeLens.isCustomDealRoom) && (
               <button
                 type="button"
-                key={facet}
-                onClick={() => setSelectedTech(facet)}
-                aria-pressed={selectedTech === facet}
-                className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-mono transition-all focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                  selectedTech === facet
-                    ? 'bg-cyan-500/20 border border-cyan-400 text-cyan-300 font-bold'
-                    : 'bg-zinc-900/60 border border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-                }`}
+                onClick={() => navigateToLens('flagship', { forClient: null })}
+                className="ms-1 text-[11px] text-zinc-400 hover:text-cyan-300 inline-flex items-center gap-1 transition-colors"
+                title={isAr ? 'إعادة للثلاثية الرئيسية' : 'Reset to Flagship Trio'}
               >
-                {facet} <span className="opacity-60 text-[10px]">({count})</span>
+                <RotateCcw className="w-3 h-3" />
               </button>
-            );
-          })}
+            )}
+          </div>
         </div>
 
-        {/* Project Cards Grid / Empty State */}
-        {filteredProjects.length === 0 ? (
-          <div role="status" className="p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 text-center mb-12">
-            <p className="text-zinc-300 text-sm mb-4 font-mono">
-              {language === 'ar'
-                ? 'لا توجد مشاريع تطابق الفلتر المحدد.'
-                : 'No projects found matching the selected filter criteria.'}
-            </p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-mono font-semibold bg-cyan-400 text-zinc-950 hover:bg-cyan-300 transition-colors"
+        {/* Rule-of-3 Spotlight Trio Grid (EXACTLY 3 Projects) */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 mb-10 reveal-child">
+          {spotlightTrio.map((project, idx) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              index={idx}
+              variant="spotlight"
+              onOpenCaseStudy={(proj) => setActiveModalSlug(proj.slug)}
+              onOpenSimulator={(proj) => setSimulatorSlug(proj.slug)}
+            />
+          ))}
+        </div>
+
+        {/* Sleek Complete Engineering Arsenal Drawer Trigger & Expandable Panel */}
+        <div className="rounded-2xl bg-zinc-900/50 border border-zinc-800/90 overflow-hidden reveal-child">
+          <div className="p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 text-start">
+            <div className="flex items-start sm:items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-cyan-950/60 border border-cyan-800/60 flex items-center justify-center text-cyan-400 shrink-0">
+                <Layers className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-bold text-zinc-100 flex flex-wrap items-center gap-2">
+                  <span>
+                    {isAr
+                      ? `استكشف الترسانة الهندسية الكاملة (${totalCount} منظومة إنتاجية)`
+                      : `Explore Complete Engineering Arsenal (${totalCount} Production Systems)`}
+                  </span>
+                </h3>
+                <p className="text-xs sm:text-sm text-zinc-400 font-sans mt-0.5">
+                  {t('projects', 'arsenalSub')}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={config.contact.github || PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono text-zinc-300 hover:text-white bg-zinc-950 hover:bg-zinc-900 border border-zinc-800 transition-colors"
+              >
+                <FolderGit2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <span dir="ltr" className="ltr-isolate">
+                  GitHub
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 rtl:-scale-x-100" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setIsArsenalOpen((prev) => !prev)}
+                aria-expanded={isArsenalOpen}
+                aria-controls="complete-arsenal-drawer"
+                className={`min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold transition-all ${
+                  isArsenalOpen
+                    ? 'bg-zinc-800 text-zinc-100 border border-zinc-700'
+                    : 'bg-cyan-400 text-zinc-950 hover:bg-cyan-300'
+                }`}
+              >
+                <span>
+                  {isArsenalOpen
+                    ? isAr
+                      ? 'طي الأرشيف الكامل'
+                      : 'Collapse Full Arsenal'
+                    : isAr
+                    ? `تصفح كل الأنظمة (${totalCount})`
+                    : `Browse All ${totalCount} Systems`}
+                </span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    isArsenalOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Expandable Complete Arsenal Body */}
+          {isArsenalOpen && (
+            <div
+              id="complete-arsenal-drawer"
+              className="p-5 sm:p-6 pt-4 border-t border-zinc-800/90 bg-zinc-950/60 animate-fadeIn space-y-6 text-start"
             >
-              {language === 'ar' ? 'إعادة ضبط الفلاتر' : 'Reset All Filters'}
-            </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 reveal-child">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onOpenCaseStudy={(proj) => setActiveModalProject(proj)}
-                onOpenSimulator={(proj) => setSimulatorProject(proj)}
-              />
-            ))}
-          </div>
-        )}
+              {/* Domain Filter Pills + Search Input */}
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div
+                  role="group"
+                  aria-label={isAr ? 'تصفية المشاريع حسب المجال' : 'Filter systems by engineering domain'}
+                  className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
+                >
+                  {domainPills.map((pill) => {
+                    const count = allProjects.filter(pill.match).length;
+                    const active = arsenalDomain === pill.id;
+                    return (
+                      <button
+                        key={pill.id}
+                        type="button"
+                        onClick={() => setArsenalDomain(pill.id)}
+                        aria-pressed={active}
+                        className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-colors shrink-0 flex items-center gap-1.5 border ${
+                          active
+                            ? 'bg-cyan-950/75 border-cyan-400 text-cyan-300 font-bold'
+                            : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                        }`}
+                      >
+                        <span>{isAr ? pill.labelAr : pill.labelEn}</span>
+                        <span
+                          dir="ltr"
+                          className="ltr-isolate text-[10px] opacity-75"
+                        >
+                          ({count})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-        {/* Interactive Deep-Dive Showcases Switcher */}
-        <div className="mt-8 pt-8 border-t border-zinc-800/80 reveal-child">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-            <div>
-              <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-1">
-                // ARCHITECTURAL BLUEPRINTS
-              </span>
-              <h3 className="text-lg sm:text-xl font-bold text-zinc-100">
-                Deep-Dive Visual Systems Telemetry
-              </h3>
+                <div className="relative w-full lg:w-72 shrink-0">
+                  <Search className="w-3.5 h-3.5 text-zinc-400 absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={arsenalQuery}
+                    onChange={(e) => setArsenalQuery(e.target.value)}
+                    placeholder={
+                      isAr
+                        ? 'ابحث بالاسم أو التقنية (FastAPI, MCP...)'
+                        : 'Filter by name or stack (FastAPI, MCP...)'
+                    }
+                    aria-label={isAr ? 'البحث في الترسانة الكاملة' : 'Filter complete engineering arsenal'}
+                    className="w-full min-h-[42px] ps-9 pe-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-cyan-400 font-sans"
+                  />
+                </div>
+              </div>
+
+              {/* Arsenal Grid */}
+              {filteredArsenal.length === 0 ? (
+                <div className="py-10 text-center rounded-xl bg-zinc-900/40 border border-zinc-800">
+                  <p className="text-xs sm:text-sm text-zinc-400 mb-3 font-sans">
+                    {isAr
+                      ? 'لا توجد أنظمة تطابق الفلتر الحالي.'
+                      : 'No systems match the current filter.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setArsenalDomain('all');
+                      setArsenalQuery('');
+                    }}
+                    className="min-h-[40px] px-4 py-2 rounded-xl text-xs font-mono font-bold bg-cyan-400 text-zinc-950 hover:bg-cyan-300"
+                  >
+                    {isAr ? 'عرض جميع الأنظمة' : 'Reset Filter'}
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {filteredArsenal.map((proj, idx) => (
+                    <ProjectCard
+                      key={proj.slug}
+                      project={proj}
+                      index={idx}
+                      variant="arsenal"
+                      onOpenCaseStudy={(p) => setActiveModalSlug(p.slug)}
+                      onOpenSimulator={(p) => setSimulatorSlug(p.slug)}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
-
-            <div className="inline-flex items-center gap-1.5 bg-zinc-900/90 p-1.5 rounded-xl border border-zinc-800 self-start sm:self-auto">
-              <button
-                onClick={() => setActiveShowcase(activeShowcase === 'oncorag' ? 'none' : 'oncorag')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 ${
-                  activeShowcase === 'oncorag'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold'
-                    : 'text-zinc-400 hover:text-zinc-200'
-                }`}
-              >
-                <Database className="w-3.5 h-3.5 text-cyan-400" />
-                <span>OncoRAG Retrieval Flow</span>
-              </button>
-
-              <button
-                onClick={() => setActiveShowcase(activeShowcase === 'benchmark' ? 'none' : 'benchmark')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 ${
-                  activeShowcase === 'benchmark'
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold'
-                    : 'text-zinc-400 hover:text-zinc-200'
-                }`}
-              >
-                <Cpu className="w-3.5 h-3.5 text-cyan-400" />
-                <span>19-Model NLP Benchmark</span>
-              </button>
-            </div>
-          </div>
-
-          {activeShowcase === 'oncorag' && <OncoRagFlow />}
-          {activeShowcase === 'benchmark' && <NlpBenchmarkMatrix />}
-        </div>
-
-        {/* GitHub Footnote Card */}
-        <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-left">
-            <div className="p-3 rounded-xl bg-zinc-800/60 border border-zinc-700/60 text-cyan-400">
-              <FolderGit2 className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-sm font-semibold text-zinc-200">Inspect raw source code and test runners</h4>
-              <p className="text-xs text-zinc-400 font-sans">All repositories include full commit histories, PyTests, and Docker configurations.</p>
-            </div>
-          </div>
-
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-medium text-zinc-300 hover:text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 transition-colors self-stretch sm:self-auto justify-center"
-          >
-            <span>GitHub Profile</span>
-          </a>
+          )}
         </div>
       </div>
 
-      {/* Case Study Modal */}
+      {/* Rich Bilingual Case-Study & @2x Lightbox Modal */}
       <ProjectModal
         project={activeModalProject}
-        onClose={() => setActiveModalProject(null)}
+        onClose={() => setActiveModalSlug(null)}
       />
 
-      {/* Interactive Simulator Modal */}
+      {/* Interactive Pipeline Trace Simulator */}
       <InteractiveSimulator
         project={simulatorProject}
         isOpen={Boolean(simulatorProject)}
-        onClose={() => setSimulatorProject(null)}
+        onClose={() => setSimulatorSlug(null)}
       />
     </section>
   );

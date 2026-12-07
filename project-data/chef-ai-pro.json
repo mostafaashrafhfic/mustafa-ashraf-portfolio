@@ -1,0 +1,142 @@
+{
+  "id": "chef-ai-pro",
+  "slug": "chef-ai-pro",
+  "priority": 5,
+  "lenses": ["ai", "agents"],
+  "title": "Chef AI Pro 2.0: Stateful LangGraph Multi-Agent Platform",
+  "category": "Stateful Multi-Agent Systems",
+  "track": "ai",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Cyclical LangGraph culinary and nutrition agent combining Gemini Vision fridge OCR, parallel USDA + Tavily grounding, Fernet security, and 48/48 passing PyTests.",
+  "role": "AI Systems & Backend Engineer",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic/chef-ai-pro-langchain-",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/chef-ai-pro/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/chef-ai-pro/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/chef-ai-pro/01-main.webp",
+      "/assets/03_projects/chef-ai-pro/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python 3.11+", "category": "Language" },
+    { "name": "LangGraph & LangChain", "category": "Stateful Agent Graph" },
+    { "name": "Google Gemini Flash Vision", "category": "Fridge & Pantry OCR" },
+    { "name": "FastAPI & SQLAlchemy 2.0", "category": "Async API & Persistence" },
+    { "name": "Tavily + USDA FoodData", "category": "Parallel Grounding" },
+    { "name": "Docker & PyTest", "category": "CI/CD (48/48 Passing)" }
+  ],
+  "metrics": [
+    {
+      "label": "Automated Test Suite",
+      "value": "48 / 48",
+      "context": "100% passing async unit and integration PyTest coverage"
+    },
+    {
+      "label": "Security Architecture",
+      "value": "JWT + Fernet",
+      "context": "Rotating refresh tokens, PBKDF2 hashing, and rate limiting"
+    },
+    {
+      "label": "Self-Correction Cap",
+      "value": "Max 3 Retries",
+      "context": "Bounded allergen & pantry guardrail loop with instant AbortController stop"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Single-pass recipe bots invent unowned pantry items, miscalculate macro calories, ignore severe food allergies under prompt drift, and keep burning tokens even after a user cancels the request.",
+    "solution": "Built a cyclical LangGraph state machine backed by FastAPI, SQLAlchemy 2.0, and Alembic migrations. Gemini Vision extracts available fridge ingredients with confidence scores, parallel tool nodes query USDA FoodData Central for exact macros alongside Tavily web grounding, and a deterministic allergen validator routes violations back for bounded self-correction (capped at 3 retries) with full client-to-backend AbortController cancellation.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Multimodal Fridge & Pantry Extraction",
+        "description": "Scans uploaded fridge photos via Gemini Vision to catalog available ingredients, quantities, and confidence thresholds."
+      },
+      {
+        "step": 2,
+        "title": "Cyclical LangGraph State Routing",
+        "description": "Orchestrates dietary constraints, allergen blacklists, and macro targets across explicit typed graph state transitions."
+      },
+      {
+        "step": 3,
+        "title": "Parallel USDA & Tavily Tool Grounding",
+        "description": "Fetches verified micronutrient/calorie profiles from USDA APIs concurrently with culinary technique lookups via Tavily."
+      },
+      {
+        "step": 4,
+        "title": "Bounded Allergen Guardrail & Instant Abort",
+        "description": "Audits generated plans against user allergens (retrying up to 3 times on violation) while honoring real-time AbortController stop signals."
+      }
+    ],
+    "challengesAndLearnings": "Unbounded critique-retry edges in cyclic agent graphs can trap requests in infinite token loops when constraints conflict; enforcing a strict 3-iteration circuit breaker and propagating HTTP disconnect signals stopped runaway runs deterministically.",
+    "mySpecificContributions": [
+      "Architected the cyclical LangGraph workflow, allergen safety verifier (`allergens.py`), and bounded retry circuit breaker.",
+      "Implemented JWT rotation, Fernet secret encryption, PBKDF2 password hashing (`auth.py`), and automated SQLite/Alembic backups.",
+      "Wrote 48 async unit and integration PyTests covering auth, caching, agent routing, and guardrail enforcement."
+    ]
+  },
+  "ar": {
+    "title": "Chef AI Pro 2.0: منظومة وكلاء LangGraph للطهي والتغذية الدقيقة",
+    "category": "الأنظمة الوكيلة متعددة الحالات",
+    "status": "جاهز للإنتاج",
+    "tagline": "وكيل طهي وتغذية مبني بآلة حالات LangGraph يدمج قراءة صور الثلاجة عبر Gemini Vision مع بيانات USDA وتشفير Fernet واجتاز 48/48 اختبار PyTest.",
+    "role": "مهندس أنظمة ذكاء اصطناعي وتطوير خلفي",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "الاختبارات الآلية",
+        "value": "48 / 48",
+        "context": "نجاح كامل لاختبارات الوحدة والتكامل اللاتزامنية عبر PyTest"
+      },
+      {
+        "label": "طبقة الأمان",
+        "value": "JWT + Fernet",
+        "context": "تدوير التوكن وتشفير PBKDF2 وتحديد سقف الطلبات"
+      },
+      {
+        "label": "سقف التصحيح الذاتي",
+        "value": "3 محاولات كحد أقصى",
+        "context": "فحص حتمي للحساسيات الغذائية مع إيقاف لحظي عبر AbortController"
+      }
+    ],
+    "caseStudy": {
+      "problem": "تختلق بوتات الوصفات أحادية التمرير مكونات غير موجودة لدى المستخدم، وتخطئ في حساب السعرات والماكروز، وقد تتجاهل قيود الحساسية الغذائية، كما تستمر في استهلاك التوكنز في الخلفية حتى بعد إلغاء المستخدم للطلب.",
+      "solution": "بنيت آلة حالات دائرية عبر LangGraph فوق واجهة FastAPI وقاعدة بيانات مدارة بـ SQLAlchemy 2.0 وAlembic. يستخرج النظام المكونات المتاحة من صورة الثلاجة عبر Gemini Vision، ويستعلم بالتوازي من قاعدة USDA لحساب القيم الغذائية الدقيقة ومن Tavily للإسناد الحي، ثم يفحص المخرجات عبر مدقق حساسيات حتمي يعيد التوجيه للتصحيح بحد أقصى 3 مرات مع دعم الإلغاء الفوري.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "التعرف البصري على محتويات الثلاجة",
+          "description": "تحليل صور المكونات المتوفرة عبر Gemini Vision وتوثيق الكميات ودرجات الثقة قبل بدء التخطيط."
+        },
+        {
+          "step": 2,
+          "title": "توجيه الحالة الدائري في LangGraph",
+          "description": "إدارة القيود الصحية وقوائم الحساسية وأهداف البروتين والسعرات داخل مخطط حالة مهيكل."
+        },
+        {
+          "step": 3,
+          "title": "الإسناد المتوازي عبر USDA وTavily",
+          "description": "جلب البيانات الغذائية المعتمدة من USDA بالتزامن مع البحث الحي عن بدائل الطهي عبر Tavily."
+        },
+        {
+          "step": 4,
+          "title": "حاجز الحساسيات والإيقاف اللحظي",
+          "description": "مطابقة كل وصفة مع قائمة الحساسيات المحظورة بحد تصحيح 3 دورات مع تمرير إشارة AbortController لإيقاف التوليد فورا."
+        }
+      ],
+      "challengesAndLearnings": "الحلقات الدائرية غير المقيدة في مخططات الوكلاء قد تدخل في تكرار لا نهائي عند تعارض شروط المستخدم؛ لذا أضفت قاطع دائرة يوقف المحاولات عند 3 دورات مع ربط قطع اتصال HTTP بإيقاف تدفق النموذج فورا.",
+      "mySpecificContributions": [
+        "تصميم مخطط LangGraph الدائري ووحدة فحص مسببات الحساسية وقاطع التكرار المحدود.",
+        "تطوير منظومة المصادقة JWT وتشفير المفاتيح بـ Fernet والنسخ الاحتياطي التلقائي لقاعدة البيانات.",
+        "كتابة 48 اختبار PyTest لاتزامني تغطي الأمان، التخزين المؤقت، مسارات الوكيل، وحواجز السلامة."
+      ]
+    }
+  }
+}

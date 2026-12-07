@@ -1,0 +1,141 @@
+{
+  "id": "urbanmind-ai",
+  "slug": "urbanmind-ai",
+  "priority": 3,
+  "lenses": ["flagship", "ai", "ml", "data"],
+  "title": "UrbanMind AI: Cairo Geospatial Intelligence Decision Twin",
+  "category": "Geospatial ML & Digital Twins",
+  "track": "ai",
+  "featured": true,
+  "status": "Production-Ready",
+  "tagline": "Cairo geospatial decision twin modeling 10,478,084 residents across 3,488 Uber H3 hexagons with 19 physical satellite layers and counterfactual ML simulation.",
+  "role": "Lead Geospatial Data & ML Engineer",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/urbanmind-ai/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/urbanmind-ai/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/urbanmind-ai/01-main.webp",
+      "/assets/03_projects/urbanmind-ai/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python & Parquet", "category": "Spatial Feature Store" },
+    { "name": "Uber H3 (Res 8)", "category": "Hexagonal Spatial Index" },
+    { "name": "GeoTIFF (Landsat / Sentinel)", "category": "Remote Sensing" },
+    { "name": "CatBoost & LightGBM", "category": "Spatiotemporal ML" },
+    { "name": "HDBSCAN & MCLP", "category": "Clustering & Siting" }
+  ],
+  "metrics": [
+    {
+      "label": "Conserved Population",
+      "value": "10,478,084",
+      "context": "100% mass-conserved dasymetric mapping across 2,887.82 km² (EG01)"
+    },
+    {
+      "label": "Hexagonal Feature Store",
+      "value": "3,488 x 250+",
+      "context": "Uber H3 Resolution-8 cells with 250+ engineered spatial columns"
+    },
+    {
+      "label": "Road Graph Integrity",
+      "value": "99.38% GCC",
+      "context": "24,122 km of topologically repaired OSM centerlines across 19 layers"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Metropolitan planning across Cairo Governorate (2,887.82 km²) suffers from incompatible spatial resolutions: census PDFs sit at district level, satellite thermal and NO2 rasters sit at 10m to 1km pixels, and road graphs contain disconnected islands that break emergency routing.",
+    "solution": "Constructed a mass-conserved urban feature store indexed on 3,488 standardized Uber H3 Resolution-8 hexagons (2,693 inhabited). Fused 19 physical and infrastructural layers (including Landsat 8/9 surface heat at 46.48°C median LST, Sentinel-5P NO2, 24,122 km of repaired roads, GTFS transit, and GLO-30 flood wetness), feeding a Feature-20 ML engine for clinic siting and counterfactual policy simulation.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Multi-Modal Satellite & Census Ingestion",
+        "description": "Ingests CAPMAS 2026 bulletins, Landsat 8/9 thermal bands, Sentinel-2/5P rasters, Copernicus GLO-30 DEM, TfC GTFS, and OSM PBF extracts."
+      },
+      {
+        "step": 2,
+        "title": "Topology Repair & Dasymetric Calibration",
+        "description": "Repairs 24,122 km of roads to a 99.38% Giant Connected Component and constrains 10,478,084 residents strictly to building footprints."
+      },
+      {
+        "step": 3,
+        "title": "Uber H3 Res-8 Feature Store (3,488 x 250+)",
+        "description": "Projects 19 certified layers (2SFCA healthcare, 8/15-min ambulance isochrones, CNOSSOS-EU noise, P90 social vulnerability) onto one Parquet table."
+      },
+      {
+        "step": 4,
+        "title": "Counterfactual ML & MCLP Clinic Siting",
+        "description": "Runs CatBoost/LightGBM forecasting, HDBSCAN neighborhood twinning, and Maximal Covering Location optimization for new emergency clinics."
+      }
+    ],
+    "challengesAndLearnings": "Unverified station kriging over sparse air-quality monitors produced artificial spatial halos; dropping unverified PM interpolation in favor of physical Sentinel-5P TROPOMI NO2 column density preserved scientific auditability across all 3,488 cells.",
+    "mySpecificContributions": [
+      "Engineered the 19-layer spatial extraction and mass-conserved dasymetric population pipeline over Uber H3 Resolution 8.",
+      "Built the data-integrity audit suite verifying 99.38% road graph connectivity and isolating 971,663 residents in the critical P90 vulnerability tier.",
+      "Implemented the Feature-20 CatBoost/LightGBM forecasting, MCLP facility siting, and counterfactual digital-twin simulator."
+    ]
+  },
+  "ar": {
+    "title": "UrbanMind AI: التوأم الرقمي المكاني لدعم القرار الحضري بالقاهرة",
+    "category": "تعلّم الآلة المكاني والتوائم الرقمية",
+    "status": "جاهز للإنتاج",
+    "tagline": "توأم رقمي مكاني لمحافظة القاهرة ينمذج 10,478,084 نسمة عبر 3,488 خلية سداسية Uber H3 و19 طبقة أقمار صناعية مع محاكاة تنبؤية للسياسات.",
+    "role": "مهندس رئيسي للبيانات المكانية وتعلّم الآلة",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "تعداد السكان المعاير",
+        "value": "10,478,084",
+        "context": "توزيع داسيمتري يحفظ الكتلة السكانية بنسبة 100% على مساحة 2,887.82 كم²"
+      },
+      {
+        "label": "مخزن الخصائص المكاني",
+        "value": "3,488 x 250+",
+        "context": "خلايا Uber H3 بدقة المستوى الثامن مع أكثر من 250 متغيرا هندسيا"
+      },
+      {
+        "label": "ترابط شبكة الطرق",
+        "value": "99.38% GCC",
+        "context": "إصلاح طوبولوجي لـ 24,122 كم من محاور الطرق عبر 19 طبقة معتمدة"
+      }
+    ],
+    "caseStudy": {
+      "problem": "يصطدم التخطيط الحضري في محافظة القاهرة بتباين مصادر البيانات؛ فبيانات التعداد تأتي على مستوى الأحياء، وصور الحرارة والتلوث الفضائية بدقة تتراوح بين 10 أمتار وكيلومتر، بينما تعاني شبكات الطرق المفتوحة من فجوات طوبولوجية تفسد حساب أزمنة وصول الإسعاف.",
+      "solution": "بنيت مخزن خصائص مكاني موحد على شبكة Uber H3 السداسية يضم 3,488 خلية قياسية (منها 2,693 خلية مأهولة). يدمج النظام 19 طبقة فيزيائية وخدمية تشمل حرارة السطح من Landsat 8/9 وكثافة NO2 من Sentinel-5P وشبكة النقل العام ومخاطر السيول، ثم يغذي محرك تعلّم آلة لاختيار مواقع العيادات الجديدة ومحاكاة أثر المشروعات قبل تنفيذها.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "استيعاب مرئيات الأقمار الصناعية والتعداد",
+          "description": "دمج نشرات السكان لعام 2026 مع نطاقات Landsat 8/9 الحرارية ومرئيات Sentinel-2/5P ونموذج الارتفاعات GLO-30 وجداول GTFS."
+        },
+        {
+          "step": 2,
+          "title": "الإصلاح الطوبولوجي والتوزيع السكاني الداسيمتري",
+          "description": "إصلاح 24,122 كم من الطرق لتحقيق ترابط شبكي 99.38% وتسكين 10,478,084 نسمة حصريا فوق بصمات المباني الفعلية."
+        },
+        {
+          "step": 3,
+          "title": "توحيد مخزن الخصائص السداسي (3,488 x 250+)",
+          "description": "إسقاط 19 طبقة معتمدة تشمل إتاحة المستشفيات 2SFCA ونطاقات الإسعاف 8 و15 دقيقة والضوضاء والهشاشة الاجتماعية في جدول Parquet موحد."
+        },
+        {
+          "step": 4,
+          "title": "محرك التنبؤ واختيار المواقع المثلى MCLP",
+          "description": "تشغيل نماذج CatBoost وLightGBM وخوارزميات التغطية القصوى لتحديد أفضل الإحداثيات لإنشاء وحدات الطوارئ والحدائق."
+        }
+      ],
+      "challengesAndLearnings": "الاستيفاء المكاني العشوائي بين محطات رصد الهواء المتباعدة أنتج حلقات رقمية مضللة؛ لذلك استبعدت الاستيفاء غير الموثق واعتمدت القياس الفيزيائي المباشر لعمود NO2 من القمر Sentinel-5P لضمان نزاهة التدقيق الهندسي.",
+      "mySpecificContributions": [
+        "هندسة خط استخراج الطبقات الـ 19 وضبط حفظ الكتلة السكانية بنسبة 100% فوق شبكة Uber H3.",
+        "بناء سكريبتات التدقيق الآلي التي أثبتت ترابط الطرق بنسبة 99.38% وحددت 971,663 نسمة في الشريحة الحرجة P90.",
+        "تطوير الطبقة العشرين لتعلّم الآلة شاملة التنبؤ المكاني وخوارزمية MCLP ومحاكي السيناريوهات البديلة."
+      ]
+    }
+  }
+}

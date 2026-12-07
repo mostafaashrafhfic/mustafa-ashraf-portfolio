@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-07T22:25:00Z",
+  "hero": {
+    "nameEn": "Mustafa Ashraf",
+    "nameAr": "مصطفى أشرف",
+    "titleEn": "Production AI & ML Systems Engineer",
+    "titleAr": "مهندس أنظمة الذكاء الاصطناعي وتعلّم الآلة",
+    "taglineEn": "I build AI systems that survive production.",
+    "taglineAr": "أبني أنظمة ذكاء اصطناعي تصمد في بيئات الإنتاج الفعلي.",
+    "subtitleEn": "Citation-grounded Clinical RAG, multi-process LLM gateways, and spatial ML decision twins — backed by automated tests and measured latency.",
+    "subtitleAr": "أنظمة Clinical RAG موثقة بالمراجع، وبوابات نماذج متعددة العمليات، وتوائم رقمية مكانية، مدعومة باختبارات آلية وزمن استجابة مُقاس.",
+    "statusBadgeEn": "PRODUCTION READY",
+    "statusBadgeAr": "جاهز للإنتاج الفعلي",
+    "availabilityEn": "Open for Select Engagements",
+    "availabilityAr": "متاح للمشاريع الجديدة",
+    "slotsBadgeEn": "2 ENGAGEMENT SLOTS OPEN",
+    "slotsBadgeAr": "متاح لاستقبال مشروعين جديدين"
+  },
+  "contact": {
+    "email": "mostafaashrafhfic@gmail.com",
+    "phone": "+20 101 063 5632",
+    "rawPhone": "201010635632",
+    "github": "https://github.com/mostafaashrafhfic",
+    "linkedin": "https://www.linkedin.com/in/mostafa-abu-ismail-a726a7350/",
+    "resumeUrl": "/assets/05_resume/Mustafa-Ashraf-Resume.pdf",
+    "certificatesUrl": "https://drive.google.com/drive/folders/1sJCDIt3O7ut0yxjdyNBiukWV9XvVXLpF?usp=sharing",
+    "bioEn": "Production AI & ML Systems Engineer and Technical Trainer (DEPI, NTI, CREATIVA) specializing in citation-grounded Clinical RAG, stateful LangGraph multi-agent workflows (48/48 CI tests), and sub-4ms quantized ML microservices.",
+    "bioAr": "مهندس أنظمة ذكاء اصطناعي وتعلّم آلة للإنتاج ومدرب تقني معتمد (DEPI, NTI, CREATIVA)، متخصص في بناء أنظمة Clinical RAG الموثقة بالمراجع، والوكلاء متعددي الحالات بـ LangGraph، وخدمات الاستدلال فائقة السرعة (<4ms)."
+  },
+  "settings": {
+    "enableAmbientMotion": true,
+    "defaultVisitorMode": "all"
+  },
+  "lenses": {
+    "flagship": {
+      "labelEn": "Flagship Trio",
+      "labelAr": "الثلاثية الرئيسية",
+      "slugs": ["oncorag", "aistudio-gateway", "urbanmind-ai"],
+      "heroTitleEn": "Production AI Systems Engineered with Strict Performance Bounds",
+      "heroTitleAr": "هندسة أنظمة ذكاء اصطناعي إنتاجية بأداء وحسابات دقيقة",
+      "heroSubtitleEn": "Citation-grounded Clinical RAG, multi-process LLM gateways, and spatial ML decision twins — backed by automated tests and measured latency.",
+      "heroSubtitleAr": "أنظمة Clinical RAG موثقة بالمراجع، وبوابات نماذج متعددة العمليات، وتوائم رقمية مكانية، مدعومة باختبارات آلية وزمن استجابة مُقاس.",
+      "ctaEn": "Inspect Flagship Systems",
+      "ctaAr": "استعراض الأنظمة الرئيسية"
+    },
+    "ai": {
+      "labelEn": "AI Engineering",
+      "labelAr": "هندسة الذكاء الاصطناعي",
+      "slugs": ["oncorag", "aistudio-gateway", "chef-ai-pro"],
+      "heroTitleEn": "High-Throughput Local LLM Gateways & Multimodal Engines",
+      "heroTitleAr": "بوابات نماذج لغوية عالية الإنتاجية ومحركات متعددة الوسائط",
+      "heroSubtitleEn": "End-to-end LLM orchestration, hybrid vector retrieval, quota-aware model routing, and runtime safety guardrails.",
+      "heroSubtitleAr": "تنسيق متكامل للنماذج اللغوية، واسترجاع متجهات هجين، وتوجيه ذكي للحصص، وحواجز أمان وقت التشغيل.",
+      "ctaEn": "Inspect AI Systems",
+      "ctaAr": "فحص أنظمة الذكاء الاصطناعي"
+    },
+    "rag": {
+      "labelEn": "Hybrid RAG",
+      "labelAr": "أنظمة RAG الهجينة",
+      "slugs": ["oncorag", "urbanmind-ai", "careerpilot-ai"],
+      "heroTitleEn": "Deterministic Retrieval & Clinical-Grade Hybrid Indexing",
+      "heroTitleAr": "استرجاع دقيق وفهرسة هجينة للمجالات الحساسة والطبية",
+      "heroSubtitleEn": "Layout-aware document indexing, dense-sparse hybrid search, deterministic clinical scoring, and line-level source attribution.",
+      "heroSubtitleAr": "فهرسة واعية ببنية المستندات، وبحث هجين متجهي ونصي، وتقييم سريري حتمي، وإسناد دقيق للمصادر.",
+      "ctaEn": "Explore RAG Architectures",
+      "ctaAr": "استكشاف معماريات الـ RAG"
+    },
+    "agents": {
+      "labelEn": "Agents & MCP",
+      "labelAr": "الوكلاء وبروتوكول MCP",
+      "slugs": ["aistudio-gateway", "desktop-pilot", "chef-ai-pro"],
+      "heroTitleEn": "Cyclical State Machines & Resilient Agentic Workflows",
+      "heroTitleAr": "وكلاء ذاتيو التحكم وآلات حالة دائرية للمهام المعقدة",
+      "heroSubtitleEn": "Cyclic LangGraph state machines (48/48 CI tests), multi-account gateway routing, and OS-level perception under <250ms.",
+      "heroSubtitleAr": "آلات حالة دورية عبر LangGraph (48/48 اختبار CI)، وتوجيه متعدد الحسابات، وإدراك لنظام التشغيل في أقل من 250ms.",
+      "ctaEn": "Inspect Agent Systems",
+      "ctaAr": "فحص أنظمة الوكلاء"
+    },
+    "automation": {
+      "labelEn": "Automation",
+      "labelAr": "الأتمتة الذكية",
+      "slugs": ["desktop-pilot", "fillbridge", "momation-studio"],
+      "heroTitleEn": "Consent-First OS & Remote Desktop Protocol Automation",
+      "heroTitleAr": "أتمتة آمنة لأنظمة التشغيل والتحكم عن بعد بإذن مسبق",
+      "heroSubtitleEn": "Windows UIA & bilingual OCR agents, privacy-strict Manifest V3 extensions, and zero-browser social publishing pipelines.",
+      "heroSubtitleAr": "وكلاء Windows UIA مع OCR ثنائي اللغة، وإضافات متصفح MV3 صارمة الخصوصية، وخطوط نشر مباشر عبر الـ API.",
+      "ctaEn": "View Automation Work",
+      "ctaAr": "عرض مشاريع الأتمتة"
+    },
+    "ml": {
+      "labelEn": "ML & Spatial Data",
+      "labelAr": "تعلّم الآلة والبيانات المكانية",
+      "slugs": ["urbanmind-ai", "sentiment-onnx", "oncorag"],
+      "heroTitleEn": "Optimized Inference, Spatial Modeling & Statistical Counterfactuals",
+      "heroTitleAr": "استدلال مخفف، ونمذجة مكانية ومحاكاة إحصائية",
+      "heroSubtitleEn": "19-architecture empirical benchmarks, INT8 CPU quantization, and GeoTIFF/Parquet geospatial risk pipelines.",
+      "heroSubtitleAr": "مقارنات تجريبية لـ 19 معمارية، وتكميم INT8 على المعالج، وخطوط تحليل مكاني بـ GeoTIFF وParquet.",
+      "ctaEn": "Review ML Benchmarks",
+      "ctaAr": "مراجعة معايير تعلّم الآلة"
+    },
+    "apps": {
+      "labelEn": "Full-Stack Apps",
+      "labelAr": "التطبيقات المتكاملة",
+      "slugs": ["smart-ledger-v6", "careerpilot-ai", "fillbridge"],
+      "heroTitleEn": "Local-First Web, Desktop & Mobile Software Architecture",
+      "heroTitleAr": "تطبيقات سطح مكتب ومحمول تعمل محلياً دون اعتمادية سحابية",
+      "heroSubtitleEn": "Offline-first financial ledgers with WebCrypto signing and national-ID OCR, full-stack career platforms, and browser tools.",
+      "heroSubtitleAr": "أنظمة مالية Offline-First بتوقيع تشفيري WebCrypto وOCR لبطاقات الهوية، ومنصات ويب متكاملة، وأدوات متصفح.",
+      "ctaEn": "Explore Shipped Apps",
+      "ctaAr": "استعراض التطبيقات المنشورة"
+    },
+    "media": {
+      "labelEn": "AI Media & Studio",
+      "labelAr": "الميديا الذكية والاستوديو",
+      "slugs": ["momation-studio", "aistudio-gateway", "desktop-pilot"],
+      "heroTitleEn": "Distributed Audio Graph Pipelines & Automated Visual Production",
+      "heroTitleAr": "محركات صوتية رسومية ومسارات إنتاج مرئي مؤتمتة",
+      "heroSubtitleEn": "Whisper word-level sync, multi-modal generation gateways, and automated YouTube, Meta v21, and TikTok v2 distribution.",
+      "heroSubtitleAr": "مزامنة صوتية دقيقة عبر Whisper، وبوابات توليد متعددة الوسائط، ونشر آلي مباشر على YouTube وMeta v21 وTikTok v2.",
+      "ctaEn": "Inspect Media Engines",
+      "ctaAr": "فحص محركات الميديا"
+    }
+  },
+  "projectOverrides": {},
+  "customProjects": [],
+  "hiddenProjectIds": []
+}

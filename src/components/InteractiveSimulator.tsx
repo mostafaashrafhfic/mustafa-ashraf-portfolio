@@ -1,6 +1,10 @@
+// Interactive Architecture Trace Simulator dynamically driven by ProjectData pipelineSteps & real flagship payloads.
+
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Play, RotateCcw, Terminal, CheckCircle2, Sparkles } from 'lucide-react';
+import { X, Play, RotateCcw, Terminal, CheckCircle2, Sparkles, Info } from 'lucide-react';
 import { ProjectData } from '../types/project';
+import { useLanguage } from '../context/LanguageContext';
+import { useModalFocusTrap } from '../hooks/useModalFocusTrap';
 
 interface InteractiveSimulatorProps {
   project: ProjectData | null;
@@ -10,21 +14,48 @@ interface InteractiveSimulatorProps {
 
 interface SimulationLog {
   timestamp: string;
-  level: 'INFO' | 'RETRIEVAL' | 'VISION' | 'STATE' | 'BENCHMARK' | 'SUCCESS';
+  level: 'INFO' | 'RETRIEVAL' | 'GATEWAY' | 'STATE' | 'BENCHMARK' | 'SUCCESS';
   message: string;
   detail?: string;
 }
 
-export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ project, isOpen, onClose }) => {
+export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({
+  project,
+  isOpen,
+  onClose,
+}) => {
+  const { language } = useLanguage();
+  const isAr = language === 'ar';
   const [isRunning, setIsRunning] = useState(false);
   const [logs, setLogs] = useState<SimulationLog[]>([]);
   const [queryInput, setQueryInput] = useState('');
   const timerHandlesRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  const defaultQueries: Record<string, string> = {
-    oncorag: 'Stage III Colorectal Cancer with KRAS G12D mutation: NCCN 1st line recommendations',
-    'chef-ai-pro': '[IMAGE UPLOAD]: fridge_shelf_01.jpg (Eggs, Greek Yogurt, Spinach, Garlic, Tomatoes)',
-    'womens-clothing-sentiment': 'Review #18492: "Fabric quality was unexpectedly durable, but waist sizing runs 2 inches smaller than stated."',
+  const presetSamples: Record<string, string[]> = {
+    oncorag: [
+      'Stage III Colorectal Cancer with KRAS G12D mutation: NCCN 1st-line protocol check',
+      'HER2-positive Stage IIA Breast Cancer: Neoadjuvant therapy guideline citation',
+    ],
+    'aistudio-gateway': [
+      'POST /v1/chat/completions { "model": "gemini-3.8-flash", "tools": ["mcp_deep_research"] }',
+      'MCP tool_call: batch_parallel_generate(accounts=4, fallback_quota_rotate=true)',
+    ],
+    'urbanmind-ai': [
+      'H3 Hex [883f1a4b29fffff] Cairo East: Thermal + Flood Risk Counterfactual (+18% Tree Canopy)',
+      'Query GeoTIFF + Parquet Twin: District priority rank for transit cooling corridors',
+    ],
+    'desktop-pilot': [
+      'mcp://desktop-pilot/perceive_screen { "lang": "ar+en", "uia_tree": true, "consent_hud": "strict" }',
+      'TLS 1.3 Remote Action: focus_window("Ledger v6") -> click_control(automation_id="btnExport")',
+    ],
+    'chef-ai-pro': [
+      '[VISION UPLOAD]: fridge_shelf_01.jpg (Eggs, Greek Yogurt, Spinach, Garlic, Tomatoes)',
+      '[PANTRY SCAN]: Salmon fillet, Lemon, Olive oil, Asparagus (< 450 kcal target)',
+    ],
+    'sentiment-onnx': [
+      'Review #18492: "Fabric quality held up after ten washes, though waist sizing runs 2 inches small."',
+      'Review #09214: "Seam stitching came apart on day two, returning immediately."',
+    ],
   };
 
   const clearTimers = () => {
@@ -32,58 +63,84 @@ export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ proj
     timerHandlesRef.current = [];
   };
 
-  const getSimulatedSteps = (id: string, query: string): SimulationLog[] => {
-    if (id === 'oncorag') {
-      return [
-        { timestamp: '0.00s', level: 'INFO', message: 'Incoming clinical query received via FastAPI ASGI endpoint', detail: `Query: "${query}"` },
-        { timestamp: '0.04s', level: 'RETRIEVAL', message: 'Query clinical NER: extracted entities [Stage III Colorectal, KRAS G12D]', detail: 'Deterministic Medical Terminology Normalizer' },
-        { timestamp: '0.12s', level: 'RETRIEVAL', message: 'ChromaDB Hybrid Search: BM25 sparse + BioLinkBERT dense vector index', detail: 'Reciprocal Rank Fusion (RRF k=60) across NCCN Guideline collections' },
-        { timestamp: '0.21s', level: 'RETRIEVAL', message: 'Retrieved 8 guideline chunks with Cosine Similarity > 0.892', detail: 'Chunk [COLON-2024-V2.1, p.44-48: Systemic Adjuvant Therapy]' },
-        { timestamp: '0.28s', level: 'STATE', message: 'Evaluating AJCC 4-Factor risk scoring & biomarker contraindications', detail: 'KRAS mutant detected: Anti-EGFR (Cetuximab/Panitumumab) strictly contraindicated' },
-        { timestamp: '0.39s', level: 'SUCCESS', message: 'Clinical Decision Synthesized with 100% Citation Grounding', detail: 'Recommended Regimen: mFOLFOX6 or CAPOX (Oxaliplatin + Fluoropyrimidine). Citations: NCCN Colon Cancer V2.2024.' },
+  const getSimulatedSteps = (proj: ProjectData, query: string): SimulationLog[] => {
+    if (proj.caseStudy?.pipelineSteps && proj.caseStudy.pipelineSteps.length > 0) {
+      const steps: SimulationLog[] = [
+        {
+          timestamp: '0.00s',
+          level: 'INFO',
+          message: `Request accepted by ${proj.slug} runtime`,
+          detail: `Payload: "${query}"`,
+        },
       ];
-    } else if (id === 'chef-ai-pro') {
-      return [
-        { timestamp: '0.00s', level: 'INFO', message: 'Multimodal payload uploaded: 1920x1080 JPEG fridge scan', detail: 'Size: 1.4MB | User constraints: High Protein, Mediterranean' },
-        { timestamp: '0.08s', level: 'VISION', message: 'Gemini 1.5 Flash Vision OCR detected 5 pantry ingredients', detail: 'Detected: Eggs (Confidence: 98%), Spinach (95%), Greek Yogurt (94%), Garlic (91%), Tomatoes (96%)' },
-        { timestamp: '0.15s', level: 'STATE', message: 'LangGraph State Router initialized: Node [InventoryValidator]', detail: 'State: { ingredients_count: 5, macro_target: "high-protein" }' },
-        { timestamp: '0.24s', level: 'RETRIEVAL', message: 'Parallel Tool Call: Tavily Search + USDA FoodData API', detail: 'Fetched verified micronutrient profile & allergen safety checklist' },
-        { timestamp: '0.36s', level: 'STATE', message: 'LangGraph Evaluator: Guardrails verification passed (0 Hallucinations)', detail: 'All recipe ingredients strictly sourced from verified detected inventory' },
-        { timestamp: '0.45s', level: 'SUCCESS', message: 'Structured Recipe Schema emitted: Mediterranean Spinach & Egg Skillet', detail: 'Est. 38g Protein, 410 kcal, 14 min cook time. Zero missing ingredients.' },
-      ];
-    } else {
-      return [
-        { timestamp: '0.00s', level: 'INFO', message: 'FastAPI Batch Endpoint called with review text', detail: `Payload length: ${query.length} chars` },
-        { timestamp: '0.01s', level: 'BENCHMARK', message: 'Tokenizing via HuggingFace FastTokenizer (DeBERTa-v3)', detail: 'Sequence length: 28 tokens | Input IDs tensor cached' },
-        { timestamp: '0.03s', level: 'BENCHMARK', message: 'ONNX Runtime execution on CPU/GPU engine', detail: 'Latency: 3.84ms (vs. 1820ms OpenAI GPT-4o API call)' },
-        { timestamp: '0.05s', level: 'STATE', message: 'Multi-aspect sentiment classification resolved', detail: 'Aspect [Quality]: POSITIVE (0.96) | Aspect [Sizing]: NEGATIVE (0.91)' },
-        { timestamp: '0.06s', level: 'SUCCESS', message: 'Classification: Mixed / Recommended (Star Rating: 4/5)', detail: 'Confidence: 94.2% | Saved $0.008 API token cost per review' },
-      ];
+      proj.caseStudy.pipelineSteps.forEach((pStep, idx) => {
+        const ts = ((idx + 1) * 0.08).toFixed(2);
+        steps.push({
+          timestamp: `${ts}s`,
+          level: idx === 0 ? 'GATEWAY' : idx === 1 ? 'RETRIEVAL' : 'STATE',
+          message: `Stage 0${pStep.step}: ${pStep.title}`,
+          detail: pStep.description,
+        });
+      });
+      steps.push({
+        timestamp: `${((proj.caseStudy.pipelineSteps.length + 1) * 0.08).toFixed(2)}s`,
+        level: 'SUCCESS',
+        message: 'Verified output contract emitted (0 errors)',
+        detail: proj.metrics?.[0]
+          ? `${proj.metrics[0].label}: ${proj.metrics[0].value} (${proj.metrics[0].context})`
+          : 'All schema & safety checks passed.',
+      });
+      return steps;
     }
+
+    return [
+      {
+        timestamp: '0.00s',
+        level: 'INFO',
+        message: `Endpoint invoked for ${proj.title}`,
+        detail: `Input: "${query}"`,
+      },
+      {
+        timestamp: '0.07s',
+        level: 'STATE',
+        message: 'Typed input contract & boundary validation passed',
+        detail: `Stack: ${proj.techStack.map((t) => t.name).slice(0, 3).join(' + ')}`,
+      },
+      {
+        timestamp: '0.19s',
+        level: 'RETRIEVAL',
+        message: 'Core pipeline & deterministic fallback guardrails executed',
+        detail: 'Zero schema drift detected',
+      },
+      {
+        timestamp: '0.26s',
+        level: 'SUCCESS',
+        message: 'Structured response emitted',
+        detail: `Verified metric: ${proj.metrics?.[0]?.value || '100% Pass'}`,
+      },
+    ];
   };
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  const handleCloseSimulator = () => {
+    clearTimers();
+    setIsRunning(false);
+    onClose();
+  };
+
+  useModalFocusTrap(isOpen && Boolean(project), dialogRef, handleCloseSimulator);
 
   useEffect(() => {
     if (project) {
-      setQueryInput(defaultQueries[project.id] || 'Test input query');
+      const samples = presetSamples[project.slug] || presetSamples[project.id];
+      setQueryInput(samples?.[0] || `${project.slug}://verify_pipeline --strict`);
       setLogs([]);
       setIsRunning(false);
       clearTimers();
     }
     return () => clearTimers();
-  }, [project]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        clearTimers();
-        setIsRunning(false);
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [project?.slug]);
 
   const runSimulation = () => {
     if (!project) return;
@@ -91,14 +148,14 @@ export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ proj
     setIsRunning(true);
     setLogs([]);
 
-    const steps = getSimulatedSteps(project.id, queryInput);
+    const steps = getSimulatedSteps(project, queryInput);
     steps.forEach((step, idx) => {
       const handle = setTimeout(() => {
         setLogs((prev) => [...prev, step]);
         if (idx === steps.length - 1) {
           setIsRunning(false);
         }
-      }, (idx + 1) * 600);
+      }, (idx + 1) * 420);
       timerHandlesRef.current.push(handle);
     });
   };
@@ -111,99 +168,132 @@ export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ proj
 
   if (!isOpen || !project) return null;
 
+  const samples = presetSamples[project.slug] || presetSamples[project.id] || [];
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="simulator-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[75] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       <div
         className="fixed inset-0 bg-black/85 backdrop-blur-md"
-        onClick={() => {
-          clearTimers();
-          setIsRunning(false);
-          onClose();
-        }}
+        onClick={handleCloseSimulator}
       />
 
-      <div className="relative z-10 w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-6">
-        {/* Terminal Header — Responsive to prevent clipping close button */}
-        <div className="px-4 sm:px-6 py-3.5 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between gap-2">
+      <div
+        ref={dialogRef}
+        className="relative z-10 w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] max-h-[88dvh] flex flex-col my-4 text-start overscroll-contain"
+      >
+        <div className="px-4 sm:px-6 py-3.5 bg-zinc-900/95 border-b border-zinc-800 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <span className="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
             </div>
-            <h2 id="simulator-dialog-title" className="text-xs font-mono text-zinc-300 font-semibold truncate">
-              simulator://{project.id}
+            <h2
+              id="simulator-dialog-title"
+              dir="ltr"
+              className="ltr-isolate text-xs font-mono text-zinc-200 font-semibold truncate"
+            >
+              trace://{project.slug}
             </h2>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
-              ● Sandbox Simulator
+              {isAr ? 'محاكاة مسار التنفيذ' : 'Architecture Trace'}
             </span>
             <button
               type="button"
-              onClick={() => {
-                clearTimers();
-                setIsRunning(false);
-                onClose();
-              }}
-              aria-label="Close Simulator"
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition-colors"
+              onClick={handleCloseSimulator}
+              aria-label={isAr ? 'إغلاق المحاكي' : 'Close Simulator'}
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 text-zinc-400 hover:text-white rounded-xl hover:bg-zinc-800 transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Educational Sandbox Notice */}
-        <div className="px-4 py-2 bg-cyan-950/30 border-b border-cyan-900/40 text-[11px] font-mono text-cyan-300/90 flex items-center gap-2">
-          <span className="shrink-0">ℹ️</span>
-          <span>Educational Simulation: Illustrates asynchronous execution pipeline. Does not query real hospital databases.</span>
+        <div className="px-4 sm:px-6 py-2 bg-cyan-950/30 border-b border-cyan-900/40 text-[11px] font-sans text-cyan-300/90 flex items-center gap-2">
+          <Info className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+          <span>
+            {isAr
+              ? 'محاكاة معمارية توضيحية داخل المتصفح تستعرض مراحل التنفيذ الفعلية للنظام بأمان.'
+              : 'In-browser architectural trace illustrating the verified execution stages of this system.'}
+          </span>
         </div>
 
-        {/* Input Bar */}
-        <div className="p-4 sm:p-6 bg-zinc-900/40 border-b border-zinc-800">
-          <label className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-2 flex items-center gap-2">
-            <Terminal className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Simulate System Input Payload</span>
+        <div className="p-4 sm:p-6 bg-zinc-900/40 border-b border-zinc-800 space-y-3">
+          <label
+            htmlFor="sim-query-input"
+            className="text-xs font-mono text-zinc-300 flex items-center gap-2 font-semibold"
+          >
+            <Terminal className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+            <span>{isAr ? 'حمولة الإدخال التجريبية:' : 'INPUT PAYLOAD:'}</span>
           </label>
+
+          {samples.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[10px] font-mono text-zinc-400">
+                {isAr ? 'سيناريوهات:' : 'Presets:'}
+              </span>
+              {samples.map((s, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={isRunning}
+                  onClick={() => setQueryInput(s)}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-lg text-[10px] font-mono border transition-colors ${
+                    queryInput === s
+                      ? 'bg-cyan-950/70 border-cyan-500/50 text-cyan-300'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                  }`}
+                >
+                  {isAr ? `سيناريو 0${idx + 1}` : `Scenario 0${idx + 1}`}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="flex flex-col sm:flex-row gap-2">
             <input
+              id="sim-query-input"
+              dir="ltr"
               type="text"
               value={queryInput}
               onChange={(e) => setQueryInput(e.target.value)}
               disabled={isRunning}
-              className="flex-1 bg-zinc-900 border border-zinc-700/80 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-100 font-mono focus:outline-none focus:border-cyan-500 transition-colors"
+              className="flex-1 bg-zinc-900 border border-zinc-700/80 rounded-xl px-4 py-2.5 text-base sm:text-xs text-zinc-100 font-mono focus:outline-none focus:border-cyan-500 transition-colors text-left"
               placeholder="Enter test query or payload..."
             />
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={runSimulation}
                 disabled={isRunning}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-semibold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 disabled:opacity-50 transition-all shadow-md shadow-cyan-500/20"
+                className="min-h-[44px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 disabled:opacity-50 transition-colors"
               >
                 {isRunning ? (
                   <>
                     <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                    <span>Executing Pipeline...</span>
+                    <span>{isAr ? 'جاري التنفيذ...' : 'Running...'}</span>
                   </>
                 ) : (
                   <>
                     <Play className="w-3.5 h-3.5" />
-                    <span>Run Pipeline</span>
+                    <span>{isAr ? 'تشغيل المسار' : 'Run Trace'}</span>
                   </>
                 )}
               </button>
               <button
+                type="button"
                 onClick={resetSimulation}
                 disabled={isRunning}
-                className="p-2.5 rounded-xl text-zinc-400 hover:text-white bg-zinc-800/80 hover:bg-zinc-700 disabled:opacity-50 transition-colors"
-                title="Reset Console"
+                aria-label={isAr ? 'مسح السجل' : 'Reset Console'}
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-xl text-zinc-300 hover:text-white bg-zinc-800/80 hover:bg-zinc-700 disabled:opacity-50 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -211,64 +301,63 @@ export const InteractiveSimulator: React.FC<InteractiveSimulatorProps> = ({ proj
           </div>
         </div>
 
-        {/* Console Output Screen */}
-        <div className="p-4 sm:p-6 bg-zinc-950 min-h-[300px] max-h-[420px] overflow-y-auto font-mono text-xs space-y-3">
+        <div
+          dir="ltr"
+          className="p-4 sm:p-6 bg-zinc-950 min-h-[260px] max-h-[380px] overflow-y-auto font-mono text-xs space-y-2.5 text-left"
+        >
           {logs.length === 0 ? (
-            <div className="h-48 flex flex-col items-center justify-center text-zinc-500 text-center">
-              <Terminal className="w-8 h-8 text-zinc-600 mb-2" />
-              <p className="text-zinc-400 font-semibold mb-1">Interactive Telemetry Terminal Ready</p>
-              <p className="text-zinc-600 max-w-sm text-[11px]">
-                Click "Run Pipeline" above to execute a real-time step-by-step trace of {project.title}'s internal architecture.
+            <div className="h-40 flex flex-col items-center justify-center text-zinc-500 text-center">
+              <Terminal className="w-7 h-7 text-zinc-600 mb-2" />
+              <p className="text-zinc-300 font-semibold mb-1">
+                {isAr ? 'طرفية تتبع المسار جاهزة' : 'Pipeline Trace Terminal Ready'}
+              </p>
+              <p className="text-zinc-500 max-w-sm text-[11px] font-sans">
+                {isAr
+                  ? 'اضغط على تشغيل المسار بالأعلى لمشاهدة تسلسل التنفيذ خطوة بخطوة.'
+                  : `Click "Run Trace" above to inspect the execution stages of ${project.title}.`}
               </p>
             </div>
           ) : (
             logs.map((log, index) => {
               const badgeColors: Record<string, string> = {
-                INFO: 'text-zinc-400 bg-zinc-800/80 border-zinc-700',
-                RETRIEVAL: 'text-cyan-400 bg-cyan-950/60 border-cyan-800',
-                VISION: 'text-purple-400 bg-purple-950/60 border-purple-800',
-                STATE: 'text-amber-400 bg-amber-950/60 border-amber-800',
-                BENCHMARK: 'text-blue-400 bg-blue-950/60 border-blue-800',
-                SUCCESS: 'text-emerald-400 bg-emerald-950/60 border-emerald-800 font-bold',
+                INFO: 'text-zinc-300 bg-zinc-800/80 border-zinc-700',
+                RETRIEVAL: 'text-cyan-300 bg-cyan-950/60 border-cyan-800',
+                GATEWAY: 'text-cyan-400 bg-cyan-950/70 border-cyan-700',
+                STATE: 'text-amber-300 bg-amber-950/60 border-amber-800',
+                BENCHMARK: 'text-emerald-300 bg-emerald-950/50 border-emerald-800',
+                SUCCESS: 'text-emerald-400 bg-emerald-950/70 border-emerald-700 font-bold',
               };
 
               return (
                 <div
                   key={index}
-                  className="p-3 rounded-lg bg-zinc-900/60 border border-zinc-800/80 flex flex-col gap-1 animate-fadeIn"
+                  className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800/80 flex flex-col gap-1 animate-fadeIn"
                 >
-                  <div className="flex items-center justify-between text-[11px]">
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-zinc-500">[{log.timestamp}]</span>
                       <span
-                        className={`px-2 py-0.5 rounded border text-[10px] uppercase font-mono ${badgeColors[log.level] || 'text-zinc-400'}`}
+                        className={`px-2 py-0.5 rounded border text-[10px] uppercase font-mono ${
+                          badgeColors[log.level] || 'text-zinc-400'
+                        }`}
                       >
                         {log.level}
                       </span>
-                      <span className="text-zinc-200 font-semibold">{log.message}</span>
+                      <span className="text-zinc-100 font-semibold">{log.message}</span>
                     </div>
-                    {log.level === 'SUCCESS' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                    {log.level === 'SUCCESS' && (
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    )}
                   </div>
                   {log.detail && (
-                    <div className="text-[11px] text-zinc-400 pl-4 border-l border-zinc-800 mt-1 leading-relaxed">
-                      ↳ {log.detail}
+                    <div className="text-[11px] text-zinc-400 ps-3 mt-0.5 leading-relaxed">
+                      → {log.detail}
                     </div>
                   )}
                 </div>
               );
             })
           )}
-        </div>
-
-        {/* Footer Metrics */}
-        <div className="px-6 py-3 bg-zinc-900/80 border-t border-zinc-800 text-[11px] font-mono text-zinc-400 flex flex-wrap items-center justify-between gap-2">
-          <span>
-            STATUS:{' '}
-            <strong className={isRunning ? 'text-amber-400' : logs.length > 0 ? 'text-emerald-400' : 'text-zinc-500'}>
-              {isRunning ? 'EXECUTION IN PROGRESS...' : logs.length > 0 ? 'PIPELINE RESOLVED (0 ERRORS)' : 'STANDBY'}
-            </strong>
-          </span>
-          <span>SYSTEM ARCHITECTURE: ZERO-LATENCY SANDBOX</span>
         </div>
       </div>
     </div>

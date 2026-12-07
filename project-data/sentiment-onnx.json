@@ -1,0 +1,141 @@
+{
+  "id": "sentiment-onnx",
+  "slug": "sentiment-onnx",
+  "priority": 10,
+  "lenses": ["ml", "data"],
+  "title": "19-Model NLP Benchmark & 2.1ms Inference Microservice",
+  "category": "NLP Benchmarking & FastAPI Microservices",
+  "track": "ai",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Leakage-purged NLP benchmark evaluating 19 classical, boosted, and RoBERTa architectures across 23,486 e-commerce reviews with 95.36% accuracy at 2.1ms latency.",
+  "role": "NLP & Machine Learning Systems Engineer",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic/womens-clothing-sentiment",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/sentiment-onnx/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/sentiment-onnx/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/sentiment-onnx/01-main.webp",
+      "/assets/03_projects/sentiment-onnx/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python 3.10 & FastAPI", "category": "Inference Microservice" },
+    { "name": "Scikit-Learn & LightGBM 4.3", "category": "Calibrated Classical & Boosted ML" },
+    { "name": "PyTorch 2.1 & RoBERTa (125M)", "category": "Contextual Transformer" },
+    { "name": "SciPy 15k Sparse TF-IDF", "category": "Dual-Channel Vectorizer" },
+    { "name": "Docker", "category": "Containerized Serving" }
+  ],
+  "metrics": [
+    {
+      "label": "Evaluated Architectures",
+      "value": "19 Models",
+      "context": "Stratified 80/20 benchmark across 2-class (19,818) & 3-class (22,641) suites"
+    },
+    {
+      "label": "Pure-Text Accuracy",
+      "value": "95.36%",
+      "context": "Platt-calibrated Linear SVM after purging `Recommended IND` target leakage"
+    },
+    {
+      "label": "CPU Inference Latency",
+      "value": "2.1ms",
+      "context": "2.1ms Linear SVM / 4.2ms LightGBM with thread-safe singleton caching"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Retail NLP notebooks on the 23,486-row Women's Clothing E-Commerce dataset routinely stack `Recommended IND` alongside review text, unknowingly introducing severe target leakage that inflates F1 scores while failing on raw production text, or deploy uncalibrated transformers that cost 15x more latency than needed.",
+    "solution": "Purged all target-leaking metadata columns to evaluate pure natural-language understanding across two independent formulations: 2-Class Binary (N=19,818; hold-out test N=3,964) and 3-Class Multiclass (N=22,641; hold-out test N=4,529). Benchmarked 19 architectures spanning dual-channel 15,000-dimension TF-IDF linear models, Platt-scaled SVM ensembles, LightGBM, and a 125M-parameter RoBERTa transformer, then shipped a Dockerized FastAPI microservice and telemetry UI.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Target-Leakage Audit & Stratified Partitioning",
+        "description": "Removed `Recommended IND` proxy leakage and partitioned 23,486 raw reviews into reproducible `random_state=42` binary and 3-class test suites."
+      },
+      {
+        "step": 2,
+        "title": "Dual-Channel 15,000-D Sparse TF-IDF Engineering",
+        "description": "Maintains separate unigram/bigram vocabulary spaces for Review Title (5,000 features) and Review Body (10,000 features) merged via `scipy.sparse.hstack`."
+      },
+      {
+        "step": 3,
+        "title": "19-Model Empirical Matrix & Platt Calibration",
+        "description": "Compares calibrated Linear SVM (95.36% acc, 2.1ms), LightGBM (94.58% acc, 4.2ms), and RoBERTa (89.48% balanced acc, 28.0ms) on identical splits."
+      },
+      {
+        "step": 4,
+        "title": "Zero-Retrain Singleton FastAPI Microservice",
+        "description": "Loads calibrated estimators and safetensors once at startup to serve probability distributions and hold-out telemetry inside a Docker container."
+      }
+    ],
+    "challengesAndLearnings": "Discovering that `Recommended IND` acted as a near-1:1 label proxy reshaped the benchmark: stripping tabular metadata forced honest text engineering, where a dual-channel Platt-calibrated Linear SVM beat heavier ensembles at 2.1ms CPU latency while RoBERTa led minority-class balanced accuracy (89.48%).",
+    "mySpecificContributions": [
+      "Identified and eliminated `Recommended IND` target leakage, redesigning both binary and 3-class pure-text evaluation pipelines.",
+      "Trained, Platt-calibrated, and benchmarked all 19 classical, ensemble, gradient-boosted, and RoBERTa models with exact latency profiling.",
+      "Built the thread-safe FastAPI inference service, interactive benchmark comparison dashboard, and production Dockerfile."
+    ]
+  },
+  "ar": {
+    "title": "منصة المقارنة المعيارية لـ 19 نموذج NLP وخدمة الاستدلال في 2.1ms",
+    "category": "معالجة اللغات الطبيعية وخدمات الاستدلال السريعة",
+    "status": "جاهز للإنتاج",
+    "tagline": "مقارنة معيارية خالية من تسريب البيانات لـ 19 معمارية NLP وRoBERTa على 23,486 مراجعة محققة دقة 95.36% وزمن استدلال 2.1 مللي ثانية عبر FastAPI وDocker.",
+    "role": "مهندس أنظمة معالجة اللغات الطبيعية وتعلّم الآلة",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "المعماريات المقيمة",
+        "value": "19 نموذجا",
+        "context": "تقييم طبقي 80/20 عبر مهام التصنيف الثنائي (19,818) والثلاثي (22,641)"
+      },
+      {
+        "label": "دقة النص الصافي",
+        "value": "95.36%",
+        "context": "نموذج Linear SVM المعاير بعد إزالة تسريب عمود `Recommended IND` بالكامل"
+      },
+      {
+        "label": "زمن الاستدلال على CPU",
+        "value": "2.1ms",
+        "context": "2.1ms لـ Linear SVM و4.2ms لـ LightGBM مع ذاكرة تحميل آمنة للخيوط"
+      }
+    ],
+    "caseStudy": {
+      "problem": "تدمج أغلب التجارب المنشورة على بيانات مراجعات التجارة الإلكترونية (23,486 مراجعة) عمود التوصية المباشر مع النص أثناء التدريب، وهو تسريب مباشر للتسمية يرفع النتائج وهميا بينما يفشل النموذج أمام النصوص الحقيقية في الإنتاج، أو تنشر نماذج ضخمة بطيئة دون معايرة احتمالية.",
+      "solution": "حذفت جميع الأعمدة المسببة لتسريب الهدف لقياس الفهم اللغوي الحقيقي عبر مسارين مستقلين: التصنيف الثنائي (3,964 عينة اختبار) والتصنيف الثلاثي (4,529 عينة اختبار). قارنت منهجيا بين 19 معمارية تشمل فضاء TF-IDF ثنائي القنوات بسعة 15,000 خاصية ونماذج SVM المعايرة بـ Platt Scaling وLightGBM ومحول RoBERTa بـ 125 مليون معامل، ثم نشرت المنظومة كخدمة FastAPI داخل حاوية Docker مع لوحة قياس تفاعلية.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "تدقيق تسريب البيانات والتقسيم الطبقي المحكم",
+          "description": "إقصاء عمود `Recommended IND` تماما وتقسيم 23,486 مراجعة طبقيا ببذرة ثابتة `random_state=42` لضمان عدالة المقارنة."
+        },
+        {
+          "step": 2,
+          "title": "هندسة خصائص TF-IDF ثنائية القنوات (15,000 بعد)",
+          "description": "فصل قاموس عنوان المراجعة (5,000 خاصية) عن متن المراجعة (10,000 خاصية) ودمجهما أفقيا عبر مصفوفات SciPy المتناثرة."
+        },
+        {
+          "step": 3,
+          "title": "المصفوفة التجريبية لـ 19 خوارزمية ومعايرة الاحتمالات",
+          "description": "مقارنة Linear SVM (دقة 95.36% في 2.1ms) وLightGBM (4.2ms) وRoBERTa (دقة متوازنة 89.48% للفئات الأقلية) على نفس بيانات الاختبار."
+        },
+        {
+          "step": 4,
+          "title": "خدمة FastAPI فورية التشغيل بدون إعادة تدريب",
+          "description": "تحميل النماذج المعايرة مرة واحدة في ذاكرة Singleton آمنة وتقديم التوزيعات الاحتمالية ومقاييس الاختبار عبر واجهة ويب وحاوية Docker."
+        }
+      ],
+      "challengesAndLearnings": "اكتشاف أن عمود التوصية كان يعمل كبديل شبه مطابق للتقييم النجمي غير مسار المشروع بالكامل؛ فبعد عزله برز تفوق Linear SVM المعاير بسرعة 2.1 مللي ثانية للنصوص المباشرة، بينما حقق RoBERTa أعلى دقة متوازنة (89.48%) في التقاط المراجعات السلبية النادرة.",
+      "mySpecificContributions": [
+        "كشف وإزالة تسريب الهدف من بيانات التدريب وإعادة بناء مساري التقييم الثنائي والثلاثي على النص الطبيعي الخالص.",
+        "تدريب ومعايرة وقياس زمن الاستجابة الفعلي لجميع المعماريات الـ 19 من النماذج الخطية حتى محولات RoBERTa.",
+        "بناء خدمة الاستدلال بـ FastAPI ولوحة مقارنة النماذج التفاعلية وملف التشغيل عبر Docker."
+      ]
+    }
+  }
+}

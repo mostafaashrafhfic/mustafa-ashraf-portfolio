@@ -1,0 +1,141 @@
+{
+  "id": "desktop-pilot",
+  "slug": "desktop-pilot",
+  "priority": 4,
+  "lenses": ["agents", "automation", "infra"],
+  "title": "Desktop Pilot: Consent-First OS & Remote Automation MCP",
+  "category": "OS Automation & Security MCP",
+  "track": "automation",
+  "featured": false,
+  "status": "Production-Ready",
+  "tagline": "Dual-mode Windows FastMCP server delivering 9 automation tools, sub-250ms Arabic/English WinRT OCR, a TLS 1.3 portable Consent HUD, and an F12 hardware kill-switch.",
+  "role": "Lead Systems & Security Engineer",
+  "timeline": "2026",
+  "links": {
+    "github": "https://github.com/mostafaashrafhfic",
+    "liveDemo": null,
+    "paperOrArticle": null
+  },
+  "media": {
+    "thumbnail": "/assets/03_projects/desktop-pilot/thumb.webp",
+    "architectureDiagram": "/assets/03_projects/desktop-pilot/02-detail.webp",
+    "screenshots": [
+      "/assets/03_projects/desktop-pilot/01-main.webp",
+      "/assets/03_projects/desktop-pilot/02-detail.webp"
+    ],
+    "demoVideo": null
+  },
+  "techStack": [
+    { "name": "Python & FastMCP", "category": "9-Tool Stdio Server" },
+    { "name": "Win32 UIA & WinRT OCR", "category": "Sub-250ms Perception" },
+    { "name": "TLS 1.3 WSS (Port 45890)", "category": "Remote Consent Channel" },
+    { "name": "PerMonitorV2 DPI Math", "category": "0..1000 Coordinate Space" },
+    { "name": "PyTest", "category": "31 Automated Tests" }
+  ],
+  "metrics": [
+    {
+      "label": "Bilingual WinRT OCR",
+      "value": "< 250ms",
+      "context": "Local Arabic/English OCR with 2x Unsharp pre-pass & <15ms RAM zoom"
+    },
+    {
+      "label": "FastMCP Tool Surface",
+      "value": "9 Tools",
+      "context": "Up to 15 atomic GUI actions per turn across norm_1000 DPI math"
+    },
+    {
+      "label": "Verification Suite",
+      "value": "31 PyTests",
+      "context": "Multi-monitor DPI, Arabic Unicode input, kill-switch, and WSS lockout"
+    }
+  ],
+  "caseStudy": {
+    "problem": "Vision-only desktop agents require slow multi-second screenshot roundtrips, misclick across mixed-DPI multi-monitor layouts, mangle Arabic text inside remote AnyDesk/RustDesk windows when the remote keyboard is set to English, and lack enforceable human consent controls.",
+    "solution": "Built a dual-mode FastMCP automation server over a normalized 0..1000 PerMonitorV2 coordinate grid. Mode A locks onto AnyDesk/RustDesk inner video canvases with zero target install, strips letterbox bars, runs sub-250ms WinRT bilingual OCR, and bridges Arabic input via clipboard sync. Mode B pairs over TLS 1.3 WSS with a single-file portable Consent HUD featuring a rotating 6-digit PIN, live permission checkboxes, and an F12 hardware kill-switch.",
+    "pipelineSteps": [
+      {
+        "step": 1,
+        "title": "Dual-Mode Target Lock (Window Canvas or TLS 1.3)",
+        "description": "Isolates child video HWNDs inside open remote viewers (Mode A) or pairs via 6-digit PIN with `desktop_pilot_remote.exe` over TLS 1.3 WSS (Mode B)."
+      },
+      {
+        "step": 2,
+        "title": "Sub-250ms Bilingual OCR & Native UIA Fusion",
+        "description": "Combines Windows UIA control trees with 2x-sharpened WinRT Arabic/English OCR and <15ms RAM crop zooming."
+      },
+      {
+        "step": 3,
+        "title": "Single-Turn Atomic Batching & Arabic Bridge",
+        "description": "Executes up to 15 actions per turn with ScreenDiff verification and automatic CF_UNICODETEXT clipboard bridging for non-ASCII Arabic text."
+      },
+      {
+        "step": 4,
+        "title": "Hardware Kill-Switch & Physical Yield Gates",
+        "description": "Halts immediately on F12 press, (0,0) corner slam, >60px physical mouse movement, window occlusion, or password/OTP/CAPTCHA screens."
+      }
+    ],
+    "challengesAndLearnings": "AnyDesk drops `KEYEVENTF_UNICODE` packets when the remote OS layout differs from the text script; detecting non-ASCII strings and snapshotting/restoring the operator clipboard around a synchronized `Ctrl+V` scancode delivered 100% lossless Arabic input.",
+    "mySpecificContributions": [
+      "Designed the 9-tool FastMCP protocol, `norm_1000` PerMonitorV2 negative-coordinate multi-monitor mapper, and child-HWND letterbox stripper.",
+      "Built the standalone Mode B Consent HUD (`asInvoker`, zero background persistence, rotating 120s PIN, exponential lockout, and pinned TLS SHA-256 resume).",
+      "Authored 31 automated PyTests verifying OCR latency, DPI transforms, kill-switch aborts, and WSS brute-force lockout."
+    ]
+  },
+  "ar": {
+    "title": "Desktop Pilot: خادم FastMCP لأتمتة ويندوز والأجهزة البعيدة بموافقة مرئية",
+    "category": "أتمتة أنظمة التشغيل وخوادم MCP الآمنة",
+    "status": "جاهز للإنتاج",
+    "tagline": "خادم FastMCP مزدوج الوضع لنظام ويندوز يوفر 9 أدوات أتمتة، وقراءة OCR عربية وإنجليزية في أقل من 250 مللي ثانية، ونافذة موافقة TLS 1.3 مع قاطع أمان F12.",
+    "role": "مهندس رئيسي للأنظمة وأمن الأتمتة",
+    "timeline": "2026",
+    "metrics": [
+      {
+        "label": "سرعة OCR الثنائي",
+        "value": "< 250ms",
+        "context": "قراءة محلية للعربية والإنجليزية عبر WinRT مع تكبير من الذاكرة في <15ms"
+      },
+      {
+        "label": "واجهة أدوات البروتوكول",
+        "value": "9 أدوات MCP",
+        "context": "تنفيذ حتى 15 خطوة ذرية في الدفعة الواحدة عبر إحداثيات 0..1000 موحدة"
+      },
+      {
+        "label": "اختبارات التحقق",
+        "value": "31 اختبارا",
+        "context": "تغطية تعدد الشاشات وDPI والكتابة العربية وقاطع الطوارئ وقفل WSS"
+      }
+    ],
+    "caseStudy": {
+      "problem": "تعاني وكلاء التحكم في سطح المكتب المعتمدة على الرؤية فقط من بطء الجولات المتعددة، وانحراف النقرات عند اختلاف مقياس DPI بين الشاشات، وتشوه الحروف العربية داخل نوافذ AnyDesk وRustDesk عندما تكون لوحة المفاتيح البعيدة بالإنجليزية، فضلا عن غياب ضوابط الموافقة الصريحة لصاحب الجهاز.",
+      "solution": "طورت خادم FastMCP مزدوج الوضع يعمل فوق شبكة إحداثيات موحدة (0..1000) متوافقة مع PerMonitorV2. يقفل الوضع الأول على مساحة الفيديو الصافية داخل AnyDesk أو RustDesk دون تثبيت أي ملف على الجهاز الهدف مع جسر حافظة ذكي للكتابة العربية، بينما يرتبط الوضع الثاني عبر TLS 1.3 بملف محمول يعرض نافذة موافقة حية برمز PIN سداسي متجدد ومفاتيح صلاحيات لحظية وقاطع طوارئ فيزيائي F12.",
+      "pipelineSteps": [
+        {
+          "step": 1,
+          "title": "القفل البصري أو الربط المشفر TLS 1.3",
+          "description": "عزل سطح الفيديو الداخلي لبرامج التحكم عن بعد في الوضع A أو الاقتران برمز PIN سداسي مع الوكيل المحمول عبر المنفذ 45890 في الوضع B."
+        },
+        {
+          "step": 2,
+          "title": "دمج شجرة UIA مع OCR محلي تحت 250ms",
+          "description": "استخراج عناصر واجهة ويندوز مع تحسين حدة البث 2x قبل تشغيل WinRT OCR وإعادة ترتيب الكلمات العربية RTL."
+        },
+        {
+          "step": 3,
+          "title": "الدفعات الذرية وجسر الكتابة العربية",
+          "description": "تنفيذ حتى 15 إجراء متسلسلا في استدعاء واحد مع التحقق البصري واستخدام جسر الحافظة CF_UNICODETEXT لضمان دقة النص العربي."
+        },
+        {
+          "step": 4,
+          "title": "قاطع الأمان الفيزيائي وبوابات التوقف التلقائي",
+          "description": "إيقاف فوري عند ضغط F12 أو دفع المؤشر للزاوية (0,0) أو تحريك الماوس البشري أكثر من 60 بكسل أو ظهور حقول كلمات المرور وOTP."
+        }
+      ],
+      "challengesAndLearnings": "تجاهل نوافذ البث البعيد لحزم KEYEVENTF_UNICODE عند اختلاف لغة لوحة المفاتيح كان يفسد الكتابة العربية؛ فصممت جسرا يحفظ حافظة المشغل مؤقتا ويمرر النص بترميز UTF-16LE مع أمر لصق عتادي ثم يستعيد الحافظة الأصلية خلال أجزاء من الثانية.",
+      "mySpecificContributions": [
+        "تصميم بروتوكول الأدوات التسع ونظام تحويل الإحداثيات عبر الشاشات المتعددة ذات الإحداثيات السالبة ومقاييس DPI المختلفة.",
+        "بناء تطبيق الموافقة المحمول `desktop_pilot_remote.exe` دون صلاحيات مسؤول ودون أي بقاء في الخلفية بعد الإغلاق.",
+        "كتابة 31 اختبار PyTest لفحص زمن OCR وقفل المحاولات الخاطئة والاستجابة الفورية لقاطع الطوارئ."
+      ]
+    }
+  }
+}
