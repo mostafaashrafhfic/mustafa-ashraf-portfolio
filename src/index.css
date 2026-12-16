@@ -49,18 +49,29 @@
   -webkit-filter: brightness(1.10) contrast(1.24) saturate(1.08);
 }
 
-/* Text-centered 3-layer scrim: protects headline contrast while keeping neural periphery luminous */
+/* Text-centered 4-edge vignette scrim: protects headline contrast and dissolves side edge blocks into #09090b */
 .hero-scrim {
   background:
     radial-gradient(
-      ellipse 62% 54% at 50% 44%,
+      ellipse 56% 52% at 50% 45%,
       rgba(9, 9, 11, 0.78) 0%,
-      rgba(9, 9, 11, 0.56) 52%,
-      rgba(9, 9, 11, 0.0) 86%
+      rgba(9, 9, 11, 0.48) 54%,
+      rgba(9, 9, 11, 0.0) 88%
+    ),
+    linear-gradient(
+      90deg,
+      #09090b 0%,
+      rgba(9, 9, 11, 0.88) 9%,
+      rgba(9, 9, 11, 0.28) 24%,
+      transparent 44%,
+      transparent 56%,
+      rgba(9, 9, 11, 0.28) 76%,
+      rgba(9, 9, 11, 0.88) 91%,
+      #09090b 100%
     ),
     linear-gradient(
       180deg,
-      rgba(9, 9, 11, 0.52) 0%,
+      rgba(9, 9, 11, 0.56) 0%,
       rgba(9, 9, 11, 0.14) 24%,
       rgba(9, 9, 11, 0.18) 68%,
       #09090b 100%
@@ -71,15 +82,24 @@
   .hero-scrim {
     background:
       radial-gradient(
-        ellipse 92% 58% at 50% 42%,
+        ellipse 88% 58% at 50% 42%,
         rgba(9, 9, 11, 0.84) 0%,
-        rgba(9, 9, 11, 0.62) 58%,
-        rgba(9, 9, 11, 0.18) 92%
+        rgba(9, 9, 11, 0.58) 58%,
+        rgba(9, 9, 11, 0.20) 92%
+      ),
+      linear-gradient(
+        90deg,
+        #09090b 0%,
+        rgba(9, 9, 11, 0.65) 10%,
+        transparent 28%,
+        transparent 72%,
+        rgba(9, 9, 11, 0.65) 90%,
+        #09090b 100%
       ),
       linear-gradient(
         180deg,
-        rgba(9, 9, 11, 0.56) 0%,
-        rgba(9, 9, 11, 0.20) 24%,
+        rgba(9, 9, 11, 0.58) 0%,
+        rgba(9, 9, 11, 0.18) 24%,
         rgba(9, 9, 11, 0.68) 70%,
         #09090b 96%
       );
@@ -265,6 +285,49 @@
 
 .animate-fadeIn {
   animation: fadeIn var(--motion-base) var(--ease-expo) both;
+}
+
+/* Silky Hero Initial Entrance & Background Media Synchronized Breath */
+@keyframes heroMediaEnter {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroTextGlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-media-enter {
+  animation: heroMediaEnter 900ms var(--ease-expo) both;
+}
+
+.hero-stagger-1 {
+  animation: heroTextGlide 520ms var(--ease-expo) 40ms both;
+}
+.hero-stagger-2 {
+  animation: heroTextGlide 560ms var(--ease-expo) 100ms both;
+}
+.hero-stagger-3 {
+  animation: heroTextGlide 560ms var(--ease-expo) 170ms both;
+}
+.hero-stagger-4 {
+  animation: heroTextGlide 560ms var(--ease-expo) 230ms both;
+}
+.hero-stagger-5 {
+  animation: heroTextGlide 560ms var(--ease-expo) 290ms both;
 }
 
 @keyframes toastSlideUp {

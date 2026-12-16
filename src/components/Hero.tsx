@@ -171,14 +171,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
       id="hero"
       className="relative min-h-[86svh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden pt-20 pb-8 sm:pt-28 sm:pb-16 bg-zinc-950"
     >
-      {/* Background Media Layer: Calibrated Neural Video + Instant WebP Poster + Directional 3-Layer Scrim */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      {/* Background Media Layer: Edge-Dissolved Neural Video + Seamless Poster Cross-Fade */}
+      <div
+        className="hero-media-enter absolute inset-0 z-0 overflow-hidden pointer-events-none"
+        aria-hidden="true"
+      >
         <img
           src="/assets/06_hero_video/hero-poster.webp"
           alt=""
           aria-hidden="true"
           {...imgPriorityProps}
-          className="hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center opacity-50 sm:opacity-60 scale-[1.03] pointer-events-none"
+          className={`hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center scale-[1.12] transition-opacity duration-1000 ease-out pointer-events-none ${
+            videoPlaying ? 'opacity-0' : 'opacity-40 sm:opacity-48'
+          }`}
         />
 
         {shouldRenderVideo && (
@@ -199,15 +204,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
                 setVideoPlaying(true);
               }
             }}
-            className={`hero-bg-video hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 scale-[1.03] pointer-events-none ${
-              videoPlaying ? 'opacity-60 sm:opacity-68' : 'opacity-0'
+            className={`hero-bg-video hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out scale-[1.12] pointer-events-none ${
+              videoPlaying ? 'opacity-65 sm:opacity-72' : 'opacity-0'
             }`}
           />
         )}
 
         <div className="hero-scrim absolute inset-0" />
         <div className="hero-glow absolute inset-0" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.06]" />
+        <div
+          className="absolute inset-0 bg-grid-pattern opacity-[0.04]"
+          style={{
+            WebkitMaskImage: 'radial-gradient(ellipse 65% 60% at 50% 45%, #000 20%, transparent 80%)',
+            maskImage: 'radial-gradient(ellipse 65% 60% at 50% 45%, #000 20%, transparent 80%)',
+          }}
+        />
       </div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
@@ -235,7 +246,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
         )}
 
         {/* Engineer Identity & Live Availability Capsule */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-full bg-zinc-900/85 backdrop-blur-sm border border-zinc-800/90 text-zinc-200 text-xs mb-4 sm:mb-5">
+        <div className="hero-stagger-1 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-full bg-zinc-900/85 backdrop-blur-sm border border-zinc-800/90 text-zinc-200 text-xs mb-4 sm:mb-5">
           <span className="flex h-2 w-2 relative shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -254,17 +265,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
         </div>
 
         {/* Lens-Adaptive Primary Headline */}
-        <h1 className="heading-hero hero-h1 font-extrabold text-zinc-50 max-w-4xl mb-3 sm:mb-4 drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">
+        <h1 className="hero-stagger-2 heading-hero hero-h1 font-extrabold text-zinc-50 max-w-4xl mb-3 sm:mb-4 drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">
           {headline}
         </h1>
 
         {/* Lens-Adaptive Engineering Subtitle */}
-        <p className="hero-sub max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed mb-5 sm:mb-6 font-sans drop-shadow-[0_1px_12px_rgba(0,0,0,0.9)]">
+        <p className="hero-stagger-3 hero-sub max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed mb-5 sm:mb-6 font-sans drop-shadow-[0_1px_12px_rgba(0,0,0,0.9)]">
           {subtitle}
         </p>
 
         {/* Quantitative Bidi-Isolated Proof Metrics: Compact 3-Column Strip on Mobile, Pills on Desktop */}
-        <div className="tabular-nums grid grid-cols-3 w-full max-w-md sm:w-auto sm:max-w-none sm:inline-flex sm:flex-wrap items-stretch sm:items-center justify-center divide-x rtl:divide-x-reverse divide-white/10 sm:divide-none sm:gap-3 px-2 py-2 sm:p-0 rounded-2xl bg-zinc-900/60 sm:bg-transparent border border-white/10 sm:border-none backdrop-blur-sm sm:backdrop-blur-none mb-5 sm:mb-7">
+        <div className="hero-stagger-4 tabular-nums grid grid-cols-3 w-full max-w-md sm:w-auto sm:max-w-none sm:inline-flex sm:flex-wrap items-stretch sm:items-center justify-center divide-x rtl:divide-x-reverse divide-white/10 sm:divide-none sm:gap-3 px-2 py-2 sm:p-0 rounded-2xl bg-zinc-900/60 sm:bg-transparent border border-white/10 sm:border-none backdrop-blur-sm sm:backdrop-blur-none mb-5 sm:mb-7">
           {proofPills.map((pill, idx) => (
             <div
               key={idx}
@@ -291,7 +302,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
         </div>
 
         {/* Primary & Secondary CTAs (Full-Width Primary + Compact Side-by-Side Secondary on Mobile) */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto mb-5 sm:mb-7">
+        <div className="hero-stagger-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto mb-5 sm:mb-7">
           <a
             href="#work"
             onClick={(e) => {
