@@ -38,8 +38,20 @@ export function useIntersectionReveal(options = { threshold: 0.01, rootMargin: '
 
     observer.observe(current);
 
+    const handleScrollReveal = () => {
+      const r = current.getBoundingClientRect();
+      if (r.top < window.innerHeight + 160 && r.bottom > -120) {
+        setIsRevealed(true);
+        observer.disconnect();
+      }
+    };
+    window.addEventListener('scroll', handleScrollReveal, { passive: true });
+    window.addEventListener('portfolio:mount-all', handleScrollReveal);
+
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', handleScrollReveal);
+      window.removeEventListener('portfolio:mount-all', handleScrollReveal);
     };
   }, [options.threshold, options.rootMargin]);
 

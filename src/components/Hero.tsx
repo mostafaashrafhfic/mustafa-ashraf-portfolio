@@ -136,11 +136,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
   }, [shouldRenderVideo, isMobileViewport]);
 
   const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 82;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    }
+    window.dispatchEvent(new CustomEvent('portfolio:mount-all'));
+    const alignScroll = () => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    };
+    alignScroll();
+    window.setTimeout(alignScroll, 150);
   };
 
   const rawHeadline = isAr
@@ -171,7 +176,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
       id="hero"
       className="relative min-h-[86svh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden pt-20 pb-8 sm:pt-28 sm:pb-16 bg-zinc-950"
     >
-      {/* Background Media Layer: Edge-Dissolved Neural Video + Seamless Poster Cross-Fade */}
+      {/* Background Media Layer: Luminous Edge-Dissolved Video + Optical Dot-Matrix Filter + Cross-Fade */}
       <div
         className="hero-media-enter absolute inset-0 z-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
@@ -182,7 +187,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
           aria-hidden="true"
           {...imgPriorityProps}
           className={`hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center scale-[1.12] transition-opacity duration-1000 ease-out pointer-events-none ${
-            videoPlaying ? 'opacity-0' : 'opacity-40 sm:opacity-48'
+            videoPlaying ? 'opacity-0' : 'opacity-55 sm:opacity-65'
           }`}
         />
 
@@ -205,20 +210,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
               }
             }}
             className={`hero-bg-video hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ease-out scale-[1.12] pointer-events-none ${
-              videoPlaying ? 'opacity-65 sm:opacity-72' : 'opacity-0'
+              videoPlaying ? 'opacity-85 sm:opacity-90' : 'opacity-0'
             }`}
           />
         )}
 
+        {/* Precision Dot-Matrix Filter Overlay directly over the Video */}
+        <div className="hero-dot-filter hero-media-mask absolute inset-0" />
         <div className="hero-scrim absolute inset-0" />
         <div className="hero-glow absolute inset-0" />
-        <div
-          className="absolute inset-0 bg-grid-pattern opacity-[0.04]"
-          style={{
-            WebkitMaskImage: 'radial-gradient(ellipse 65% 60% at 50% 45%, #000 20%, transparent 80%)',
-            maskImage: 'radial-gradient(ellipse 65% 60% at 50% 45%, #000 20%, transparent 80%)',
-          }}
-        />
       </div>
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">

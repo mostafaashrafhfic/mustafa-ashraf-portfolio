@@ -88,10 +88,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
     syncActiveSection();
     window.addEventListener('scroll', handleScrollSpy, { passive: true });
     window.addEventListener('resize', handleScrollSpy, { passive: true });
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleScrollSpy) : null;
+    resizeObserver?.observe(document.documentElement);
+
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScrollSpy);
       window.removeEventListener('resize', handleScrollSpy);
+      resizeObserver?.disconnect();
     };
   }, []);
 
@@ -99,17 +105,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
     setMobileMenuOpen(false);
     document.body.style.overflow = '';
     const id = href.replace('#', '');
+    setActiveSection(id);
+    window.dispatchEvent(new CustomEvent('portfolio:mount-all'));
     window.history.replaceState(
       null,
       '',
       `${window.location.pathname}${window.location.search}${href}`
     );
 
-    const element = document.getElementById(id);
-    if (element) {
-      const y = element.getBoundingClientRect().top + window.scrollY - 82;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    }
+    const alignScroll = (behavior: ScrollBehavior) => {
+      const element = document.getElementById(id);
+      if (element) {
+        const y = element.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior });
+      }
+    };
+
+    alignScroll('smooth');
+    window.setTimeout(() => alignScroll('smooth'), 160);
   };
 
   const navLinks = [

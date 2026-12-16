@@ -109,7 +109,7 @@ export const ArchitectureInspector: React.FC = () => {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[44px] sm:min-h-[46px] min-w-0 px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs lg:text-sm font-mono transition-all flex items-center justify-center gap-1.5 sm:gap-2 overflow-hidden ${
+                className={`min-h-[44px] sm:min-h-[46px] min-w-0 px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs lg:text-sm font-mono transition-colors duration-75 active:scale-[0.98] flex items-center justify-center gap-1.5 sm:gap-2 overflow-hidden ${
                   isSelected
                     ? 'bg-cyan-400 text-zinc-950 font-bold shadow-sm'
                     : 'text-zinc-300 hover:text-white hover:bg-zinc-800/75'

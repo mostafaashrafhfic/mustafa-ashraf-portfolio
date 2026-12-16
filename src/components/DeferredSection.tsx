@@ -41,9 +41,32 @@ export const DeferredSection: React.FC<DeferredSectionProps> = ({
         setShouldLoad(true);
       }
     };
+    const handleMountAll = () => setShouldLoad(true);
 
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('portfolio:mount-all', handleMountAll);
+
+    // Preload below-the-fold sections gently on idle after Hero first paint so anchor navigation never jumps
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleHandle = 0;
+    let timeoutHandle = 0;
+    if (typeof win.requestIdleCallback === 'function') {
+      idleHandle = win.requestIdleCallback(() => setShouldLoad(true), { timeout: 900 });
+    } else {
+      timeoutHandle = window.setTimeout(() => setShouldLoad(true), 600);
+    }
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('portfolio:mount-all', handleMountAll);
+      if (idleHandle && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleHandle);
+      }
+      if (timeoutHandle) window.clearTimeout(timeoutHandle);
+    };
   }, [id, aliases]);
 
   useEffect(() => {

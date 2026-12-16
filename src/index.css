@@ -43,37 +43,41 @@
   }
 }
 
-/* Calibrated Hero Video & Poster Grading + Directional Scrim + iOS WebKit Controls Suppression */
+/* Calibrated Hero Video Grading + Optical Dot-Matrix Halftone Filter + iOS WebKit Controls Suppression */
 .hero-media-contrast {
-  filter: brightness(1.10) contrast(1.24) saturate(1.08);
-  -webkit-filter: brightness(1.10) contrast(1.24) saturate(1.08);
+  filter: brightness(1.36) contrast(1.16) saturate(1.28);
+  -webkit-filter: brightness(1.36) contrast(1.16) saturate(1.28);
 }
 
-/* Text-centered 4-edge vignette scrim: protects headline contrast and dissolves side edge blocks into #09090b */
+/* Precision Micro-Dot Optical Matrix Overlay directly over Hero video canvas */
+.hero-dot-filter {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.52) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Text-centered 4-edge vignette scrim: keeps video vibrant while protecting H1 readability */
 .hero-scrim {
   background:
     radial-gradient(
-      ellipse 56% 52% at 50% 45%,
-      rgba(9, 9, 11, 0.78) 0%,
-      rgba(9, 9, 11, 0.48) 54%,
+      ellipse 50% 46% at 50% 44%,
+      rgba(9, 9, 11, 0.48) 0%,
+      rgba(9, 9, 11, 0.16) 56%,
       rgba(9, 9, 11, 0.0) 88%
     ),
     linear-gradient(
       90deg,
       #09090b 0%,
-      rgba(9, 9, 11, 0.88) 9%,
-      rgba(9, 9, 11, 0.28) 24%,
-      transparent 44%,
-      transparent 56%,
-      rgba(9, 9, 11, 0.28) 76%,
-      rgba(9, 9, 11, 0.88) 91%,
+      rgba(9, 9, 11, 0.62) 5%,
+      transparent 17%,
+      transparent 83%,
+      rgba(9, 9, 11, 0.62) 95%,
       #09090b 100%
     ),
     linear-gradient(
       180deg,
-      rgba(9, 9, 11, 0.56) 0%,
-      rgba(9, 9, 11, 0.14) 24%,
-      rgba(9, 9, 11, 0.18) 68%,
+      rgba(9, 9, 11, 0.36) 0%,
+      rgba(9, 9, 11, 0.02) 24%,
+      rgba(9, 9, 11, 0.08) 70%,
       #09090b 100%
     );
 }
@@ -82,32 +86,32 @@
   .hero-scrim {
     background:
       radial-gradient(
-        ellipse 88% 58% at 50% 42%,
-        rgba(9, 9, 11, 0.84) 0%,
-        rgba(9, 9, 11, 0.58) 58%,
-        rgba(9, 9, 11, 0.20) 92%
+        ellipse 86% 54% at 50% 40%,
+        rgba(9, 9, 11, 0.62) 0%,
+        rgba(9, 9, 11, 0.34) 58%,
+        rgba(9, 9, 11, 0.08) 92%
       ),
       linear-gradient(
         90deg,
         #09090b 0%,
-        rgba(9, 9, 11, 0.65) 10%,
-        transparent 28%,
-        transparent 72%,
-        rgba(9, 9, 11, 0.65) 90%,
+        rgba(9, 9, 11, 0.45) 7%,
+        transparent 22%,
+        transparent 78%,
+        rgba(9, 9, 11, 0.45) 93%,
         #09090b 100%
       ),
       linear-gradient(
         180deg,
-        rgba(9, 9, 11, 0.58) 0%,
-        rgba(9, 9, 11, 0.18) 24%,
-        rgba(9, 9, 11, 0.68) 70%,
-        #09090b 96%
+        rgba(9, 9, 11, 0.44) 0%,
+        rgba(9, 9, 11, 0.08) 24%,
+        rgba(9, 9, 11, 0.56) 72%,
+        #09090b 97%
       );
   }
 
   .hero-media-mask {
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.25) 82%, transparent 98%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 54%, rgba(0, 0, 0, 0.25) 82%, transparent 98%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.32) 84%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 58%, rgba(0, 0, 0, 0.32) 84%, transparent 98%);
   }
 }
 

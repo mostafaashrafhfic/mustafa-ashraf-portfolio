@@ -319,36 +319,42 @@ export const Projects: React.FC = () => {
             >
               {/* Domain Filter Pills + Search Input */}
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div
-                  role="group"
-                  aria-label={isAr ? 'تصفية المشاريع حسب المجال' : 'Filter systems by engineering domain'}
-                  className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
-                >
-                  {domainPills.map((pill) => {
-                    const count = allProjects.filter(pill.match).length;
-                    const active = arsenalDomain === pill.id;
-                    return (
-                      <button
-                        key={pill.id}
-                        type="button"
-                        onClick={() => setArsenalDomain(pill.id)}
-                        aria-pressed={active}
-                        className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-colors shrink-0 flex items-center gap-1.5 border ${
-                          active
-                            ? 'bg-cyan-950/75 border-cyan-400 text-cyan-300 font-bold'
-                            : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
-                        }`}
-                      >
-                        <span>{isAr ? pill.labelAr : pill.labelEn}</span>
-                        <span
-                          dir="ltr"
-                          className="ltr-isolate text-[10px] opacity-75"
+                <div className="relative min-w-0">
+                  <div
+                    role="group"
+                    aria-label={isAr ? 'تصفية المشاريع حسب المجال' : 'Filter systems by engineering domain'}
+                    className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0 pe-8 lg:pe-0"
+                  >
+                    {domainPills.map((pill) => {
+                      const count = allProjects.filter(pill.match).length;
+                      const active = arsenalDomain === pill.id;
+                      return (
+                        <button
+                          key={pill.id}
+                          type="button"
+                          onClick={() => setArsenalDomain(pill.id)}
+                          aria-pressed={active}
+                          className={`min-h-[44px] sm:min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-colors duration-75 active:scale-95 shrink-0 flex items-center gap-1.5 border ${
+                            active
+                              ? 'bg-cyan-950/75 border-cyan-400 text-cyan-300 font-bold'
+                              : 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                          }`}
                         >
-                          ({count})
-                        </span>
-                      </button>
-                    );
-                  })}
+                          <span>{isAr ? pill.labelAr : pill.labelEn}</span>
+                          <span
+                            dir="ltr"
+                            className="ltr-isolate text-[10px] opacity-75"
+                          >
+                            ({count})
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none lg:hidden absolute inset-y-0 end-0 w-8 bg-gradient-to-l rtl:bg-gradient-to-r from-zinc-950/90 to-transparent"
+                  />
                 </div>
 
                 <div className="relative w-full lg:w-72 shrink-0">

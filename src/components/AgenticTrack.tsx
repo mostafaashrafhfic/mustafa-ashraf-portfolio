@@ -231,7 +231,7 @@ export const AgenticTrack: React.FC<AgenticTrackProps> = ({ embedded = false }) 
                     setActiveNodeId(node.id);
                     if (isRunning) setIsRunning(false);
                   }}
-                  className={`w-full text-start cursor-pointer min-h-[54px] p-3.5 rounded-xl border transition-colors flex items-start justify-between gap-3 ${
+                  className={`w-full text-start cursor-pointer min-h-[54px] p-3.5 rounded-xl border transition-colors duration-75 active:scale-[0.99] flex items-start justify-between gap-3 ${
                     isSimActive
                       ? 'bg-emerald-950/35 border-emerald-400'
                       : isSelected

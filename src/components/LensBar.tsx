@@ -90,7 +90,7 @@ export const LensSwitcherBar: React.FC<{ className?: string }> = ({ className = 
       <div
         role="navigation"
         aria-label={isAr ? 'تبديل عدسة التخصص الهندسي' : 'Engineering Focus Lens Switcher'}
-        className="flex items-center lg:flex-wrap lg:justify-center gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar py-1.5 px-2 rounded-2xl bg-zinc-900/85 backdrop-blur-sm border border-zinc-800 shadow-inner snap-x"
+        className="flex items-center lg:flex-wrap lg:justify-center gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar py-1.5 px-2 pe-8 lg:pe-2 rounded-2xl bg-zinc-900/85 backdrop-blur-sm border border-zinc-800 shadow-inner snap-x"
       >
         <span
           title={isAr ? 'تبديل عدسة التخصص الهندسي' : 'Engineering Focus Lens'}
@@ -108,7 +108,7 @@ export const LensSwitcherBar: React.FC<{ className?: string }> = ({ className = 
               type="button"
               onClick={() => navigateToLens(lens.id)}
               aria-pressed={isActive}
-              className={`min-h-[42px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all shrink-0 snap-start flex items-center gap-1.5 ${
+              className={`min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-mono whitespace-nowrap transition-colors duration-75 active:scale-95 shrink-0 snap-start flex items-center gap-1.5 ${
                 isActive
                   ? 'bg-cyan-400 text-zinc-950 font-bold shadow-sm'
                   : 'text-zinc-300 hover:text-white hover:bg-zinc-800/80'
@@ -123,13 +123,18 @@ export const LensSwitcherBar: React.FC<{ className?: string }> = ({ className = 
           <button
             type="button"
             onClick={() => navigateToLens('flagship', { forClient: null })}
-            className="min-h-[42px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap bg-emerald-400/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-400/25 transition-all shrink-0 flex items-center gap-1.5 ms-auto lg:ms-0"
+            className="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap bg-emerald-400/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-400/25 transition-colors duration-75 active:scale-95 shrink-0 flex items-center gap-1.5 ms-auto lg:ms-0"
           >
             <RotateCcw className="w-3 h-3 shrink-0" />
             <span>{isAr ? 'عرض الثلاثية العامة' : 'Reset to Flagship'}</span>
           </button>
         )}
       </div>
+      {/* Subtle swipe-fade indicator on narrow screens so users immediately notice horizontal lenses */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none lg:hidden absolute inset-y-1 end-0 w-10 rounded-e-2xl bg-gradient-to-l rtl:bg-gradient-to-r from-zinc-950/95 via-zinc-950/55 to-transparent"
+      />
     </div>
   );
 };
