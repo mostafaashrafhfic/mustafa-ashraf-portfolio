@@ -8,7 +8,9 @@ import {
   EyeOff,
   FilePlus2,
   FolderOpen,
+  GitBranch,
   ImagePlus,
+  Loader2,
   RefreshCw,
   RotateCcw,
   Save,
@@ -84,6 +86,11 @@ export const ProjectsMediaTab: React.FC<ProjectsMediaTabProps> = ({
   const [assetCacheBust, setAssetCacheBust] = useState<number>(() => Date.now());
   const filePickerRef = useRef<HTMLInputElement>(null);
 
+  // One-click public GitHub repository importer state
+  const [githubImportOpen, setGithubImportOpen] = useState(false);
+  const [githubImportInput, setGithubImportInput] = useState('');
+  const [isImportingGithub, setIsImportingGithub] = useState(false);
+
   const loadFromDisk = async (keepSlug?: string) => {
     setIsLoadingList(true);
     const res = await fetchDiskProjects();
@@ -142,6 +149,149 @@ export const ProjectsMediaTab: React.FC<ProjectsMediaTabProps> = ({
     setIsNewUnsaved(true);
     setIsDirty(true);
     setConfirmDeleteSlug(null);
+  };
+
+  const handleImportGithubRepo = async () => {
+    const raw = githubImportInput.trim();
+    const match = raw.match(/(?:github\.com\/)?([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+?)(?:\.git|\/|$)/i);
+    if (!match) {
+      showToast(
+        isAr
+          ? 'أدخل رابط GitHub صحيح مثل: mostafaashrafhfic/my-repo'
+          : 'Enter a valid GitHub URL or owner/repo (e.g. mostafaashrafhfic/my-repo)',
+        'cyan'
+      );
+      return;
+    }
+    const owner = match[1];
+    const repo = match[2];
+    setIsImportingGithub(true);
+    try {
+      const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!resp.ok) {
+        throw new Error(`GitHub HTTP ${resp.status}`);
+      }
+      const data = (await resp.json()) as {
+        name?: string;
+        html_url?: string;
+        description?: string | null;
+        homepage?: string | null;
+        language?: string | null;
+        topics?: string[];
+        stargazers_count?: number;
+      };
+      const cleanSlug = (data.name || repo)
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || `project-${projects.length + 1}`;
+      const existingConflict = projects.some((p) => p.slug === cleanSlug);
+      const finalSlug = existingConflict ? `${cleanSlug}-${projects.length + 1}` : cleanSlug;
+
+      const topics = Array.isArray(data.topics) ? data.topics : [];
+      const combinedText = `${data.name || ''} ${data.description || ''} ${topics.join(' ')} ${data.language || ''}`.toLowerCase();
+      const inferredLenses = new Set<string>(['ai']);
+      if (/\b(rag|vector|retriev|clinical|qdrant|chroma|embed)\b/.test(combinedText)) inferredLenses.add('rag');
+      if (/\b(agent|langgraph|mcp|tool|orchestrat)\b/.test(combinedText)) inferredLenses.add('agents');
+      if (/\b(n8n|automat|workflow|pipeline|bot)\b/.test(combinedText)) inferredLenses.add('automation');
+      if (/\b(ml|pytorch|nlp|bert|eval|model|sentiment|classif|train)\b/.test(combinedText)) inferredLenses.add('ml');
+      if (/\b(react|next|vite|fastapi|app|web|saas|ui)\b/.test(combinedText)) inferredLenses.add('apps');
+
+      const base = createEmptyProjectTemplate(finalSlug, projects.length + 1);
+      const prettyTitle = (data.name || repo)
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+      const techStack = Array.from(
+        new Map(
+          [
+            ...(data.language ? [{ name: data.language, category: 'Primary Language' }] : []),
+            ...topics.slice(0, 6).map((t) => ({
+              name: t.replace(/-/g, ' '),
+              category: 'Topic / Stack',
+            })),
+          ].map((item) => [item.name.toLowerCase(), item])
+        ).values()
+      );
+      if (techStack.length === 0) {
+        techStack.push(
+          { name: 'Python 3.11+', category: 'Language' },
+          { name: 'TypeScript', category: 'Language' }
+        );
+      }
+
+      const descriptionText = data.description?.trim() || base.tagline;
+      const metricsEn =
+        typeof data.stargazers_count === 'number' && data.stargazers_count > 0
+          ? [
+              { label: 'GitHub Stars', value: String(data.stargazers_count), context: 'Public repository activity' },
+              ...base.metrics.slice(0, 2),
+            ]
+          : base.metrics;
+      const metricsAr =
+        typeof data.stargazers_count === 'number' && data.stargazers_count > 0
+          ? [
+              { label: 'نجوم GitHub', value: String(data.stargazers_count), context: 'نشاط المستودع العام' },
+              ...base.ar!.metrics.slice(0, 2),
+            ]
+          : base.ar!.metrics;
+
+      const importedDraft = ensureEditableProject({
+        ...base,
+        id: finalSlug,
+        slug: finalSlug,
+        title: prettyTitle,
+        tagline: descriptionText,
+        track: inferredLenses.has('automation') ? 'automation' : 'ai',
+        lenses: Array.from(inferredLenses),
+        techStack,
+        links: {
+          ...base.links,
+          github: data.html_url || `https://github.com/${owner}/${repo}`,
+          liveDemo: data.homepage && /^https?:\/\//i.test(data.homepage) ? data.homepage : null,
+        },
+        metrics: metricsEn,
+        caseStudy: {
+          ...base.caseStudy,
+          problem: `${prettyTitle}: ${descriptionText}`,
+        },
+        ar: {
+          ...base.ar!,
+          title: prettyTitle,
+          tagline: data.description ? `مشروع: ${descriptionText}` : base.ar!.tagline,
+          metrics: metricsAr,
+          caseStudy: {
+            ...base.ar!.caseStudy,
+            problem: data.description ? `${prettyTitle}: ${descriptionText}` : base.ar!.caseStudy.problem,
+          },
+        },
+      });
+
+      setSelectedSlug(finalSlug);
+      setDraft(importedDraft);
+      setOriginalSlugOnDisk(undefined);
+      setIsNewUnsaved(true);
+      setIsDirty(true);
+      setConfirmDeleteSlug(null);
+      setGithubImportOpen(false);
+      setGithubImportInput('');
+      showToast(
+        isAr
+          ? `تم استيراد بيانات ${owner}/${repo} — راجع الحقول ثم اضغط حفظ على القرص`
+          : `Imported ${owner}/${repo} metadata — review & click Save to Disk`,
+        'emerald'
+      );
+    } catch (err) {
+      showToast(
+        isAr
+          ? `تعذر الاستيراد من GitHub: ${err instanceof Error ? err.message : 'تأكد أن المستودع عام'}`
+          : `GitHub import failed: ${err instanceof Error ? err.message : 'Ensure repo is public'}`,
+        'cyan'
+      );
+    } finally {
+      setIsImportingGithub(false);
+    }
   };
 
   const mutateDraft = (updater: (curr: ProjectData) => ProjectData) => {
@@ -333,13 +483,13 @@ export const ProjectsMediaTab: React.FC<ProjectsMediaTabProps> = ({
   return (
     <div className="flex flex-col lg:flex-row h-full min-h-0 bg-zinc-950">
       {/* Left Navigator: Project Arsenal List */}
-      <aside className="w-full lg:w-80 shrink-0 border-b lg:border-b-0 lg:border-e border-zinc-800 bg-zinc-900/50 flex flex-col max-h-72 lg:max-h-none">
+      <aside className="w-full lg:w-80 xl:w-[344px] shrink-0 border-b lg:border-b-0 lg:border-e border-zinc-800 bg-zinc-900/50 flex flex-col max-h-72 lg:max-h-none">
         <div className="p-3.5 border-b border-zinc-800 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-zinc-100">
-              {isAr ? `ترسانة المشاريع (${projects.length})` : `Projects (${projects.length})`}
+            <h2 className="text-sm font-semibold text-zinc-100 whitespace-nowrap">
+              {isAr ? `المشاريع (${projects.length})` : `Projects (${projects.length})`}
             </h2>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => loadFromDisk(selectedSlug)}
@@ -351,14 +501,60 @@ export const ProjectsMediaTab: React.FC<ProjectsMediaTabProps> = ({
               </button>
               <button
                 type="button"
-                onClick={handleCreateNew}
-                className="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-zinc-950 text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 transition-colors"
+                onClick={() => setGithubImportOpen((prev) => !prev)}
+                title={isAr ? 'استيراد مشروع جديد مباشرة من رابط GitHub' : 'Import project metadata from GitHub URL'}
+                className={`min-h-[34px] inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-mono whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 transition-colors ${
+                  githubImportOpen
+                    ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-200'
+                    : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:text-zinc-100 hover:border-zinc-700'
+                }`}
               >
-                <FilePlus2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'مشروع جديد' : 'New JSON'}</span>
+                <GitBranch className="w-3.5 h-3.5 text-emerald-400" />
+                <span>GitHub</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCreateNew}
+                className="min-h-[34px] inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-zinc-950 text-xs font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 transition-colors"
+              >
+                <FilePlus2 className="w-3.5 h-3.5 shrink-0" />
+                <span>{isAr ? 'جديد' : 'New JSON'}</span>
               </button>
             </div>
           </div>
+
+          {githubImportOpen && (
+            <div className="p-2.5 rounded-xl bg-zinc-950/90 border border-emerald-500/35 space-y-2">
+              <label className="block text-[11px] font-mono text-emerald-300">
+                {isAr ? 'رابط مستودع GitHub العام (أو owner/repo):' : 'Public GitHub Repo URL or owner/repo:'}
+              </label>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  dir="ltr"
+                  value={githubImportInput}
+                  onChange={(e) => setGithubImportInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleImportGithubRepo();
+                  }}
+                  placeholder="mostafaashrafhfic/repo-name"
+                  className="ltr-isolate flex-1 min-w-0 min-h-[34px] px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-emerald-400"
+                />
+                <button
+                  type="button"
+                  onClick={handleImportGithubRepo}
+                  disabled={isImportingGithub}
+                  className="min-h-[34px] px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-zinc-950 text-xs font-semibold inline-flex items-center gap-1 shrink-0"
+                >
+                  {isImportingGithub ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <span>{isAr ? 'جلب' : 'Pull'}</span>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
 
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-zinc-500 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />

@@ -31,17 +31,14 @@ export const Footer: React.FC = () => {
                     ? `© 2026 ${config.hero.nameAr || 'مصطفى أشرف'}`
                     : `© 2026 ${config.hero.nameEn || 'Mustafa Ashraf'}`}
                 </span>
-                <span className="text-[10px] text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded hidden sm:inline">
-                  {t('footer', 'systemReady', 'VERIFIED BUILD')}
-                </span>
               </div>
-              <span className="text-zinc-400 text-[11px] font-sans block mt-0.5">
+              <span className="text-zinc-300 text-[11px] font-sans block mt-0.5">
                 {isAr ? config.hero.titleAr : config.hero.titleEn || PERSONAL_INFO.title}
               </span>
             </div>
           </div>
 
-          <div className="text-center text-zinc-400 text-[11px] font-sans flex flex-wrap items-center justify-center gap-2">
+          <div className="text-center text-zinc-300 text-[11px] font-sans flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
             <span>
               {t(

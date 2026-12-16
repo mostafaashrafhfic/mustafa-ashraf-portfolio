@@ -95,12 +95,12 @@ export const translations: Record<Language, Record<string, Record<string, string
       copyEmail: 'Copy Email',
       copied: 'Copied',
       guaranteeTag: 'WRITTEN 30-DAY PRODUCTION WARRANTY',
-      guaranteeTitle: 'Dockerized, Tested, and Backed by a 30-Day Bugfix SLA.',
+      guaranteeTitle: 'Dockerized, Tested, and Backed by a 30-Day Engineering Warranty.',
       guaranteeDesc:
-        'Every engagement ships with automated PyTest suites, reproducible Docker containers, strict data-privacy isolation, and a 30-day post-handoff warranty window. If any pipeline drifts from agreed specs, I fix it at zero extra cost.',
+        'For 30 days after handoff, defects failing the agreed acceptance tests are fixed at zero cost (first response within 1 business day). Excludes new feature scope or breaking third-party model/API changes.',
       pytestPassed: 'Automated CI Test Suite',
       dockerReady: 'Docker Containerized',
-      warrantySla: '30-Day Written SLA',
+      warrantySla: '30-Day Written Warranty',
     },
     footer: {
       systemReady: 'VERIFIED BUILD',
@@ -169,7 +169,7 @@ export const translations: Record<Language, Record<string, Record<string, string
       guaranteeTag: 'ضمان هندسي مكتوب لمدة 30 يوماً',
       guaranteeTitle: 'تغليف Docker واختبارات آلية وضمان صيانة لمدة 30 يوماً.',
       guaranteeDesc:
-        'يُسلّم كل نظام مع اختبارات PyTest مؤتمتة، وحاويات Docker قابلة لإعادة التشغيل، وعزل يحمي خصوصية بياناتك، مع ضمان صيانة مجاني لمدة 30 يوماً بعد التسليم.',
+        'لمدة 30 يوماً بعد التسليم، أي خلل يخالف اختبارات القبول المتفق عليها يُعالج مجاناً (أول استجابة خلال يوم عمل واحد). لا يشمل الميزات الجديدة أو التغييرات الجذرية من مزودي الـ API الخارجيين.',
       pytestPassed: 'اختبارات CI مؤتمتة',
       dockerReady: 'حاويات Docker جاهزة',
       warrantySla: 'ضمان مكتوب 30 يوماً',

@@ -70,9 +70,28 @@ export function resetRateLimiterForTests(): void {
   rateLimitByIp.clear();
 }
 
+const ALLOWED_HIGH_INTENT_SIGNALS = new Set([
+  'Resume Download',
+  'Copy Email',
+  'WhatsApp Click',
+  'Gmail Click',
+]);
+
 export default async function handler(req: RequestLike, res: ResponseLike) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
+  }
+
+  const originHeader = req.headers?.origin;
+  if (typeof originHeader === 'string' && originHeader.trim()) {
+    try {
+      const originHost = new URL(originHeader).hostname;
+      if (!originHost) {
+        return res.status(403).json({ success: false, message: 'Forbidden origin' });
+      }
+    } catch {
+      return res.status(403).json({ success: false, message: 'Invalid origin' });
+    }
   }
 
   const clientIp = resolveClientIp(req);
@@ -97,54 +116,79 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
   }
 
   const body = req.body as {
+    kind?: unknown;
+    event?: unknown;
+    details?: unknown;
+    _hp?: unknown;
     name?: unknown;
     email?: unknown;
     projectType?: unknown;
     message?: unknown;
   };
 
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const projectType =
-    typeof body.projectType === 'string' && body.projectType.trim()
-      ? body.projectType.trim()
-      : 'General Engineering Inquiry';
-  const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-  if (!message || message.length > MAX_MESSAGE_LENGTH) {
-    return res.status(400).json({ success: false, message: 'Invalid message length' });
+  // Silent Honeypot trap against automated form bots
+  if (typeof body._hp === 'string' && body._hp.trim().length > 0) {
+    return res.status(200).json({ success: true, chatIdFound: true });
   }
 
-  // Structured inquiry validation when structured fields are supplied
-  const hasStructuredFields = Boolean(name || email);
-  if (hasStructuredFields) {
-    if (
-      !name ||
-      name.length > MAX_NAME_LENGTH ||
-      !email ||
-      email.length > MAX_EMAIL_LENGTH ||
-      !email.includes('@') ||
-      projectType.length > MAX_PROJECT_LENGTH
-    ) {
-      return res.status(400).json({ success: false, message: 'Invalid inquiry fields' });
-    }
-  }
-
+  const isSignalMode = body.kind === 'signal';
   const cairoTime = new Date().toLocaleString('en-US', {
     timeZone: 'Africa/Cairo',
     dateStyle: 'medium',
     timeStyle: 'short',
   });
 
-  // Always escape user-controlled fields server-side before sending with parse_mode: 'HTML'
-  const safeTelegramHtml = hasStructuredFields
-    ? `🚀 <b>New Portfolio Engineering Inquiry</b>\n\n` +
-      `👤 <b>Name:</b> ${escapeHtmlServer(name)}\n` +
-      `📧 <b>Email:</b> ${escapeHtmlServer(email)}\n` +
-      `📌 <b>Project:</b> ${escapeHtmlServer(projectType)}\n\n` +
-      `📝 <b>Requirements / Scope:</b>\n${escapeHtmlServer(message)}\n\n` +
-      `🕒 <i>Submitted: ${escapeHtmlServer(cairoTime)} (Cairo Time)</i>`
-    : `🚀 <b>Portfolio Inquiry</b>\n\n${escapeHtmlServer(message)}\n\n🕒 <i>${escapeHtmlServer(cairoTime)}</i>`;
+  let safeTelegramHtml = '';
+
+  if (isSignalMode) {
+    const signalEvent = typeof body.event === 'string' ? body.event.trim() : '';
+    const details = typeof body.details === 'string' ? body.details.trim().slice(0, 240) : '';
+    if (!ALLOWED_HIGH_INTENT_SIGNALS.has(signalEvent)) {
+      return res.status(400).json({ success: false, message: 'Unknown signal event' });
+    }
+    safeTelegramHtml =
+      `📡 <b>Portfolio Intent Signal</b>\n` +
+      `• <b>Action:</b> ${escapeHtmlServer(signalEvent)}\n` +
+      (details ? `• <b>Context:</b> ${escapeHtmlServer(details)}\n` : '') +
+      `🕒 <i>${escapeHtmlServer(cairoTime)} (Cairo Time)</i>`;
+  } else {
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    const projectType =
+      typeof body.projectType === 'string' && body.projectType.trim()
+        ? body.projectType.trim()
+        : 'General Engineering Inquiry';
+    const message = typeof body.message === 'string' ? body.message.trim() : '';
+
+    if (!message || message.length > MAX_MESSAGE_LENGTH) {
+      return res.status(400).json({ success: false, message: 'Invalid message length' });
+    }
+
+    // Structured inquiry validation when structured fields are supplied
+    const hasStructuredFields = Boolean(name || email);
+    if (hasStructuredFields) {
+      if (
+        !name ||
+        name.length > MAX_NAME_LENGTH ||
+        !email ||
+        email.length > MAX_EMAIL_LENGTH ||
+        !email.includes('@') ||
+        projectType.length > MAX_PROJECT_LENGTH
+      ) {
+        return res.status(400).json({ success: false, message: 'Invalid inquiry fields' });
+      }
+    }
+
+    // Always escape user-controlled fields server-side before sending with parse_mode: 'HTML'
+    safeTelegramHtml = hasStructuredFields
+      ? `🚀 <b>New Portfolio Engineering Inquiry</b>\n\n` +
+        `👤 <b>Name:</b> ${escapeHtmlServer(name)}\n` +
+        `📧 <b>Email:</b> ${escapeHtmlServer(email)}\n` +
+        `📌 <b>Project:</b> ${escapeHtmlServer(projectType)}\n\n` +
+        `📝 <b>Requirements / Scope:</b>\n${escapeHtmlServer(message)}\n\n` +
+        `🕒 <i>Submitted: ${escapeHtmlServer(cairoTime)} (Cairo Time)</i>`
+      : `🚀 <b>Portfolio Inquiry</b>\n\n${escapeHtmlServer(message)}\n\n🕒 <i>${escapeHtmlServer(cairoTime)}</i>`;
+  }
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -159,6 +203,7 @@ export default async function handler(req: RequestLike, res: ResponseLike) {
         text: safeTelegramHtml,
         parse_mode: 'HTML',
         disable_web_page_preview: true,
+        disable_notification: isSignalMode,
       }),
     });
 

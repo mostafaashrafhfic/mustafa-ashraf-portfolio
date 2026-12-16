@@ -127,25 +127,25 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
         : 'Audit raw documents, lock privacy rules, and sign off the architecture spec.',
     },
     {
-      days: isAr ? 'الأيام 05 - 12' : 'Days 05–12',
+      days: isAr ? 'الأيام 05 - 10' : 'Days 05–10',
       title: isAr ? 'خط البيانات والـ MVP' : 'Core Pipeline & MVP',
       desc: isAr
         ? 'تسليم نموذج يعمل من البداية للنهاية قابل للاختبار الفعلي على بياناتك.'
         : 'Ship a working end-to-end MVP testable against real domain queries.',
     },
     {
-      days: isAr ? 'الأيام 13 - 23' : 'Days 13–23',
+      days: isAr ? 'الأيام 11 - 22' : 'Days 11–22',
       title: isAr ? 'حواجز الأمان والقياس' : 'Guardrails & Tuning',
       desc: isAr
         ? 'ضبط الاسترجاع الهجين RRF، قواطع الوكلاء، وتكميم النماذج لأقصى سرعة.'
         : 'Tune RRF retrieval, wire circuit breakers, and quantize hot inference paths.',
     },
     {
-      days: isAr ? 'الأيام 24 - 30' : 'Days 24–30',
+      days: isAr ? 'الأيام 23 - 30' : 'Days 23–30',
       title: isAr ? 'Docker والاختبارات والتسليم' : 'Docker, CI & Handoff',
       desc: isAr
         ? 'تغليف الحاويات، جناح اختبارات PyTest، جلسة تسليم للفريق، وبدء ضمان 30 يوماً.'
-        : 'Containerize, pass full PyTest suite, hand over runbooks, and start 30-day SLA.',
+        : 'Containerize, pass full PyTest suite, hand over runbooks, and start 30-day warranty.',
     },
   ];
 
@@ -294,7 +294,7 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
                   </span>
                   {track.featured && (
                     <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-0.5 rounded-full">
-                      {isAr ? 'الأكثر طلباً' : 'MOST POPULAR'}
+                      {isAr ? 'المسار الموصى به' : 'RECOMMENDED'}
                     </span>
                   )}
                 </div>
@@ -342,7 +342,7 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
                 : 'The 30-Day Production Delivery Sprint'}
             </h3>
             <span className="text-xs font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-800/60 px-3 py-1 rounded-full self-start sm:self-auto">
-              {isAr ? 'نموذج MVP يعمل بحلول اليوم 12' : 'Working MVP Testable by Day 12'}
+              {isAr ? 'نموذج MVP يعمل بحلول اليوم 10' : 'Working MVP Testable by Day 10'}
             </span>
           </div>
 

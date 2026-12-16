@@ -41,9 +41,30 @@ function sendJson(res: ServerResponse, statusCode: number, payload: unknown): vo
   res.end(JSON.stringify(payload));
 }
 
+function isLoopbackOriginUrl(rawUrl: string | undefined): boolean {
+  if (!rawUrl) return true;
+  try {
+    const parsed = new URL(rawUrl);
+    return (
+      parsed.hostname === 'localhost' ||
+      parsed.hostname === '127.0.0.1' ||
+      parsed.hostname === '::1' ||
+      parsed.hostname === '[::1]'
+    );
+  } catch {
+    return false;
+  }
+}
+
 function requireStudioAuth(req: IncomingMessage, res: ServerResponse): boolean {
   if (!isStrictLocalRequest(req)) {
     sendJson(res, 403, { ok: false, error: 'Forbidden: Local loopback interface required' });
+    return false;
+  }
+  const originHeader = typeof req.headers.origin === 'string' ? req.headers.origin : undefined;
+  const refererHeader = typeof req.headers.referer === 'string' ? req.headers.referer : undefined;
+  if (!isLoopbackOriginUrl(originHeader) || !isLoopbackOriginUrl(refererHeader)) {
+    sendJson(res, 403, { ok: false, error: 'Forbidden: Non-local browser origin rejected' });
     return false;
   }
   if (req.headers['x-portfolio-studio'] !== '1') {

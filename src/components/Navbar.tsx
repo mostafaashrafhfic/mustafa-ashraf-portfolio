@@ -12,6 +12,7 @@ import {
   Linkedin,
   Award,
   Search,
+  Sliders,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/personal';
 import { useLanguage } from '../context/LanguageContext';
@@ -37,7 +38,7 @@ const NAV_SECTION_IDS = [
 export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const { language, toggleLanguage, t } = useLanguage();
   const isAr = language === 'ar';
-  const { config } = usePortfolioConfig();
+  const { config, isLocalStudioAllowed, setIsStudioOpen, hasUnsavedLocalDraft } = usePortfolioConfig();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -59,27 +60,39 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lightweight IntersectionObserver on the 6 persistent section wrappers
+  // Accurate scroll-position spy across dynamically mounted / lazy sections
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.target.id) {
-            setActiveSection(entry.target.id);
-          }
+    let rafId = 0;
+    const syncActiveSection = () => {
+      const offsetTop = 148;
+      let current: string = NAV_SECTION_IDS[0];
+      for (const id of NAV_SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= offsetTop) {
+          current = id;
         }
-      },
-      { rootMargin: '-22% 0px -64% 0px' }
-    );
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        current = 'contact';
+      }
+      setActiveSection(current);
+    };
 
-    NAV_SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const handleScrollSpy = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(syncActiveSection);
+    };
 
-    return () => observer.disconnect();
+    syncActiveSection();
+    window.addEventListener('scroll', handleScrollSpy, { passive: true });
+    window.addEventListener('resize', handleScrollSpy, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScrollSpy);
+      window.removeEventListener('resize', handleScrollSpy);
+    };
   }, []);
 
   const navigateToSection = (href: string) => {
@@ -182,8 +195,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             })}
           </nav>
 
-          {/* Desktop Right Action Bar: Ctrl+K, EN/AR, Resume, Primary CTA */}
+          {/* Desktop Right Action Bar: Ctrl+K, EN/AR, Local DEV Studio, Resume, Primary CTA */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
+            {isLocalStudioAllowed && (
+              <button
+                type="button"
+                onClick={() => setIsStudioOpen(true)}
+                title={isAr ? 'فتح لوحة إدارة المشاريع والتعديل (محلي فقط — Ctrl+Shift+E)' : 'Open Developer Studio (/studio — Localhost Only)'}
+                aria-label={isAr ? 'فتح لوحة المطور' : 'Open Developer Studio'}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-amber-500/40 bg-amber-950/35 hover:bg-amber-950/60 hover:border-amber-400/70 text-amber-200 hover:text-white text-xs font-mono transition-colors whitespace-nowrap"
+              >
+                <Sliders className="w-3.5 h-3.5 text-amber-300" />
+                <span>{isAr ? 'لوحة المطور' : 'DEV Studio'}</span>
+                {hasUnsavedLocalDraft && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" aria-hidden="true" />
+                )}
+              </button>
+            )}
             {onOpenCommandPalette && (
               <button
                 type="button"
@@ -353,6 +381,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               </div>
 
               <div className="pt-4 mt-4 border-t border-zinc-800 space-y-2.5">
+                {isLocalStudioAllowed && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setIsStudioOpen(true);
+                    }}
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-mono text-xs font-semibold text-amber-200 bg-amber-950/40 hover:bg-amber-950/70 border border-amber-500/40 transition-colors"
+                  >
+                    <Sliders className="w-4 h-4 text-amber-300 shrink-0" />
+                    <span>{isAr ? 'فتح لوحة المطور (إدارة المشاريع)' : 'Open DEV Studio (/studio)'}</span>
+                  </button>
+                )}
                 <a
                   href="#contact"
                   onClick={(e) => {

@@ -15,9 +15,36 @@ export interface SubmissionResult {
   message?: string;
 }
 
-// Visitor UI clicks do not trigger external chat messages to prevent rate-limiting and notification noise
-export function sendTelegramActionAlert(_actionTitle: string, _details?: string): void {
-  // Intentional no-op
+const HIGH_INTENT_SIGNALS = new Set([
+  'Resume Download',
+  'Copy Email',
+  'WhatsApp Click',
+  'Gmail Click',
+]);
+
+// Dispatch silent high-intent background signals (deduped per browser session, never noisy clicks/scrolls)
+export function sendTelegramActionAlert(actionTitle: string, details?: string): void {
+  if (typeof window === 'undefined' || !HIGH_INTENT_SIGNALS.has(actionTitle)) return;
+  if (navigator.doNotTrack === '1') return;
+
+  const dedupeKey = `portfolio_sig_${actionTitle}`;
+  try {
+    if (sessionStorage.getItem(dedupeKey)) return;
+    sessionStorage.setItem(dedupeKey, '1');
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+
+  fetch('/api/telegram', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    keepalive: true,
+    body: JSON.stringify({
+      kind: 'signal',
+      event: actionTitle,
+      details: details || window.location.pathname,
+    }),
+  }).catch(() => {});
 }
 
 export async function sendTelegramMessage(

@@ -86,15 +86,18 @@ export const LensSwitcherBar: React.FC<{ className?: string }> = ({ className = 
   const { activeLens, allLenses, navigateToLens } = usePortfolioConfig();
 
   return (
-    <div className={`w-full max-w-5xl mx-auto ${className}`}>
+    <div className={`relative w-full max-w-[70rem] mx-auto ${className}`}>
       <div
         role="navigation"
         aria-label={isAr ? 'تبديل عدسة التخصص الهندسي' : 'Engineering Focus Lens Switcher'}
-        className="flex items-center md:flex-wrap md:justify-center gap-1.5 overflow-x-auto md:overflow-x-visible no-scrollbar py-1.5 px-2.5 rounded-2xl bg-zinc-900/90 border border-zinc-800 shadow-inner"
+        className="flex items-center lg:flex-wrap lg:justify-center gap-1 overflow-x-auto lg:overflow-x-visible no-scrollbar py-1.5 px-2 rounded-2xl bg-zinc-900/85 backdrop-blur-sm border border-zinc-800 shadow-inner snap-x"
       >
-        <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 px-2 shrink-0 select-none">
-          <Compass className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-          <span>{isAr ? 'العدسة:' : 'LENS:'}</span>
+        <span
+          title={isAr ? 'تبديل عدسة التخصص الهندسي' : 'Engineering Focus Lens'}
+          aria-hidden="true"
+          className="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-xl bg-zinc-950/60 border border-zinc-800/80 text-cyan-400 shrink-0 select-none"
+        >
+          <Compass className="w-3.5 h-3.5" />
         </span>
 
         {allLenses.map((lens) => {
@@ -105,7 +108,7 @@ export const LensSwitcherBar: React.FC<{ className?: string }> = ({ className = 
               type="button"
               onClick={() => navigateToLens(lens.id)}
               aria-pressed={isActive}
-              className={`min-h-[44px] sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap transition-all shrink-0 flex items-center gap-1.5 ${
+              className={`min-h-[42px] sm:min-h-[36px] px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-mono whitespace-nowrap transition-all shrink-0 snap-start flex items-center gap-1.5 ${
                 isActive
                   ? 'bg-cyan-400 text-zinc-950 font-bold shadow-sm'
                   : 'text-zinc-300 hover:text-white hover:bg-zinc-800/80'
@@ -120,7 +123,7 @@ export const LensSwitcherBar: React.FC<{ className?: string }> = ({ className = 
           <button
             type="button"
             onClick={() => navigateToLens('flagship', { forClient: null })}
-            className="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap bg-emerald-400/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-400/25 transition-all shrink-0 flex items-center gap-1.5 ms-auto md:ms-0"
+            className="min-h-[42px] sm:min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-mono whitespace-nowrap bg-emerald-400/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-400/25 transition-all shrink-0 flex items-center gap-1.5 ms-auto lg:ms-0"
           >
             <RotateCcw className="w-3 h-3 shrink-0" />
             <span>{isAr ? 'عرض الثلاثية العامة' : 'Reset to Flagship'}</span>

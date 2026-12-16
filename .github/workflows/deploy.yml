@@ -1,49 +1,46 @@
-name: Deploy Portfolio to GitHub Pages
+name: Verify Portfolio CI
 
 on:
   push:
-    branches: [main]
+    branches: ['main']
+  pull_request:
+    branches: ['main']
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: 'pages'
-  cancel-in-progress: true
-
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  verify:
+    name: Typecheck, Build & Validate Project JSON
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Production Vite build
         run: npm run build
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: './dist'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Validate project-data JSON files
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = "project-data";
+            if (!fs.existsSync(dir)) process.exit(0);
+            for (const file of fs.readdirSync(dir)) {
+              if (!file.endsWith(".json")) continue;
+              const raw = fs.readFileSync(path.join(dir, file), "utf8");
+              JSON.parse(raw);
+              console.log("OK:", file);
+            }
+          '

@@ -32,6 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
   const { language, t } = useLanguage();
   const isAr = language === 'ar';
   const { config, activeLens, navigateToLens } = usePortfolioConfig();
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [shouldRenderVideo, setShouldRenderVideo] = useState(false);
@@ -108,10 +109,29 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
     window.addEventListener('click', handleUserWake, { passive: true, once: true });
     document.addEventListener('visibilitychange', handleVisibility);
 
+    // Pause background video cleanly when Hero scrolls off-screen to preserve battery/GPU
+    let observer: IntersectionObserver | null = null;
+    if (sectionRef.current && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          const v = videoRef.current;
+          if (!v) return;
+          if (entry.isIntersecting) {
+            if (v.paused) attemptPlay();
+          } else if (!v.paused) {
+            v.pause();
+          }
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(sectionRef.current);
+    }
+
     return () => {
       window.removeEventListener('touchstart', handleUserWake);
       window.removeEventListener('click', handleUserWake);
       document.removeEventListener('visibilitychange', handleVisibility);
+      observer?.disconnect();
     };
   }, [shouldRenderVideo, isMobileViewport]);
 
@@ -147,17 +167,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
-      className="relative min-h-[88svh] lg:min-h-[92vh] flex items-center justify-center overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16 bg-zinc-950"
+      className="relative min-h-[86svh] lg:min-h-[90vh] flex items-center justify-center overflow-hidden pt-20 pb-8 sm:pt-28 sm:pb-16 bg-zinc-950"
     >
-      {/* Background Media Layer: High-Contrast Neural Video + Instant WebP Poster (Mobile & Desktop) */}
+      {/* Background Media Layer: Calibrated Neural Video + Instant WebP Poster + Directional 3-Layer Scrim */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <img
           src="/assets/06_hero_video/hero-poster.webp"
           alt=""
           aria-hidden="true"
           {...imgPriorityProps}
-          className="hero-media-contrast absolute inset-0 w-full h-full object-cover object-center opacity-65 sm:opacity-70 scale-105 pointer-events-none"
+          className="hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center opacity-50 sm:opacity-60 scale-[1.03] pointer-events-none"
         />
 
         {shouldRenderVideo && (
@@ -178,18 +199,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
                 setVideoPlaying(true);
               }
             }}
-            className={`hero-bg-video hero-media-contrast absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 scale-105 pointer-events-none ${
-              videoPlaying ? 'opacity-75 sm:opacity-80' : 'opacity-0'
+            className={`hero-bg-video hero-media-contrast hero-media-mask absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 scale-[1.03] pointer-events-none ${
+              videoPlaying ? 'opacity-60 sm:opacity-68' : 'opacity-0'
             }`}
           />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/24 to-zinc-950" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(9,9,11,0.38)_0%,rgba(9,9,11,0.14)_55%,rgba(9,9,11,0.75)_100%)]" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+        <div className="hero-scrim absolute inset-0" />
+        <div className="hero-glow absolute inset-0" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.06]" />
       </div>
 
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         {/* Executive Deal-Room Client Greeting Badge (?for=ClientName) */}
         {activeLens.clientName && (
           <div
@@ -214,16 +235,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
         )}
 
         {/* Engineer Identity & Live Availability Capsule */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-zinc-200 text-xs mb-5">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-full bg-zinc-900/85 backdrop-blur-sm border border-zinc-800/90 text-zinc-200 text-xs mb-4 sm:mb-5">
           <span className="flex h-2 w-2 relative shrink-0">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <strong className="font-semibold text-zinc-100">
+          <strong className="hidden sm:inline font-semibold text-zinc-100">
             {isAr ? config.hero.nameAr : config.hero.nameEn}
           </strong>
-          <span className="text-zinc-600">•</span>
-          <span className="text-cyan-300 font-mono text-[11px] sm:text-xs">
+          <span className="text-zinc-600 hidden sm:inline">•</span>
+          <span className="text-cyan-300 font-mono text-[11px] sm:text-xs whitespace-nowrap">
             {isAr ? config.hero.titleAr : config.hero.titleEn}
           </span>
           <span className="text-zinc-600 hidden sm:inline">•</span>
@@ -233,42 +254,44 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
         </div>
 
         {/* Lens-Adaptive Primary Headline */}
-        <h1 className="heading-hero font-extrabold text-zinc-50 max-w-4xl mb-4 drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
+        <h1 className="heading-hero hero-h1 font-extrabold text-zinc-50 max-w-4xl mb-3 sm:mb-4 drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">
           {headline}
         </h1>
 
         {/* Lens-Adaptive Engineering Subtitle */}
-        <p className="max-w-2xl text-sm sm:text-base md:text-lg text-zinc-200 leading-relaxed mb-6 font-sans drop-shadow-[0_1px_10px_rgba(0,0,0,0.85)]">
+        <p className="hero-sub max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed mb-5 sm:mb-6 font-sans drop-shadow-[0_1px_12px_rgba(0,0,0,0.9)]">
           {subtitle}
         </p>
 
-        {/* Quantitative Bidi-Isolated Proof Pills */}
-        <div className="tabular-nums flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-7">
+        {/* Quantitative Bidi-Isolated Proof Metrics: Compact 3-Column Strip on Mobile, Pills on Desktop */}
+        <div className="tabular-nums grid grid-cols-3 w-full max-w-md sm:w-auto sm:max-w-none sm:inline-flex sm:flex-wrap items-stretch sm:items-center justify-center divide-x rtl:divide-x-reverse divide-white/10 sm:divide-none sm:gap-3 px-2 py-2 sm:p-0 rounded-2xl bg-zinc-900/60 sm:bg-transparent border border-white/10 sm:border-none backdrop-blur-sm sm:backdrop-blur-none mb-5 sm:mb-7">
           {proofPills.map((pill, idx) => (
             <div
               key={idx}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900/80 border border-zinc-800/90 text-xs"
+              className="flex flex-col sm:inline-flex sm:flex-row items-center justify-center gap-0.5 sm:gap-2 px-1.5 sm:px-3.5 py-1 sm:py-2 sm:rounded-xl sm:bg-zinc-900/80 sm:border sm:border-zinc-800/90 text-xs"
             >
-              <span
-                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                  pill.accent === 'emerald' ? 'bg-emerald-400' : 'bg-cyan-400'
-                }`}
-              />
-              <strong
-                dir="ltr"
-                className="ltr-isolate font-mono font-bold text-zinc-100 text-xs sm:text-sm"
-              >
-                {pill.val}
-              </strong>
-              <span className="text-zinc-400 font-sans">
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                    pill.accent === 'emerald' ? 'bg-emerald-400' : 'bg-cyan-400'
+                  }`}
+                />
+                <bdi
+                  dir="ltr"
+                  className="ltr-isolate font-mono font-bold text-zinc-100 text-xs sm:text-sm"
+                >
+                  {pill.val}
+                </bdi>
+              </span>
+              <span className="text-zinc-400 font-sans text-[10px] sm:text-xs leading-tight text-center">
                 {isAr ? pill.labelAr : pill.labelEn}
               </span>
             </div>
           ))}
         </div>
 
-        {/* Primary & Secondary CTAs (Max 2 Main Actions + Subtle Audit Link) */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto mb-7">
+        {/* Primary & Secondary CTAs (Full-Width Primary + Compact Side-by-Side Secondary on Mobile) */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto mb-5 sm:mb-7">
           <a
             href="#work"
             onClick={(e) => {
@@ -281,28 +304,30 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
             <span>{primaryCtaLabel}</span>
           </a>
 
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('contact');
-            }}
-            className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-zinc-100 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/90 hover:border-zinc-600 transition-all hover:-translate-y-0.5 active:translate-y-0"
-          >
-            <MessageSquare className="w-4 h-4 text-cyan-400 shrink-0" />
-            <span>{t('hero', 'ctaProject', isAr ? 'ابدأ مشروعك' : 'Start a Project')}</span>
-          </a>
+          <div className="grid grid-cols-2 gap-2 sm:contents">
+            <a
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('contact');
+              }}
+              className="min-h-[46px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-zinc-100 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/90 hover:border-zinc-600 transition-all hover:-translate-y-0.5 active:translate-y-0"
+            >
+              <MessageSquare className="w-4 h-4 text-cyan-400 shrink-0" />
+              <span>{t('hero', 'ctaProject', isAr ? 'ابدأ مشروعك' : 'Start a Project')}</span>
+            </a>
 
-          <a
-            href={config.contact.resumeUrl || PERSONAL_INFO.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download="Mustafa-Ashraf-Resume.pdf"
-            className="sm:hidden min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-mono text-xs text-zinc-200 bg-zinc-900/80 border border-zinc-800"
-          >
-            <FileText className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span>{isAr ? 'تحميل السيرة الذاتية PDF' : 'Download Resume PDF'}</span>
-          </a>
+            <a
+              href={config.contact.resumeUrl || PERSONAL_INFO.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Mustafa-Ashraf-Resume.pdf"
+              className="sm:hidden min-h-[46px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-mono text-xs text-zinc-200 bg-zinc-900/80 border border-zinc-800"
+            >
+              <FileText className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <span>{isAr ? 'السيرة PDF' : 'Resume PDF'}</span>
+            </a>
+          </div>
         </div>
 
         {/* Interactive 1-Click Lens Switcher Bar */}

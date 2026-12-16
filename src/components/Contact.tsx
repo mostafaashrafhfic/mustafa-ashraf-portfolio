@@ -259,7 +259,7 @@ export const Contact: React.FC<ContactProps> = ({
           isRevealed ? 'is-revealed' : ''
         }`}
       >
-        <div className="max-w-4xl mx-auto glass-panel rounded-3xl p-5 sm:p-9 border border-zinc-800 relative overflow-hidden mb-10 reveal-child">
+        <div className="max-w-6xl mx-auto glass-panel rounded-3xl p-5 sm:p-9 border border-zinc-800 relative overflow-hidden mb-10 reveal-child">
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b border-zinc-800/90 text-start">
             <div>
@@ -497,33 +497,40 @@ export const Contact: React.FC<ContactProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <button
-                    type="submit"
-                    disabled={formStatus === 'submitting'}
-                    className="cta-sheen min-h-[46px] w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-colors disabled:opacity-50"
-                  >
-                    {formStatus === 'submitting' ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin text-zinc-950 shrink-0" />
-                        <span>{isAr ? 'جاري الإرسال...' : 'Sending...'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
-                        <span>{isAr ? 'إرسال الاستفسار الهندسي' : 'Send Engineering Inquiry'}</span>
-                      </>
-                    )}
-                  </button>
+                <div className="space-y-3 pt-1">
+                  <p className="text-[11px] text-zinc-400 font-sans leading-relaxed">
+                    {isAr
+                      ? 'تصل رسالتك مباشرة إلى مصطفى عبر بوت خاص وبريد آمن للرد فقط — يرجى عدم إدراج أي بيانات مرضى أو أسرار حساسة.'
+                      : 'Delivered privately via encrypted relay & email solely to reply. 30-day warranty covers agreed specs — do not include patient/PHI secrets.'}
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="submit"
+                      disabled={formStatus === 'submitting'}
+                      className="cta-sheen min-h-[46px] w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-cyan-400 hover:bg-cyan-300 transition-colors disabled:opacity-50 whitespace-nowrap"
+                    >
+                      {formStatus === 'submitting' ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin text-zinc-950 shrink-0" />
+                          <span>{isAr ? 'جاري الإرسال...' : 'Sending...'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="w-3.5 h-3.5 text-zinc-950 shrink-0" />
+                          <span>{isAr ? 'إرسال الاستفسار' : 'Send Inquiry'}</span>
+                        </>
+                      )}
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleOpenInGmail}
-                    className="min-h-[46px] w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-mono text-xs font-semibold text-zinc-100 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 transition-colors"
-                  >
-                    <GmailIcon className="w-4 h-4 text-red-400 shrink-0" />
-                    <span>{isAr ? 'فتح في Gmail Web' : 'Compose in Gmail'}</span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleOpenInGmail}
+                      className="min-h-[46px] w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-mono text-xs font-semibold text-zinc-100 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 transition-colors whitespace-nowrap"
+                    >
+                      <GmailIcon className="w-4 h-4 text-red-400 shrink-0" />
+                      <span>{isAr ? 'مراسلة عبر Gmail' : 'Email via Gmail'}</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </form>
@@ -548,6 +555,7 @@ export const Contact: React.FC<ContactProps> = ({
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => sendTelegramActionAlert('WhatsApp Click', 'Discovery Call')}
                   className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-bold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 transition-colors"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-zinc-950 shrink-0" />
@@ -573,9 +581,9 @@ export const Contact: React.FC<ContactProps> = ({
                 </a>
               </div>
 
-              {/* 1-Click Copy Email Card */}
-              <div className="min-h-[56px] p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
+              {/* 1-Click Copy Email Card (Full Email Readable Without Ellipsis) */}
+              <div className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="flex items-start sm:items-center gap-2.5 min-w-0">
                   <div className="p-2 rounded-lg bg-zinc-950 border border-zinc-800 text-cyan-400 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
@@ -583,19 +591,19 @@ export const Contact: React.FC<ContactProps> = ({
                     <span className="text-[10px] font-mono text-zinc-400 block">
                       {isAr ? 'البريد المباشر' : 'Direct Email'}
                     </span>
-                    <span
+                    <bdi
                       dir="ltr"
-                      className="ltr-isolate text-xs font-mono text-zinc-100 block truncate"
+                      className="ltr-isolate text-xs font-mono text-zinc-100 block break-all leading-snug"
                     >
                       {activeEmail}
-                    </span>
+                    </bdi>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={isAr ? 'نسخ البريد الإلكتروني' : 'Copy email address'}
-                  className="min-h-[44px] px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-100 inline-flex items-center gap-1.5 transition-colors shrink-0"
+                  className="min-h-[42px] w-full sm:w-auto px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-mono text-zinc-100 inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 whitespace-nowrap"
                 >
                   {copied ? (
                     <>
@@ -677,7 +685,7 @@ export const Contact: React.FC<ContactProps> = ({
         </div>
 
         {/* Written 30-Day Production Engineering Warranty Badge */}
-        <div className="max-w-4xl mx-auto p-6 sm:p-8 rounded-2xl bg-zinc-900/85 border border-cyan-500/35 text-center reveal-child">
+        <div className="max-w-6xl mx-auto p-6 sm:p-8 rounded-2xl bg-zinc-900/85 border border-cyan-500/35 text-center reveal-child">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-3">
             <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
             <span>{t('contact', 'guaranteeTag')}</span>

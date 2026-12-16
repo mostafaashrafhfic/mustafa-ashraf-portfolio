@@ -1,6 +1,6 @@
 // High-craft Project Card with unobstructed 16:10 @2x WebP browser-framed screenshot showcase, bidi-isolated metrics, and spotlight/arsenal modes.
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Github,
   ArrowUpRight,
@@ -31,6 +31,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const { language } = useLanguage();
   const isAr = language === 'ar';
   const isSpotlight = variant === 'spotlight';
+  const [imgLoaded, setImgLoaded] = useState(false);
 
   const handleCardMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -47,14 +48,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     Boolean(project.links?.liveDemo) &&
     project.links.liveDemo !== '#' &&
     project.links.liveDemo!.startsWith('http');
-
-  const pipelinePreview =
-    project.caseStudy?.pipelineSteps && project.caseStudy.pipelineSteps.length > 0
-      ? project.caseStudy.pipelineSteps
-          .slice(0, 3)
-          .map((s) => s.title)
-          .join(isAr ? ' ← ' : ' → ')
-      : null;
 
   return (
     <article
@@ -93,24 +86,34 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               </span>
             </div>
 
-            {/* Pure 16:10 @2x WebP Viewport */}
-            <div className="relative aspect-[16/10] w-full bg-zinc-950 overflow-hidden">
+            {/* Pure 16:10 @2x WebP Viewport with Eager Top Row & Smooth Skeleton Fade */}
+            <div className="relative aspect-[16/10] w-full bg-zinc-900 overflow-hidden">
+              {!imgLoaded && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-br from-zinc-900 via-zinc-800/40 to-zinc-950 animate-pulse"
+                />
+              )}
               <img
                 src={project.media.thumbnail}
                 alt={project.title}
                 width={720}
                 height={450}
-                loading={isSpotlight && index < 3 ? 'eager' : 'lazy'}
+                loading={isSpotlight || index < 3 ? 'eager' : 'lazy'}
                 decoding="async"
-                className="w-full h-full object-cover object-top transition-transform duration-300 lg:group-hover/img:scale-[1.02]"
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgLoaded(true)}
+                className={`w-full h-full object-cover object-top transition-all duration-300 lg:group-hover/img:scale-[1.02] ${
+                  imgLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
               />
             </div>
           </button>
         )}
 
         {/* 2. Category & Status Metadata Row */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span className="text-[11px] font-mono text-cyan-300 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-0.5 rounded-md truncate max-w-[70%]">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span className="text-[11px] font-mono text-cyan-300 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-0.5 rounded-md leading-snug">
             {project.category}
           </span>
           <span className="text-[10px] font-mono text-emerald-400 inline-flex items-center gap-1 shrink-0">
@@ -131,34 +134,37 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </h3>
 
         {/* 4. Engineering Tagline */}
-        <p
-          className={`text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans mb-4 ${
-            isSpotlight ? 'line-clamp-3' : 'line-clamp-2'
-          }`}
-        >
+        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-sans mb-4">
           {project.tagline}
         </p>
 
-        {/* 5. Verified Metrics Strip (3 Metrics for Spotlight, Top 2 for Compact Arsenal) */}
+        {/* 5. Verified Metrics Strip (1-Col Readable Rows on Mobile, Multi-Col on Desktop, Zero Value/Label Clipping) */}
         {project.metrics && project.metrics.length > 0 && (
           <div
-            className={`tabular-nums grid ${
-              isSpotlight ? 'grid-cols-3' : 'grid-cols-2'
-            } gap-2 p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/90 mb-3.5`}
+            className={`tabular-nums grid grid-cols-1 ${
+              isSpotlight ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+            } divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-zinc-800/80 gap-y-2.5 sm:gap-y-0 sm:gap-x-3 p-3 rounded-xl bg-zinc-950/90 border border-zinc-800/90 mb-4`}
           >
             {project.metrics.slice(0, isSpotlight ? 3 : 2).map((metric, idx) => (
-              <div key={idx} className="flex flex-col text-start min-w-0">
-                <span className="text-[10px] font-mono text-zinc-400 truncate mb-0.5">
-                  {metric.label}
-                </span>
-                <span
-                  dir="ltr"
-                  className="ltr-isolate text-xs sm:text-sm font-bold font-mono text-cyan-300 truncate"
-                >
-                  {metric.value}
-                </span>
-                {isSpotlight && (
-                  <span className="text-[10px] text-zinc-500 font-sans leading-tight mt-0.5 line-clamp-1">
+              <div
+                key={idx}
+                className={`flex flex-col justify-between text-start min-w-0 ${
+                  idx > 0 ? 'pt-2 sm:pt-0 sm:ps-3' : ''
+                }`}
+              >
+                <div className="flex sm:flex-col items-baseline sm:items-start justify-between gap-2 sm:gap-0.5">
+                  <span className="text-[11px] font-mono text-zinc-400 leading-snug break-words">
+                    {metric.label}
+                  </span>
+                  <bdi
+                    dir="ltr"
+                    className="ltr-isolate text-sm font-bold font-mono text-cyan-300 leading-snug break-words shrink-0 sm:shrink"
+                  >
+                    {metric.value}
+                  </bdi>
+                </div>
+                {isSpotlight && metric.context && (
+                  <span className="text-[11px] text-zinc-400 font-sans leading-snug mt-1">
                     {metric.context}
                   </span>
                 )}
@@ -167,19 +173,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         )}
 
-        {/* 6. Concise Architecture Flow Summary (Spotlight Only) */}
-        {isSpotlight && pipelinePreview && (
-          <div className="mb-3.5 px-3 py-2 rounded-lg bg-zinc-900/60 border border-zinc-800/80 text-[11px] text-zinc-400 font-sans leading-snug">
-            <span className="font-mono text-cyan-400 font-semibold me-1.5">
-              {isAr ? 'المسار:' : 'FLOW:'}
-            </span>
-            <span className="text-zinc-300">{pipelinePreview}</span>
-          </div>
-        )}
-
-        {/* 7. Core Tech Stack Pills */}
+        {/* 6. Core Tech Stack Pills (Clean 4-Tag Cap) */}
         <div className="mt-auto pt-1 flex flex-wrap gap-1.5">
-          {project.techStack.slice(0, isSpotlight ? 5 : 4).map((tech, idx) => (
+          {project.techStack.slice(0, isSpotlight ? 4 : 3).map((tech, idx) => (
             <span
               key={idx}
               dir="ltr"
@@ -188,12 +184,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               {tech.name}
             </span>
           ))}
-          {project.techStack.length > (isSpotlight ? 5 : 4) && (
+          {project.techStack.length > (isSpotlight ? 4 : 3) && (
             <span
               dir="ltr"
               className="ltr-isolate text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900/60 border border-zinc-800/60 text-zinc-400"
             >
-              +{project.techStack.length - (isSpotlight ? 5 : 4)}
+              +{project.techStack.length - (isSpotlight ? 4 : 3)}
             </span>
           )}
         </div>
