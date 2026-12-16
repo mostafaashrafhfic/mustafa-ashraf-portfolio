@@ -44,6 +44,12 @@
 }
 
 /* iOS Safari / WebKit Native Background Video Controls Suppression */
+/* High-Contrast Hero Video & Poster Grading + iOS WebKit Controls Suppression */
+.hero-media-contrast {
+  filter: brightness(1.28) contrast(1.65) saturate(1.25);
+  -webkit-filter: brightness(1.28) contrast(1.65) saturate(1.25);
+}
+
 .hero-bg-video::-webkit-media-controls,
 .hero-bg-video::-webkit-media-controls-panel,
 .hero-bg-video::-webkit-media-controls-play-button,

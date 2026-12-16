@@ -35,12 +35,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
   const [shouldRenderVideo, setShouldRenderVideo] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
 
-  // Respect prefers-reduced-motion, Save-Data, and mobile bandwidth (< 768px uses instant .webp poster)
+  // Enable responsive MP4 video on both Mobile (<768px) and Desktop (>=768px), respecting reduced-motion & Save-Data
   useEffect(() => {
     const evaluateVideoSupport = () => {
       if (typeof window === 'undefined') return;
-      const isDesktopOrTablet = window.innerWidth >= 768;
+      const isMobile = window.innerWidth < 768;
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const nav = navigator as Navigator & {
         connection?: { saveData?: boolean; effectiveType?: string };
@@ -49,11 +50,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
       const slowNetwork =
         nav.connection?.effectiveType === 'slow-2g' || nav.connection?.effectiveType === '2g';
 
-      setShouldRenderVideo(isDesktopOrTablet && !prefersReduced && !saveData && !slowNetwork);
+      setIsMobileViewport(isMobile);
+      setShouldRenderVideo(!prefersReduced && !saveData && !slowNetwork);
     };
 
     evaluateVideoSupport();
-    const widthMql = window.matchMedia('(min-width: 768px)');
+    const widthMql = window.matchMedia('(max-width: 767px)');
     const motionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
     widthMql.addEventListener?.('change', evaluateVideoSupport);
     motionMql.addEventListener?.('change', evaluateVideoSupport);
@@ -78,11 +80,40 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
     video.setAttribute('webkit-playsinline', 'true');
     video.setAttribute('disablePictureInPicture', 'true');
 
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise.then(() => setVideoPlaying(true)).catch(() => {});
-    }
-  }, [shouldRenderVideo]);
+    const attemptPlay = () => {
+      if (!videoRef.current) return;
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      const playPromise = videoRef.current.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.then(() => setVideoPlaying(true)).catch(() => {});
+      }
+    };
+
+    attemptPlay();
+
+    const handleUserWake = () => {
+      if (videoRef.current && videoRef.current.paused) {
+        attemptPlay();
+      }
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && videoRef.current?.paused) {
+        attemptPlay();
+      }
+    };
+
+    window.addEventListener('touchstart', handleUserWake, { passive: true, once: true });
+    window.addEventListener('click', handleUserWake, { passive: true, once: true });
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      window.removeEventListener('touchstart', handleUserWake);
+      window.removeEventListener('click', handleUserWake);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [shouldRenderVideo, isMobileViewport]);
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -110,43 +141,52 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
   const imgPriorityProps = {
     fetchpriority: 'high',
   } as unknown as React.ImgHTMLAttributes<HTMLImageElement>;
+  const activeVideoSrc = isMobileViewport
+    ? '/assets/06_hero_video/hero-background-mobile.mp4'
+    : '/assets/06_hero_video/hero-background-opt.mp4';
 
   return (
     <section
       id="hero"
       className="relative min-h-[88svh] lg:min-h-[92vh] flex items-center justify-center overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16 bg-zinc-950"
     >
-      {/* Background Media Layer: Instant WebP Poster + Desktop Metadata-Preloaded Video */}
+      {/* Background Media Layer: High-Contrast Neural Video + Instant WebP Poster (Mobile & Desktop) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
         <img
           src="/assets/06_hero_video/hero-poster.webp"
           alt=""
           aria-hidden="true"
           {...imgPriorityProps}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-25 scale-105 pointer-events-none"
+          className="hero-media-contrast absolute inset-0 w-full h-full object-cover object-center opacity-65 sm:opacity-70 scale-105 pointer-events-none"
         />
 
         {shouldRenderVideo && (
           <video
+            key={activeVideoSrc}
             ref={videoRef}
-            src="/assets/06_hero_video/hero-background-opt.mp4"
+            src={activeVideoSrc}
             poster="/assets/06_hero_video/hero-poster.webp"
-            preload="metadata"
+            preload="auto"
             autoPlay
             loop
             muted
             playsInline
             disablePictureInPicture
             onPlaying={() => setVideoPlaying(true)}
-            className={`hero-bg-video absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 scale-105 pointer-events-none ${
-              videoPlaying ? 'opacity-30' : 'opacity-0'
+            onTimeUpdate={() => {
+              if (!videoPlaying && videoRef.current && videoRef.current.currentTime > 0) {
+                setVideoPlaying(true);
+              }
+            }}
+            className={`hero-bg-video hero-media-contrast absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 scale-105 pointer-events-none ${
+              videoPlaying ? 'opacity-75 sm:opacity-80' : 'opacity-0'
             }`}
           />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/90 via-zinc-950/78 to-zinc-950" />
-        <div className="absolute inset-0 bg-radial-gradient opacity-90" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-15" />
+        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/60 via-zinc-950/24 to-zinc-950" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(9,9,11,0.38)_0%,rgba(9,9,11,0.14)_55%,rgba(9,9,11,0.75)_100%)]" />
+        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
       </div>
 
       <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
@@ -193,12 +233,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAiAudit }) => {
         </div>
 
         {/* Lens-Adaptive Primary Headline */}
-        <h1 className="heading-hero font-extrabold text-zinc-50 max-w-4xl mb-4">
+        <h1 className="heading-hero font-extrabold text-zinc-50 max-w-4xl mb-4 drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)]">
           {headline}
         </h1>
 
         {/* Lens-Adaptive Engineering Subtitle */}
-        <p className="max-w-2xl text-sm sm:text-base md:text-lg text-zinc-300 leading-relaxed mb-6 font-sans">
+        <p className="max-w-2xl text-sm sm:text-base md:text-lg text-zinc-200 leading-relaxed mb-6 font-sans drop-shadow-[0_1px_10px_rgba(0,0,0,0.85)]">
           {subtitle}
         </p>
 
